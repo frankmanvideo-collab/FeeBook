@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Intentionally empty: every public page currently carries noindex because its content is still being verified.
+     Add a <url> entry for each page here only after its noindex is removed and its claims are verified. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://feebook.vercel.app/</loc>
-    <lastmod>2026-07-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
 </urlset>

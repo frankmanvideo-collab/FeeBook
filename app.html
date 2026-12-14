@@ -13,17 +13,17 @@
   <meta name="google-site-verification" content="sa8vjiunLitjSgo_E3Jw5T-piSi0TEsQGUK4jBMpXTc" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FeeBook — Free Fee Tracker for Indian Tuition Teachers</title>
-<meta name="description" content="India's simplest fee tracker for tuition teachers. Track partial cash fees, manage students, homework, attendance. No embarrassing auto-reminders. Free for 25 students. Built for Indian tuition teachers.">
-<meta name="keywords" content="tuition fee tracker, partial fee tracking, coaching class fees, home tuition app, fee management India, homework tracker, attendance tracker, tuition teacher app">
+<title>FeeBook — Fee Tracker for Tuition Teachers (in development)</title>
+<meta name="description" content="FeeBook is a fee-tracking web app in development for tuition teachers in India. It is not yet verified for production financial use. See the help page for current limits.">
+<meta name="keywords" content="tuition fee records, partial fee payments, tuition teacher app, fee management India">
 <meta name="author" content="FeeBook">
 <meta name="geo.region" content="IN">
 <meta name="geo.placename" content="India">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<link rel="canonical" href="https://feebook.vercel.app">
-<meta property="og:title" content="FeeBook — India's Best Free Fee Tracker for Tuition Teachers">
-<meta property="og:description" content="Track who paid, who partially paid, who hasn't paid. Homework, attendance, expenses. No auto-reminders. Free to start.">
-<meta property="og:url" content="https://feebook.vercel.app">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://feebook.vercel.app/app.html">
+<meta property="og:title" content="FeeBook — Fee Tracker for Tuition Teachers">
+<meta property="og:description" content="A fee-tracking web app in development for tuition teachers. Not yet verified for production financial use.">
+<meta property="og:url" content="https://feebook.vercel.app/app.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://feebook.vercel.app/icon-512.png">
 <meta property="og:image:width" content="512">
@@ -32,8 +32,8 @@
 <meta property="og:site_name" content="FeeBook">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="FeeBook — Free Fee Tracker for Tuition Teachers">
-<meta name="twitter:description" content="Track partial cash fees, homework, attendance. Built by an 11th grader for Indian teachers.">
+<meta name="twitter:title" content="FeeBook — Fee Tracker for Tuition Teachers">
+<meta name="twitter:description" content="A fee-tracking web app in development for tuition teachers. Not yet verified for production financial use.">
 <meta name="twitter:image" content="https://feebook.vercel.app/icon-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
@@ -49,18 +49,18 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "FeeBook",
-  "description": "India's simplest free fee tracker for tuition teachers. Track partial cash payments, homework, attendance, expenses. No embarrassing auto-reminders.",
+  "description": "A fee-tracking web app in development for tuition teachers in India. Records partial payments. Not yet verified for production financial use.",
   "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web, Android, iOS",
+  "operatingSystem": "Web",
   "offers": [
-    { "@type": "Offer", "price": "0", "priceCurrency": "INR", "description": "Free plan up to 25 students" },
-    { "@type": "Offer", "price": "99", "priceCurrency": "INR", "description": "Pro plan unlimited students" }
+    { "@type": "Offer", "price": "0", "priceCurrency": "INR", "description": "Free plan, target of 25 active students (terms being confirmed)" },
+    { "@type": "Offer", "price": "99", "priceCurrency": "INR", "description": "Pro plan, 30 days (terms being confirmed)" }
   ],
   "url": "https://feebook.vercel.app",
   "image": "https://feebook.vercel.app/icon-512.png",
-  "creator": { "@type": "Person", "name": "FeeBook Developer", "description": "Built by an 11th grade student in India" },
-  "featureList": "Partial fee tracking, Homework management, Attendance tracking, WhatsApp reminders, Fee receipts, Expense tracking",
-  "keywords": "tuition fee tracker, coaching fee management, partial payment tracking India, homework tracker, attendance app"
+  "creator": { "@type": "Person", "name": "FeeBook Developer" },
+  "featureList": "Partial payment records, Student records, Attendance records, Homework records, Expense records, Receipt and summary sharing via WhatsApp (user-initiated)",
+  "keywords": "tuition fee records, partial fee payments, tuition teacher app, fee management India"
 }
 </script>
 <link rel="stylesheet" href="/assets/legacy-tailwind.css">
@@ -93,14 +93,14 @@
 <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="hidden fixed top-4 left-1/2 -translate-x-1/2 bg-green-600 text-white px-5 py-3 rounded-xl shadow-lg z-50 max-w-sm text-sm text-center"></div>
 
 <!-- OFFLINE BANNER -->
-<div id="offlineBanner" role="status" aria-live="polite" class="hidden fixed top-0 w-full bg-yellow-500 text-white text-center text-sm py-2 z-50">📴 You are offline — data will sync when online</div>
+<div id="offlineBanner" role="status" aria-live="polite" class="hidden fixed top-0 w-full bg-yellow-500 text-white text-center text-sm py-2 z-50">📴 You are offline — payments saved now stay on this device until they are confirmed</div>
 
 <!-- DYNAMIC TOP INSTALL BANNER (Sleek, dismissible, full-width banner) -->
 <div id="pwaTopBanner" class="hidden bg-primary-50 dark:bg-primary-950/20 border-b border-primary-100 dark:border-primary-900/30 px-6 py-3 text-center text-xs md:text-sm font-medium text-primary-800 dark:text-primary-300 relative z-50 shadow-sm">
   <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
     <div class="flex items-center gap-2 text-left">
       <span class="text-base md:text-lg">📲</span>
-      <span><strong>Install the FeeBook App</strong> for a faster experience and offline access!</span>
+      <span><strong>Add FeeBook to your home screen</strong> for quicker access.</span>
     </div>
     <div class="flex items-center gap-3">
       <button onclick="installPwa()" class="bg-primary-600 hover:bg-primary-700 text-white font-bold px-4 py-1.5 rounded-xl shadow-sm transition-all btn-press text-[10px] md:text-xs">Install App ➔</button>
@@ -393,7 +393,7 @@
   </div>
   <div class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4">
     <p class="font-semibold mb-1 dark:text-dark-text">About</p>
-    <p class="text-sm text-slate-500 dark:text-dark-muted">FeeBook v3.0<br>Built by an 11th grade student for Indian tuition teachers 🇮🇳</p>
+    <p class="text-sm text-slate-500 dark:text-dark-muted">FeeBook v3.0<br>Fee tracker for Indian tuition teachers (in development)</p>
   </div>
   <button onclick="doLogout()" class="w-full bg-red-600 hover:bg-red-700 text-white rounded-xl py-4 font-semibold text-base mt-2 btn-press transition-colors" style="min-height:52px">Logout</button>
 </div>
