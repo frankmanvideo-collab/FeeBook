@@ -13,17 +13,17 @@
   <meta name="google-site-verification" content="sa8vjiunLitjSgo_E3Jw5T-piSi0TEsQGUK4jBMpXTc" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FeeBook — Free Fee Tracker for Indian Tuition Teachers</title>
-<meta name="description" content="India's simplest fee tracker for tuition teachers. Track partial cash fees, manage students, homework, attendance. No embarrassing auto-reminders. Free for 25 students. Built for Indian tuition teachers.">
-<meta name="keywords" content="tuition fee tracker, partial fee tracking, coaching class fees, home tuition app, fee management India, homework tracker, attendance tracker, tuition teacher app">
+<title>FeeBook — Fee Tracker for Tuition Teachers (in development)</title>
+<meta name="description" content="FeeBook is a fee-tracking web app in development for tuition teachers in India. It is not yet verified for production financial use. See the help page for current limits.">
+<meta name="keywords" content="tuition fee records, partial fee payments, tuition teacher app, fee management India">
 <meta name="author" content="FeeBook">
 <meta name="geo.region" content="IN">
 <meta name="geo.placename" content="India">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<link rel="canonical" href="https://feebook.vercel.app">
-<meta property="og:title" content="FeeBook — India's Best Free Fee Tracker for Tuition Teachers">
-<meta property="og:description" content="Track who paid, who partially paid, who hasn't paid. Homework, attendance, expenses. No auto-reminders. Free to start.">
-<meta property="og:url" content="https://feebook.vercel.app">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://feebook.vercel.app/app.html">
+<meta property="og:title" content="FeeBook — Fee Tracker for Tuition Teachers">
+<meta property="og:description" content="A fee-tracking web app in development for tuition teachers. Not yet verified for production financial use.">
+<meta property="og:url" content="https://feebook.vercel.app/app.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://feebook.vercel.app/icon-512.png">
 <meta property="og:image:width" content="512">
@@ -32,8 +32,8 @@
 <meta property="og:site_name" content="FeeBook">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="FeeBook — Free Fee Tracker for Tuition Teachers">
-<meta name="twitter:description" content="Track partial cash fees, homework, attendance. Built by an 11th grader for Indian teachers.">
+<meta name="twitter:title" content="FeeBook — Fee Tracker for Tuition Teachers">
+<meta name="twitter:description" content="A fee-tracking web app in development for tuition teachers. Not yet verified for production financial use.">
 <meta name="twitter:image" content="https://feebook.vercel.app/icon-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
@@ -49,34 +49,21 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "FeeBook",
-  "description": "India's simplest free fee tracker for tuition teachers. Track partial cash payments, homework, attendance, expenses. No embarrassing auto-reminders.",
+  "description": "A fee-tracking web app in development for tuition teachers in India. Records partial payments. Not yet verified for production financial use.",
   "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web, Android, iOS",
+  "operatingSystem": "Web",
   "offers": [
-    { "@type": "Offer", "price": "0", "priceCurrency": "INR", "description": "Free plan up to 25 students" },
-    { "@type": "Offer", "price": "99", "priceCurrency": "INR", "description": "Pro plan unlimited students" }
+    { "@type": "Offer", "price": "0", "priceCurrency": "INR", "description": "Free plan, target of 25 active students (terms being confirmed)" },
+    { "@type": "Offer", "price": "99", "priceCurrency": "INR", "description": "Pro plan, 30 days (terms being confirmed)" }
   ],
   "url": "https://feebook.vercel.app",
   "image": "https://feebook.vercel.app/icon-512.png",
-  "creator": { "@type": "Person", "name": "FeeBook Developer", "description": "Built by an 11th grade student in India" },
-  "featureList": "Partial fee tracking, Homework management, Attendance tracking, WhatsApp reminders, Fee receipts, Expense tracking",
-  "keywords": "tuition fee tracker, coaching fee management, partial payment tracking India, homework tracker, attendance app"
+  "creator": { "@type": "Person", "name": "FeeBook Developer" },
+  "featureList": "Partial payment records, Student records, Attendance records, Homework records, Expense records, Receipt and summary sharing via WhatsApp (user-initiated)",
+  "keywords": "tuition fee records, partial fee payments, tuition teacher app, fee management India"
 }
 </script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    darkMode: 'class',
-    theme: {
-      extend: {
-        colors: {
-          primary: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a' },
-          dark: { bg:'#0f172a',card:'#1e293b',border:'#334155',text:'#e2e8f0',muted:'#94a3b8' }
-        }
-      }
-    }
-  }
-</script>
+<link rel="stylesheet" href="/assets/legacy-tailwind.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   .screen-transition { animation: fadeIn 0.2s ease-out; }
@@ -86,24 +73,34 @@
   .skeleton { background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
   @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
   .dark .skeleton { background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%); background-size: 200% 100%; }
+  .attendance-intro { background:#eef5ef; border:1px solid #b7ccc1; border-radius:16px; padding:18px; margin-bottom:16px; color:#123f3c; }
+  .attendance-intro h2 { font-family:Georgia,serif; font-size:26px; line-height:1.15; margin:0 0 6px; }
+  .attendance-intro p { font-size:14px; line-height:1.45; margin:0; }
+  .attendance-progress { background:#fff; border:1px solid #cbd8d0; border-radius:12px; padding:12px 14px; margin:12px 0; color:#183c38; font-size:14px; line-height:1.4; }
+  .dark .attendance-intro, .dark .attendance-progress { background:#173b3a; border-color:#48716a; color:#e6f4ef; }
+  .attendance-field-label { display:block; font-size:13px; font-weight:600; margin:0 0 5px; color:#294d48; }
+  .dark .attendance-field-label { color:#d2e8df; }
+  @media (prefers-reduced-motion: reduce) { .screen-transition,.skeleton { animation:none; } }
   .pwa-prompt { animation: slideUp 0.3s ease-out; }
   @keyframes slideUp { from { transform: translateY(100%); opacity:0; } to { transform: translateY(0); opacity:1; } }
 </style>
+<link rel="stylesheet" href="/assets/premium-legacy.css">
+<link rel="stylesheet" href="/assets/cinematic-dashboard.css?v=20261213-cinematic3">
 </head>
 <body class="bg-[#F8FAFC] dark:bg-dark-bg min-h-screen transition-colors duration-300">
 
 <!-- TOAST -->
-<div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 bg-green-600 text-white px-5 py-3 rounded-xl shadow-lg z-50 max-w-sm text-sm text-center"></div>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true" class="hidden fixed top-4 left-1/2 -translate-x-1/2 bg-green-600 text-white px-5 py-3 rounded-xl shadow-lg z-50 max-w-sm text-sm text-center"></div>
 
 <!-- OFFLINE BANNER -->
-<div id="offlineBanner" class="hidden fixed top-0 w-full bg-yellow-500 text-white text-center text-sm py-2 z-50">📴 You are offline — data will sync when online</div>
+<div id="offlineBanner" role="status" aria-live="polite" class="hidden fixed top-0 w-full bg-yellow-500 text-white text-center text-sm py-2 z-50">📴 You are offline — payments saved now stay on this device until they are confirmed</div>
 
 <!-- DYNAMIC TOP INSTALL BANNER (Sleek, dismissible, full-width banner) -->
 <div id="pwaTopBanner" class="hidden bg-primary-50 dark:bg-primary-950/20 border-b border-primary-100 dark:border-primary-900/30 px-6 py-3 text-center text-xs md:text-sm font-medium text-primary-800 dark:text-primary-300 relative z-50 shadow-sm">
   <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
     <div class="flex items-center gap-2 text-left">
       <span class="text-base md:text-lg">📲</span>
-      <span><strong>Install the FeeBook App</strong> for a faster experience and offline access!</span>
+      <span><strong>Add FeeBook to your home screen</strong> for quicker access.</span>
     </div>
     <div class="flex items-center gap-3">
       <button onclick="installPwa()" class="bg-primary-600 hover:bg-primary-700 text-white font-bold px-4 py-1.5 rounded-xl shadow-sm transition-all btn-press text-[10px] md:text-xs">Install App ➔</button>
@@ -181,11 +178,11 @@
   <div class="bg-primary-600 dark:bg-primary-900 text-white p-5 rounded-b-2xl">
     <div class="flex justify-between items-center">
       <div class="flex items-center gap-2">
-        <img src="/icon-192.png" alt="FeeBook" class="w-8 h-8 rounded-lg">
-        <h1 class="text-xl font-bold">FeeBook</h1>
+        <span class="fb-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="5" y="5" width="38" height="38" rx="13" fill="#F8E7CE"/><path d="M12 15c4-2 8-1 12 2 4-3 8-4 12-2v16c-4-1-8 0-12 2-4-2-8-3-12-2V15Z" fill="#243477" stroke="#101937" stroke-width="2" stroke-linejoin="round"/><path d="M24 17v16" stroke="#F8E7CE" stroke-width="1.4"/><circle cx="18" cy="22" r="1.5" fill="#fff"/><circle cx="30" cy="22" r="1.5" fill="#fff"/><path d="M20 27c2 2 6 2 8 0" stroke="#F8E7CE" stroke-width="1.6" stroke-linecap="round"/><circle cx="15" cy="26" r="1.5" fill="#f6aaa5"/><circle cx="33" cy="26" r="1.5" fill="#f6aaa5"/></svg></span>
+        <span><h1 class="text-xl font-bold">FeeBook</h1><span class="fb-brand-subtitle">YOUR FEE WORKSPACE</span></span>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="toggleDarkMode()" class="text-lg bg-white/10 rounded-full w-8 h-8 flex items-center justify-center" id="darkToggle">🌙</button>
+        <button onclick="toggleDarkMode()" class="text-lg bg-white/10 rounded-full w-8 h-8 flex items-center justify-center" id="darkToggle" type="button" aria-label="Switch to dark mode"></button>
         <span id="proBadge" class="text-xs bg-white/20 px-3 py-1 rounded-full font-medium">FREE</span>
       </div>
     </div>
@@ -195,29 +192,42 @@
     </div>
   </div>
   <div id="expiryBanner" class="hidden mx-4 mt-3 rounded-xl p-3 text-sm font-medium"></div>
-  <div class="flex items-center justify-between px-4 mt-4">
-    <button onclick="changeMonth(-1)" class="text-primary-600 dark:text-primary-400 text-3xl px-3 py-1 btn-press">‹</button>
-    <p id="monthLabel" class="font-bold text-slate-700 dark:text-dark-text"></p>
-    <button onclick="changeMonth(1)" class="text-primary-600 dark:text-primary-400 text-3xl px-3 py-1 btn-press">›</button>
+  <h2 class="cinematic-title">Monthly summary</h2>
+  <p class="cinematic-kicker">A clear view of the month selected below.</p>
+  <div class="cinematic-month flex items-center justify-between px-4 mt-4">
+    <button onclick="changeMonth(-1)" aria-label="Previous month" class="text-primary-600 dark:text-primary-400 text-3xl px-3 py-1 btn-press">‹</button>
+    <p id="monthLabel" aria-label="Selected month" class="font-bold text-slate-700 dark:text-dark-text"></p>
+    <button onclick="changeMonth(1)" aria-label="Next month" class="text-primary-600 dark:text-primary-400 text-3xl px-3 py-1 btn-press">›</button>
   </div>
   <div class="grid grid-cols-3 gap-2 p-4">
-    <div class="bg-white dark:bg-dark-card rounded-xl p-3 text-center shadow-sm border border-slate-100 dark:border-dark-border"><p class="text-xs text-slate-500 dark:text-dark-muted">Students</p><p id="totalStudents" class="text-xl font-bold text-primary-600 dark:text-primary-400">0</p></div>
-    <div class="bg-white dark:bg-dark-card rounded-xl p-3 text-center shadow-sm border border-slate-100 dark:border-dark-border"><p class="text-xs text-slate-500 dark:text-dark-muted">Collected</p><p id="totalCollected" class="text-xl font-bold text-green-600">₹0</p></div>
-    <div class="bg-white dark:bg-dark-card rounded-xl p-3 text-center shadow-sm border border-slate-100 dark:border-dark-border"><p class="text-xs text-slate-500 dark:text-dark-muted">Pending</p><p id="totalPending" class="text-xl font-bold text-red-600">₹0</p></div>
+    <div class="bg-white dark:bg-dark-card rounded-xl p-3 text-center shadow-sm border border-slate-100 dark:border-dark-border"><p class="text-xs text-slate-500 dark:text-dark-muted">Total students</p><p id="totalStudents" class="text-xl font-bold text-primary-600 dark:text-primary-400">0</p></div>
+    <div class="bg-white dark:bg-dark-card rounded-xl p-3 text-center shadow-sm border border-slate-100 dark:border-dark-border"><p class="text-xs text-slate-500 dark:text-dark-muted">Collected amount</p><p id="totalCollected" class="text-xl font-bold text-green-600">₹0</p></div>
+    <div class="bg-white dark:bg-dark-card rounded-xl p-3 text-center shadow-sm border border-slate-100 dark:border-dark-border"><p class="text-xs text-slate-500 dark:text-dark-muted">Outstanding amount</p><p id="totalPending" class="text-xl font-bold text-red-600">₹0</p></div>
   </div>
-  <div class="px-4 grid grid-cols-4 gap-2 mb-4">
-    <button onclick="show('addStudentScreen')" class="bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-3 text-xs font-semibold btn-press transition-colors" style="min-height:48px">+ Student</button>
-    <button onclick="openAttendance()" class="bg-green-600 hover:bg-green-700 text-white rounded-xl py-3 text-xs font-semibold btn-press transition-colors" style="min-height:48px">✓ Attend</button>
-    <button onclick="show('homeworkScreen'); loadHomework()" class="bg-purple-600 hover:bg-purple-700 text-white rounded-xl py-3 text-xs font-semibold btn-press transition-colors" style="min-height:48px">📝 HW</button>
-    <button onclick="show('expensesScreen'); loadExpenses()" class="bg-slate-700 hover:bg-slate-800 text-white rounded-xl py-3 text-xs font-semibold btn-press transition-colors" style="min-height:48px">₹ Expense</button>
+  <section id="pendingPaymentNotice" class="hidden mx-4 mb-4 rounded-xl p-3" aria-label="Pending payments on this device">
+    <p id="pendingPaymentText" role="status" aria-live="polite"></p>
+    <button id="syncPendingBtn" type="button" onclick="syncPendingPayments()" class="mt-2 rounded-lg px-3 py-2 font-semibold">Check and sync</button>
+  </section>
+  <div class="cinematic-actions">
+    <button onclick="show('addStudentScreen')" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M19 8v6M16 11h6"/></svg><span>Add student</span></button>
+    <button id="recordPaymentShortcut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><span>Record payment</span></button>
+    <button onclick="openAttendance()" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15l2 2 5-5"/></svg><span>Attendance</span></button>
+    <button onclick="show('homeworkScreen'); loadHomework()" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 0-3 1V4ZM4 18h15M8 8h7M8 12h7"/></svg><span>Homework</span></button>
+    <button onclick="show('expensesScreen'); loadExpenses()" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M16 14h2"/></svg><span>Expenses</span></button>
   </div>
+  <section class="px-4" aria-label="Find a student">
+    <label for="dashboardSearch" class="block font-semibold text-sm mb-1 dark:text-dark-text">Student fee register</label>
+    <input id="dashboardSearch" type="search" autocomplete="off" oninput="filterDashboard()" placeholder="Name, class, section or batch" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 text-base focus:border-primary-500 outline-none">
+    <p class="text-sm text-slate-600 dark:text-dark-muted mt-2">Monthly totals above include all active students, even when this list is filtered.</p>
+    <p id="dashboardFilterStatus" class="text-sm text-slate-600 dark:text-dark-muted mt-1" role="status" aria-live="polite"></p>
+  </section>
   <div id="studentList" class="px-4 pb-2"></div>
 </div>
 
 <!-- ══════════ STUDENTS LIST ══════════ -->
 <div id="studentsScreen" class="hidden max-w-md mx-auto p-4 pb-24 screen-transition">
   <h2 class="text-xl font-bold mb-3 dark:text-dark-text">Students</h2>
-  <input id="studentSearch" oninput="filterStudents()" placeholder="Search by name…" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 mb-3 text-base focus:border-primary-500 outline-none">
+  <input id="studentSearch" oninput="filterStudents()" placeholder="Search name, class or batch…" aria-label="Search students by name or group" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 mb-3 text-base focus:border-primary-500 outline-none">
   <div id="allStudents"></div>
 </div>
 
@@ -228,8 +238,9 @@
   <input id="stuName" placeholder="Student Name *" maxlength="50" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 mb-3 text-base focus:border-primary-500 outline-none">
   <input id="stuParentPhone" type="tel" placeholder="Parent Phone * (10 digits)" maxlength="10" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 mb-3 text-base focus:border-primary-500 outline-none">
   <input id="stuStudentPhone" type="tel" placeholder="Student Phone (optional)" maxlength="10" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 mb-3 text-base focus:border-primary-500 outline-none">
-  <div class="relative mb-3"><span class="absolute left-4 top-4 text-slate-500 dark:text-dark-muted text-base">₹</span><input id="stuFee" type="number" placeholder="Monthly Fee *" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 pl-8 text-base focus:border-primary-500 outline-none"></div>
-  <input id="stuBatch" placeholder="Batch name (e.g. Morning, Class 10)" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 mb-4 text-base focus:border-primary-500 outline-none">
+  <div class="relative mb-3"><span class="absolute left-4 top-4 text-slate-500 dark:text-dark-muted text-base">₹</span><input id="stuFee" type="number" min="1" max="100000" step="0.01" inputmode="decimal" aria-label="Monthly fee in rupees" placeholder="Monthly Fee *" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 pl-8 text-base focus:border-primary-500 outline-none"></div>
+  <input id="stuBatch" placeholder="Class, section or batch (e.g. 10 A)" aria-label="Class, section or batch label" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 mb-4 text-base focus:border-primary-500 outline-none">
+  <p id="studentSaveStatus" role="status" aria-live="polite" class="hidden text-sm text-red-700 mb-3"></p>
   <button onclick="addStudent()" id="addStuBtn" class="w-full bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-4 font-semibold text-base btn-press transition-colors" style="min-height:52px">Save Student</button>
 </div>
 
@@ -239,14 +250,15 @@
   <h2 class="text-xl font-bold mb-1 dark:text-dark-text">Log Payment</h2>
   <p id="payStudentInfo" class="text-sm text-slate-500 dark:text-dark-muted mb-4"></p>
   <input type="hidden" id="payStudentId">
-  <div class="relative mb-3"><span class="absolute left-4 top-4 text-slate-500">₹</span><input id="payAmount" type="number" placeholder="Amount Received" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 pl-8 text-base focus:border-primary-500 outline-none"></div>
+  <div class="relative mb-3"><span class="absolute left-4 top-4 text-slate-500">₹</span><input id="payAmount" type="number" min="0.01" step="0.01" inputmode="decimal" aria-label="Payment amount in rupees" placeholder="Amount Received" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 pl-8 text-base focus:border-primary-500 outline-none"></div>
   <div class="flex gap-2 mb-3">
-    <button onclick="selectMode('Cash')" id="modeCash" class="flex-1 border-2 border-slate-200 dark:border-dark-border rounded-xl py-3 font-medium text-sm btn-press dark:text-dark-text" style="min-height:48px">💵 Cash</button>
-    <button onclick="selectMode('UPI')" id="modeUPI" class="flex-1 border-2 border-slate-200 dark:border-dark-border rounded-xl py-3 font-medium text-sm btn-press dark:text-dark-text" style="min-height:48px">📱 UPI</button>
-    <button onclick="selectMode('Bank')" id="modeBank" class="flex-1 border-2 border-slate-200 dark:border-dark-border rounded-xl py-3 font-medium text-sm btn-press dark:text-dark-text" style="min-height:48px">🏦 Bank</button>
+    <button onclick="selectMode('Cash')" id="modeCash" class="flex-1 border-2 border-slate-200 dark:border-dark-border rounded-xl py-3 font-medium text-sm btn-press dark:text-dark-text" style="min-height:48px">Cash</button>
+    <button onclick="selectMode('UPI')" id="modeUPI" class="flex-1 border-2 border-slate-200 dark:border-dark-border rounded-xl py-3 font-medium text-sm btn-press dark:text-dark-text" style="min-height:48px">UPI</button>
+    <button onclick="selectMode('Bank')" id="modeBank" class="flex-1 border-2 border-slate-200 dark:border-dark-border rounded-xl py-3 font-medium text-sm btn-press dark:text-dark-text" style="min-height:48px">Bank</button>
   </div>
   <textarea id="payNote" maxlength="200" placeholder="Note (optional)" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 mb-3 text-base h-20 focus:border-primary-500 outline-none"></textarea>
   <input id="payDate" type="date" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 mb-4 text-base focus:border-primary-500 outline-none">
+  <p id="paymentSaveStatus" role="alert" aria-live="assertive" class="hidden mb-3 text-sm text-red-700 dark:text-red-300"></p>
   <button onclick="savePayment()" id="savePayBtn" class="w-full bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-4 font-semibold text-base btn-press transition-colors" style="min-height:52px">Save Payment</button>
 </div>
 
@@ -258,9 +270,9 @@
     <span id="detBatch" class="text-xs bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 px-3 py-1 rounded-full"></span>
   </div>
   <div class="flex gap-2 mb-4">
-    <a id="detCall" href="#" class="flex-1 text-center bg-green-600 text-white rounded-xl py-3 font-medium text-sm btn-press" style="min-height:44px; line-height:20px; padding-top:12px">📞 Call</a>
-    <button onclick="waRemindDetail()" class="flex-1 bg-green-500 text-white rounded-xl py-3 font-medium text-sm btn-press" style="min-height:44px">💬 Remind</button>
-    <button onclick="generateReceipt()" class="flex-1 bg-purple-600 text-white rounded-xl py-3 font-medium text-sm btn-press" style="min-height:44px">🧾 Receipt</button>
+    <a id="detCall" href="#" class="flex-1 text-center bg-green-600 text-white rounded-xl py-3 font-medium text-sm btn-press" style="min-height:44px; line-height:20px; padding-top:12px">Call</a>
+    <button onclick="waRemindDetail()" class="flex-1 bg-green-500 text-white rounded-xl py-3 font-medium text-sm btn-press" style="min-height:44px">Remind</button>
+    <button onclick="generateReceipt()" class="flex-1 bg-purple-600 text-white rounded-xl py-3 font-medium text-sm btn-press" style="min-height:44px">Statement</button>
     <button onclick="deleteStudent()" class="flex-1 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 rounded-xl py-3 font-medium text-sm btn-press" style="min-height:44px">Remove</button>
   </div>
   <div id="detSummary" class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4"></div>
@@ -272,25 +284,27 @@
   <div id="detPayments"></div>
   <div id="detAttendance" class="hidden"></div>
   <div id="detNotes" class="hidden">
-    <textarea id="stuNotes" maxlength="500" placeholder="Private notes — e.g. Struggling with trigonometry" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 h-36 text-base focus:border-primary-500 outline-none" oninput="saveNotes()"></textarea>
-    <p class="text-xs text-slate-400 dark:text-dark-muted mt-1">Auto-saves as you type</p>
+    <textarea id="stuNotes" aria-label="Private student notes" maxlength="500" placeholder="Private notes — e.g. Struggling with trigonometry" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 h-36 text-base focus:border-primary-500 outline-none" oninput="saveNotes()"></textarea>
+    <p id="notesStatus" role="status" aria-live="polite" class="text-xs text-slate-500 dark:text-dark-muted mt-1">Notes are saved after you stop typing.</p>
+    <button type="button" id="retryNotesBtn" class="hidden mt-2 text-sm font-semibold underline" onclick="retryNotesSave()">Retry note save</button>
   </div>
 </div>
 
 <!-- ══════════ HOMEWORK ══════════ -->
 <div id="homeworkScreen" class="hidden max-w-md mx-auto p-4 pb-24 screen-transition">
   <button onclick="show('appScreen')" class="text-primary-600 dark:text-primary-400 mb-3 text-base btn-press">← Back</button>
-  <h2 class="text-xl font-bold mb-3 dark:text-dark-text">📝 Homework</h2>
-  <input id="hwDate" type="date" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 mb-3 text-base focus:border-primary-500 outline-none">
-  <select id="hwBatch" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 mb-3 text-base"><option value="">All Batches</option></select>
-  <input id="hwSubject" placeholder="Subject (e.g. Maths, Science)" maxlength="50" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 mb-3 text-base focus:border-primary-500 outline-none">
-  <textarea id="hwText" maxlength="500" placeholder="Today's homework..." class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 mb-3 text-base h-28 focus:border-primary-500 outline-none"></textarea>
-  <input id="hwTopic" placeholder="Today's topic covered (optional)" maxlength="100" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 mb-3 text-base focus:border-primary-500 outline-none">
-  <input id="hwLink" type="url" placeholder="YouTube/Drive link (optional)" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 mb-3 text-base focus:border-primary-500 outline-none">
+  <h2 class="text-xl font-bold mb-3 dark:text-dark-text">Homework</h2>
+  <input id="hwDate" aria-label="Homework date" type="date" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 mb-3 text-base focus:border-primary-500 outline-none">
+  <select id="hwBatch" aria-label="Class or batch" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 mb-3 text-base"><option value="">All Batches</option></select>
+  <input id="hwSubject" aria-label="Subject" placeholder="Subject (e.g. Maths, Science)" maxlength="50" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 mb-3 text-base focus:border-primary-500 outline-none">
+  <textarea id="hwText" aria-label="Homework" maxlength="500" placeholder="Today's homework..." class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 mb-3 text-base h-28 focus:border-primary-500 outline-none"></textarea>
+  <input id="hwTopic" aria-label="Topic covered, optional" placeholder="Today's topic covered (optional)" maxlength="100" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 mb-3 text-base focus:border-primary-500 outline-none">
+  <input id="hwLink" aria-label="Resource link, optional" type="url" placeholder="YouTube/Drive link (optional)" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 mb-3 text-base focus:border-primary-500 outline-none">
+  <p id="homeworkSaveStatus" role="status" aria-live="polite" class="hidden mb-3 text-sm text-red-700"></p>
   <div class="grid grid-cols-3 gap-2 mb-4">
-    <button onclick="saveHomework()" class="bg-purple-600 hover:bg-purple-700 text-white rounded-xl py-3 font-semibold text-xs btn-press transition-colors" style="min-height:48px">💾 Save</button>
-    <button onclick="shareHomeworkWA()" class="bg-green-600 hover:bg-green-700 text-white rounded-xl py-3 font-semibold text-xs btn-press transition-colors" style="min-height:48px">💬 Text Only</button>
-    <button onclick="shareHomeworkWithFile()" class="bg-blue-600 hover:bg-blue-700 text-white rounded-xl py-3 font-semibold text-xs btn-press transition-colors" style="min-height:48px">📎 + Photo/PDF</button>
+    <button id="saveHomeworkBtn" onclick="saveHomework()" class="bg-purple-600 hover:bg-purple-700 text-white rounded-xl py-3 font-semibold text-xs btn-press transition-colors" style="min-height:48px">Save</button>
+    <button onclick="shareHomeworkWA()" class="bg-green-600 hover:bg-green-700 text-white rounded-xl py-3 font-semibold text-xs btn-press transition-colors" style="min-height:48px">Text Only</button>
+    <button onclick="shareHomeworkWithFile()" class="bg-blue-600 hover:bg-blue-700 text-white rounded-xl py-3 font-semibold text-xs btn-press transition-colors" style="min-height:48px">Photo/PDF</button>
   </div>
   <div id="hwList"></div>
 </div>
@@ -298,15 +312,18 @@
 <!-- ══════════ ATTENDANCE ══════════ -->
 <div id="attendanceScreen" class="hidden max-w-md mx-auto p-4 pb-24 screen-transition">
   <button onclick="show('appScreen')" class="text-primary-600 dark:text-primary-400 mb-3 text-base btn-press">← Back</button>
-  <h2 class="text-xl font-bold mb-3 dark:text-dark-text">Mark Attendance</h2>
+  <div class="attendance-intro"><h2>Attendance, made clear.</h2><p>Choose a date and batch, then mark each student. Your selections stay as you move between pages.</p></div>
   <div id="holidayBanner" class="hidden bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-3 mb-3 text-sm">
     <div class="flex justify-between items-center">
       <span class="text-yellow-800 dark:text-yellow-300" id="holidayText">🎉 Holiday today</span>
       <button onclick="overrideHoliday()" class="text-xs bg-yellow-500 text-white px-3 py-1 rounded-lg btn-press">Class today? Mark →</button>
     </div>
   </div>
+  <label for="attDate" class="attendance-field-label">Attendance date</label>
   <input id="attDate" type="date" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 mb-3 text-base focus:border-primary-500 outline-none" onchange="loadAttendance()">
+  <label for="attBatch" class="attendance-field-label">Class or batch</label>
   <select id="attBatch" onchange="loadAttendance()" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 mb-3 text-base"><option value="">All Batches</option></select>
+  <div id="attProgress" class="attendance-progress" role="status" aria-live="polite">Choose a date to load attendance.</div>
   <div id="attList"></div>
   <button onclick="saveAttendance()" id="saveAttBtn" class="w-full bg-green-600 hover:bg-green-700 text-white rounded-xl py-4 font-semibold mt-3 text-base btn-press transition-colors" style="min-height:52px">Save Attendance</button>
 </div>
@@ -317,9 +334,10 @@
   <h2 class="text-xl font-bold mb-3 dark:text-dark-text">Expenses</h2>
   <div id="profitCard" class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4"></div>
   <input id="expDesc" placeholder="Description (e.g. Whiteboard markers)" maxlength="80" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 mb-2 text-base focus:border-primary-500 outline-none">
-  <div class="relative mb-2"><span class="absolute left-4 top-3 text-slate-500">₹</span><input id="expAmount" type="number" placeholder="Amount" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 pl-8 text-base focus:border-primary-500 outline-none"></div>
+  <div class="relative mb-2"><span class="absolute left-4 top-3 text-slate-500">₹</span><input id="expAmount" type="number" min="1" step="0.01" inputmode="decimal" aria-label="Expense amount in rupees" placeholder="Amount" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 pl-8 text-base focus:border-primary-500 outline-none"></div>
   <select id="expCat" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 mb-3 text-base"><option>Rent</option><option>Supplies</option><option>Printing</option><option>Transport</option><option>Other</option></select>
-  <button onclick="addExpense()" class="w-full bg-slate-700 hover:bg-slate-800 text-white rounded-xl py-3 font-semibold mb-4 text-base btn-press transition-colors" style="min-height:48px">Add Expense</button>
+  <p id="expenseSaveStatus" role="alert" class="hidden mb-3 text-sm text-red-700"></p>
+  <button onclick="addExpense()" id="addExpenseBtn" class="w-full bg-slate-700 hover:bg-slate-800 text-white rounded-xl py-3 font-semibold mb-4 text-base btn-press transition-colors" style="min-height:48px">Add Expense</button>
   <div id="expList"></div>
 </div>
 
@@ -329,7 +347,7 @@
   <p id="repMonth" class="text-sm text-slate-500 dark:text-dark-muted mb-4"></p>
   <div id="repSummary" class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4"></div>
   <div id="repTable" class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4"></div>
-  <button onclick="exportReport()" class="w-full bg-green-600 hover:bg-green-700 text-white rounded-xl py-4 font-semibold text-base btn-press transition-colors" style="min-height:52px">📤 Export via WhatsApp (Pro)</button>
+  <button onclick="exportReport()" class="w-full bg-green-600 hover:bg-green-700 text-white rounded-xl py-4 font-semibold text-base btn-press transition-colors" style="min-height:52px">Export via WhatsApp (Pro)</button>
 </div>
 
 <!-- ══════════ SETTINGS ══════════ -->
@@ -347,11 +365,11 @@
     <p class="text-xs text-slate-400 dark:text-dark-muted mb-1">Got an activation code from admin via email? Enter it here:</p>
     <div class="flex gap-2">
       <input id="manualCode" placeholder="FB-XXXX-XXXXX" class="flex-1 border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 font-mono text-sm focus:border-primary-500 outline-none">
-      <button onclick="activateManual()" class="bg-green-600 hover:bg-green-700 text-white rounded-xl px-4 font-medium text-sm btn-press transition-colors">Activate</button>
+      <button id="activateBtn" onclick="activateManual()" class="bg-green-600 hover:bg-green-700 text-white rounded-xl px-4 font-medium text-sm btn-press transition-colors">Activate</button>
     </div>
   </div>
   <div class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4">
-    <p class="font-semibold mb-2 dark:text-dark-text">📅 Working Days</p>
+    <p class="font-semibold mb-2 dark:text-dark-text">Working Days</p>
     <p class="text-xs text-slate-500 dark:text-dark-muted mb-3">Select your class days. Attendance auto-skips off days.</p>
     <div class="flex gap-1 mb-3" id="workingDays">
       <button onclick="toggleWorkDay(0)" id="wd0" class="flex-1 text-xs py-2 rounded-lg border-2 border-slate-200 dark:border-dark-border text-slate-500 dark:text-dark-muted btn-press">Sun</button>
@@ -366,26 +384,72 @@
   <div id="accountCard" class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4"></div>
   
   <!-- Sleek Download / Install App Button inside Settings -->
-  <button id="settingsInstallBtn" onclick="installPwa()" class="hidden w-full bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-4 font-semibold text-base mt-2 mb-4 btn-press transition-colors" style="min-height:52px">📥 Download / Install App</button>
+  <button id="settingsInstallBtn" onclick="installPwa()" class="hidden w-full bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-4 font-semibold text-base mt-2 mb-4 btn-press transition-colors" style="min-height:52px">Download / Install App</button>
   <div id="referralCard" class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4"></div>
   <div class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4">
     <p class="font-semibold mb-2 dark:text-dark-text">Support</p>
-    <a href="https://wa.me/919973898852?text=Hi!%20I%20need%20help%20with%20FeeBook" target="_blank" class="block text-center bg-green-600 hover:bg-green-700 text-white rounded-xl py-3 font-medium btn-press transition-colors">💬 WhatsApp Support</a>
-    <p class="text-xs text-slate-400 dark:text-dark-muted mt-1 text-center">Usually replies within 24 hours</p>
+    <a href="https://wa.me/919973898852?text=Hi!%20I%20need%20help%20with%20FeeBook" target="_blank" class="block text-center bg-green-600 hover:bg-green-700 text-white rounded-xl py-3 font-medium btn-press transition-colors">WhatsApp Support</a>
+
   </div>
   <div class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4">
     <p class="font-semibold mb-1 dark:text-dark-text">About</p>
-    <p class="text-sm text-slate-500 dark:text-dark-muted">FeeBook v3.0<br>Built by an 11th grade student for Indian tuition teachers 🇮🇳</p>
+    <p class="text-sm text-slate-500 dark:text-dark-muted">FeeBook v3.0<br>Fee tracker for Indian tuition teachers (in development)</p>
   </div>
   <button onclick="doLogout()" class="w-full bg-red-600 hover:bg-red-700 text-white rounded-xl py-4 font-semibold text-base mt-2 btn-press transition-colors" style="min-height:52px">Logout</button>
 </div>
 
+<!-- User-reviewed reminder; no message is sent automatically. -->
+<dialog id="reminderDialog" aria-labelledby="reminderTitle" aria-describedby="reminderCaution">
+  <div class="reminder-card">
+    <h2 id="reminderTitle">Review reminder</h2>
+    <p id="reminderCaution">Check the current fee and payment history before sharing. Other devices, earlier balances and bank transfers may not be reflected.</p>
+    <p id="reminderRecipient"></p>
+    <pre id="reminderText"></pre>
+    <div class="reminder-actions">
+      <button id="cancelReminderBtn" type="button">Cancel</button>
+      <a id="openReminderLink" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+    </div>
+    <p class="reminder-footnote">WhatsApp opens only after you choose to continue. Review the recipient before sending.</p>
+  </div>
+</dialog>
+
+<dialog id="statementDialog" aria-labelledby="statementTitle" aria-describedby="statementCaution">
+  <div class="statement-card">
+    <h2 id="statementTitle">Review monthly statement</h2>
+    <p id="statementCaution">This is not a payment receipt. Check records, earlier balances and bank transfers independently. The current fee may differ from past fees.</p>
+    <pre id="statementText"></pre>
+    <div class="statement-actions"><button id="cancelStatementBtn" type="button">Cancel</button><button id="nativeStatementBtn" type="button">Share…</button><a id="whatsappStatementLink" target="_blank" rel="noopener noreferrer">Open WhatsApp</a></div>
+    <p>Choose and verify the recipient before sending.</p>
+  </div>
+</dialog>
+
+<dialog id="paymentRecordDialog" aria-labelledby="paymentRecordTitle" aria-describedby="paymentRecordCaution">
+  <div class="statement-card">
+    <h2 id="paymentRecordTitle">Review payment record</h2>
+    <p id="paymentRecordCaution">This is one entry, not a monthly statement or bank confirmation. Check the record and recipient before sharing.</p>
+    <pre id="paymentRecordText"></pre>
+    <div class="statement-actions"><button id="cancelPaymentRecordBtn" type="button">Cancel</button><button id="nativePaymentRecordBtn" type="button">Share…</button><a id="whatsappPaymentRecordLink" target="_blank" rel="noopener noreferrer">Open WhatsApp</a></div>
+    <p>The record can change after this check. Verify cash, bank or UPI separately.</p>
+  </div>
+</dialog>
+
+<dialog id="reportShareDialog" aria-labelledby="reportShareTitle" aria-describedby="reportShareCaution">
+  <div class="statement-card">
+    <h2 id="reportShareTitle">Review report summary</h2>
+    <p id="reportShareCaution">This is a WhatsApp text summary, not a CSV export or a verified accounting report. Check the numbers before sharing.</p>
+    <pre id="reportShareText"></pre>
+    <div class="statement-actions"><button id="cancelReportShareBtn" type="button">Cancel</button><a id="whatsappReportLink" target="_blank" rel="noopener noreferrer">Open WhatsApp</a></div>
+    <p>Choose and verify the recipient before sending.</p>
+  </div>
+</dialog>
+
 <!-- BOTTOM NAV -->
 <div id="bottomNav" class="hidden md:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-dark-card border-t border-slate-200 dark:border-dark-border max-w-md mx-auto flex justify-around py-2 z-40">
-  <button onclick="show('appScreen')" class="flex flex-col items-center text-primary-600 dark:text-primary-400 text-xs font-medium py-1 px-3 btn-press">🏠<span class="mt-1">Home</span></button>
-  <button onclick="show('studentsScreen')" class="flex flex-col items-center text-slate-500 dark:text-dark-muted text-xs font-medium py-1 px-3 btn-press">👥<span class="mt-1">Students</span></button>
-  <button onclick="show('reportsScreen'); renderReports()" class="flex flex-col items-center text-slate-500 dark:text-dark-muted text-xs font-medium py-1 px-3 btn-press">📊<span class="mt-1">Reports</span></button>
-  <button onclick="show('settingsScreen'); renderSettings()" class="flex flex-col items-center text-slate-500 dark:text-dark-muted text-xs font-medium py-1 px-3 btn-press">⚙️<span class="mt-1">Settings</span></button>
+  <button onclick="show('appScreen')" class="flex flex-col items-center text-primary-600 dark:text-primary-400 text-xs font-medium py-1 px-3 btn-press"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 10.5 12 3.7l8.5 6.8v9.2H14v-6h-4v6H3.5v-9.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="mt-1">Home</span></button>
+  <button onclick="show('studentsScreen')" class="flex flex-col items-center text-slate-500 dark:text-dark-muted text-xs font-medium py-1 px-3 btn-press"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 19v-1a5.5 5.5 0 0 1 11 0v1h-11ZM16 5.3a3 3 0 0 1 0 5.4M17 13.1c2.1.5 3.5 2.4 3.5 4.9v1H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="mt-1">Students</span></button>
+  <button id="navPaymentShortcut" type="button" class="flex flex-col items-center text-xs font-medium py-1 px-3 btn-press"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 8h8M8 12h8M8 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="mt-1">Payments</span></button>
+  <button onclick="if (show('reportsScreen')) renderReports()" class="flex flex-col items-center text-slate-500 dark:text-dark-muted text-xs font-medium py-1 px-3 btn-press"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h16M6.5 17V11M12 17V5M17.5 17V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="mt-1">Reports</span></button>
+  <button onclick="if (show('settingsScreen')) renderSettings()" class="flex flex-col items-center text-slate-500 dark:text-dark-muted text-xs font-medium py-1 px-3 btn-press"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h2m4 0h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="7" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="17" r="2" stroke="currentColor" stroke-width="1.6"/></svg><span class="mt-1">Settings</span></button>
 </div>
 
   <script>
@@ -393,8 +457,32 @@
 
 /* ===== Helpers / Cache ===== */
 const CACHE_TTL = 5 * 60 * 1000;
-const ym = d => d.toISOString().slice(0, 7);
+// Use the user's local calendar, not UTC, for fee periods and date inputs.
+const ym = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+const nextMonthStart = d => {
+  const next = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+  return `${ym(next)}-01`;
+};
+const localDate = d => `${ym(d)}-${String(d.getDate()).padStart(2, '0')}`;
 const clean = s => (s || '').replace(/[<>"'&]/g, '').trim();
+
+// Legacy forms are INR-only. This validates entry text; it does not make
+// historical data or downstream floating-point balance calculations exact.
+function parseLegacyRupees(value) {
+  if (typeof value !== 'string') return null;
+  const raw = value.trim();
+  if (raw.length > 64 || !/^\d+(?:\.\d{1,2})?$/.test(raw)) return null;
+  const [wholeRaw, fraction = ''] = raw.split('.');
+  const whole = wholeRaw.replace(/^0+(?=\d)/, '');
+  const decimals = fraction.padEnd(2, '0');
+  const minorText = (whole + decimals).replace(/^0+(?=\d)/, '');
+  let minor;
+  try { minor = BigInt(minorText); } catch (_) { return null; }
+  if (minor > BigInt(Number.MAX_SAFE_INTEGER)) return null;
+  const result = Number(whole + '.' + decimals);
+  if (!Number.isFinite(result) || result.toFixed(2) !== whole + '.' + decimals) return null;
+  return result;
+}
 
 function cacheSet(key, data) {
   try { localStorage.setItem('fb_' + key, JSON.stringify({ data, ts: Date.now() })); }
@@ -411,12 +499,20 @@ function cacheGet(key, maxAge = CACHE_TTL) {
 }
 function cacheInvalidate(key) { localStorage.removeItem('fb_' + key); }
 function clearOldCache() {
-  Object.keys(localStorage).filter(k => k.startsWith('fb_')).forEach(k => localStorage.removeItem(k));
+  // Do not silently discard payments when freeing cached data.
+  Object.keys(localStorage).filter(k => k.startsWith('fb_') && k !== 'fb_offline_queue').forEach(k => localStorage.removeItem(k));
 }
 
 /* ===== Globals ===== */
 let sb = null;
 let user = null, profile = null;
+let accountEpoch = 0;
+let homeworkLoadSequence = 0;
+let settingsLoadSequence = 0, proLoadSequence = 0;
+let reminderRequestSequence = 0, reminderPreview = null;
+let expenseRows = [], expensePage = 0, expenseViewKey = null, expenseViewSequence = null;
+let reportPage = 0, reportViewKey = null, reportViewSequence = null;
+const reportPageSize = 50, expensePageSize = 50;
 let students = [], payments = [];
 let month = new Date();
 let selectedMode = null;
@@ -424,6 +520,7 @@ let currentDetail = null;
 let sessionHandled = false;
 let attState = {};
 let notesTimer = null;
+let notesDirty = false, notesSaving = false, notesRevision = 0;
 let BMC_PAGE = '#';
 
 let deferredPwaPrompt = null;
@@ -470,6 +567,18 @@ function toast(msg, color = 'bg-green-600', onClick = null) {
 }
 
 function show(id) {
+  const detailScreen = document.getElementById('studentDetailScreen');
+  if (id !== 'studentDetailScreen' && id !== 'authScreen' && detailScreen && !detailScreen.classList.contains('hidden') && !canLeaveNotes()) return false;
+  const attScreen = document.getElementById('attendanceScreen');
+  if (id !== 'attendanceScreen' && id !== 'authScreen' && attScreen && !attScreen.classList.contains('hidden')) {
+    if (attendanceSaving) { toast('Attendance is saving. Please wait.', 'bg-yellow-600'); return false; }
+    if (attendanceDirtyStudents.size && !confirm('You have unsaved attendance changes. Leave without saving?')) return false;
+    attendanceDirtyStudents.clear();
+  }
+  closeReminderPreview();
+  closeStatementPreview();
+  closePaymentRecordPreview();
+  closeReportSharePreview();
   SCREENS.forEach(s => {
     const el = document.getElementById(s);
     if (el) el.classList.add('hidden');
@@ -483,6 +592,7 @@ function show(id) {
   document.getElementById('bottomNav').classList.toggle('hidden', hideNav.includes(id));
   if (id === 'appScreen') renderDashboard();
   if (id === 'studentsScreen') renderStudents();
+  return true;
 }
 
 
@@ -516,12 +626,12 @@ function initDarkMode() {
   const isDark = saved !== null ? saved === 'true' : prefersDark;
   document.documentElement.classList.toggle('dark', isDark);
   const btn = document.getElementById('darkToggle');
-  if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+  if (btn) btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
 }
 function toggleDarkMode() {
   const isDark = document.documentElement.classList.toggle('dark');
   localStorage.setItem('fb_darkmode', isDark);
-  document.getElementById('darkToggle').textContent = isDark ? '☀️' : '🌙';
+  document.getElementById('darkToggle').setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
   document.getElementById('themeColor').content = isDark ? '#0f172a' : '#2563EB';
 }
 
@@ -591,6 +701,47 @@ function updateWorkingDayUI() {
   });
 }
 
+// Clear in-memory account context on sign-out or a different account.
+// Pending payment rows are intentionally retained; they are not a secure vault.
+function clearAccountView() {
+  accountEpoch++; homeworkLoadSequence++; settingsLoadSequence++; proLoadSequence++;
+  closeReminderPreview();
+  closeStatementPreview();
+  closePaymentRecordPreview();
+  closeReportSharePreview();
+  clearTimeout(notesTimer); notesTimer = null; notesDirty = false; notesSaving = false; notesRevision++;
+  dashboardLoadSequence++; dashboardReadyKey = null; paidByStudent = new Map(); balancesByStudent = new Map(); dashboardAmounts = null;
+  detailAttendanceRequest++; attendanceLoadSequence++; attendanceReadyKey = null;
+  students = []; payments = []; profile = null; currentDetail = null; attState = {};
+  expenseRows = []; expensePage = 0; expenseViewKey = null; expenseViewSequence = null;
+  reportPage = 0; reportViewKey = null; reportViewSequence = null;
+  attendanceStudents = []; attendanceBaseline = new Map(); attendanceDirtyStudents.clear(); attendanceSelection = null; attendanceSaving = false;
+  window.proCached = false;
+  for (const id of ['stuNotes','studentSearch','dashboardSearch','payNote','stuName','stuParentPhone','stuStudentPhone','stuFee','stuBatch','hwText','hwSubject','hwTopic','hwLink','hwDate','hwBatch','expDesc','expAmount','expCat','loginEmail','loginPassword','regName','regPhone','regEmail','regPassword','regReferral','forgotEmail','payStudentId','payAmount','manualCode']) {
+    const el = document.getElementById(id); if (el) el.value = '';
+  }
+  const addButton = document.getElementById('addStuBtn'); if (addButton) { addButton.disabled = false; addButton.textContent = 'Save Student'; }
+  const addStatus = document.getElementById('studentSaveStatus'); if (addStatus) { addStatus.textContent = ''; addStatus.classList.add('hidden'); }
+  for (const [buttonId, label, statusId] of [['saveHomeworkBtn','Save','homeworkSaveStatus'],['addExpenseBtn','Add Expense','expenseSaveStatus']]) {
+    const button = document.getElementById(buttonId); if (button) { button.disabled = false; button.textContent = label; }
+    const status = document.getElementById(statusId); if (status) { status.textContent = ''; status.classList.add('hidden'); }
+  }
+  const activateBtn = document.getElementById('activateBtn'); if (activateBtn) { activateBtn.disabled = false; activateBtn.textContent = 'Activate'; }
+  const badge = document.getElementById('proBadge'); if (badge) badge.textContent = '—';
+  const expiry = document.getElementById('expiryBanner'); if (expiry) { expiry.textContent = ''; expiry.classList.add('hidden'); }
+  const editor = document.getElementById('stuNotes'); if (editor) editor.disabled = false;
+  for (const id of ['studentList','allStudents','detName','detBatch','detSummary','detPayments','detAttendance','hwList','attList','attProgress','expList','profitCard','repTable','repSummary','accountCard','proCard','referralCard','teacherName','payStudentInfo','myCode']) {
+    const el = document.getElementById(id); if (el) el.textContent = '';
+  }
+  for (const id of ['totalStudents','totalCollected','totalPending']) { const el = document.getElementById(id); if (el) el.textContent = '—'; }
+  const pendingNotice = document.getElementById('pendingPaymentNotice'); if (pendingNotice) pendingNotice.classList.add('hidden');
+  const offlineNotice = document.getElementById('offlineBanner'); if (offlineNotice) offlineNotice.classList.add('hidden');
+  const syncBtn = document.getElementById('syncPendingBtn'); if (syncBtn) { syncBtn.disabled = false; syncBtn.textContent = 'Check and sync'; }
+  const avatar = document.getElementById('teacherAvatar'); if (avatar) { avatar.removeAttribute('src'); avatar.alt = ''; avatar.classList.add('hidden'); }
+  const call = document.getElementById('detCall'); if (call) call.removeAttribute('href');
+  try { clearOldCache(); } catch (_) {}
+}
+
 /* ===== Init (Supabase config from /api/config) ===== */
 async function initApp() {
   initDarkMode();
@@ -606,11 +757,14 @@ async function initApp() {
     BMC_PAGE = config.bmc || '#';
 
     sb.auth.onAuthStateChange((event, session) => {
-      if (session && !sessionHandled) {
+      const nextUser = session?.user || null;
+      const changed = !!user && (!nextUser || user.id !== nextUser.id);
+      if (changed) clearAccountView();
+      if (nextUser && (!sessionHandled || changed)) {
         sessionHandled = true;
-        user = session.user;
+        user = nextUser;
         loadApp();
-      } else if (!session && event !== 'INITIAL_SESSION') {
+      } else if (!nextUser) {
         sessionHandled = false;
         user = null;
         hideLoading();
@@ -745,10 +899,14 @@ async function doLogout() {
 
 /* ===== LOAD APP ===== */
 async function loadApp() {
+  if (!user) return;
+  const ownerId = user.id, epoch = accountEpoch;
+  const isCurrentAccount = () => !!user && user.id === ownerId && accountEpoch === epoch;
   hideLoading();
 
   // fetch profile
-  const { data } = await sb.from('profiles').select('*').eq('id', user.id).single();
+  const { data } = await sb.from('profiles').select('*').eq('id', ownerId).single();
+  if (!isCurrentAccount()) return;
   profile = data || { 
     name: user.user_metadata?.name || user.user_metadata?.full_name || 'Teacher', 
     phone: user.user_metadata?.phone || '' 
@@ -766,6 +924,7 @@ async function loadApp() {
         name: metaName,
         phone: metaPhone
       });
+      if (!isCurrentAccount()) return;
       profile.name = metaName;
       profile.phone = metaPhone;
 
@@ -780,6 +939,7 @@ async function loadApp() {
     }
   }
 
+  if (!isCurrentAccount()) return;
   document.getElementById('teacherName').textContent = '👋 ' + (profile.name || 'Teacher');
   
   // Google avatar — reads directly from auth metadata, no storage/bandwidth cost
@@ -794,7 +954,9 @@ async function loadApp() {
     }
   }
 
+  if (!isCurrentAccount()) return;
   await refreshPro();
+  if (!isCurrentAccount()) return;
   show('appScreen');
   renderSettings();
 
@@ -810,14 +972,25 @@ async function loadApp() {
 
 
 async function refreshPro() {
-  const cacheKey = `pro_${user.id}`;
+  if (!user) return;
+  const ownerId = user.id, epoch = accountEpoch, sequence = ++proLoadSequence;
+  const isCurrent = () => !!user && user.id === ownerId && accountEpoch === epoch && proLoadSequence === sequence;
+  const cacheKey = `pro_${ownerId}`;
   let isPro = cacheGet(cacheKey, 60000);
   if (isPro === null) {
-    const { data } = await sb.rpc('check_pro_status');
-    isPro = !!data;
+    let result;
+    try { result = await sb.rpc('check_pro_status'); } catch (_) { result = null; }
+    if (!isCurrent()) return;
+    if (!result || result.error || typeof result.data !== 'boolean') {
+      window.proCached = false;
+      const badge = document.getElementById('proBadge'); if (badge) badge.textContent = 'STATUS UNAVAILABLE';
+      const banner = document.getElementById('expiryBanner'); if (banner) { banner.textContent = 'Could not verify plan status. Please reconnect and try again.'; banner.classList.remove('hidden'); }
+      return;
+    }
+    isPro = result.data;
     cacheSet(cacheKey, isPro);
   }
-
+  if (!isCurrent()) return;
   window.proCached = isPro;
 
   const badge = document.getElementById('proBadge');
@@ -829,11 +1002,16 @@ async function refreshPro() {
   }
 
   // expiry banner
-  const { data: subs } = await sb.from('subscriptions')
-    .select('expiry_date').eq('teacher_id', user.id)
-    .order('expiry_date', { ascending: false }).limit(1);
-
+  let subResult;
+  try { subResult = await sb.from('subscriptions').select('expiry_date').eq('teacher_id', ownerId)
+    .order('expiry_date', { ascending: false }).limit(1); }
+  catch (_) { subResult = null; }
+  if (!isCurrent()) return;
   const banner = document.getElementById('expiryBanner');
+  if (!subResult || subResult.error || !Array.isArray(subResult.data)) {
+    banner.textContent = 'Could not load subscription expiry. Please try again.'; banner.classList.remove('hidden'); return;
+  }
+  const subs = subResult.data;
   const exp = subs?.[0] ? new Date(subs[0].expiry_date) : null;
 
   if (exp && exp > new Date()) {
@@ -845,30 +1023,136 @@ async function refreshPro() {
     } else banner.classList.add('hidden');
   } else if (subs?.[0] && !isPro) {
     banner.className = 'mx-4 mt-3 rounded-xl p-3 text-sm font-medium bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400';
-    banner.textContent = 'Pro expired — your data is safe. Email frankmanvideo@gmail.com to renew ₹99';
+    banner.textContent = 'Pro expired — email frankmanvideo@gmail.com to renew ₹99';
     banner.classList.remove('hidden');
   } else banner.classList.add('hidden');
 }
 
 /* ===== Dashboard Data ===== */
-async function loadDashboardData(forceRefresh = false) {
-  const cacheKey = `dashboard_${user.id}_${ym(month)}`;
-  if (!forceRefresh) {
-    const cached = cacheGet(cacheKey);
-    if (cached) { students = cached.students; payments = cached.payments; return; }
+// Only a complete response for the current account and month may drive balances.
+// Database INR amounts may be returned as numbers or decimal strings with
+// trailing scale zeroes. Refuse signs, exponents, sub-paise values and unsafe
+// magnitudes. This is a loader guard, not a database constraint or ledger.
+function existingPaymentPaise(value) {
+  if (typeof value !== 'number' && typeof value !== 'string') return null;
+  if (typeof value === 'number' && !Number.isFinite(value)) return null;
+  const text = String(value).trim();
+  if (!text || text.length > 64 || !/^\d+(?:\.\d+)?$/.test(text)) return null;
+  const [whole, fraction = ''] = text.split('.');
+  if (fraction.slice(2).replace(/0/g, '') !== '') return null;
+  const digits = (whole + fraction.slice(0,2).padEnd(2,'0')).replace(/^0+(?=\d)/, '');
+  let units; try { units = BigInt(digits); } catch (_) { return null; }
+  if (units <= 0n || units > BigInt(Number.MAX_SAFE_INTEGER)) return null;
+  const paise = Number(units);
+  return paymentPaiseToRupees(paise) === null ? null : paise;
+}
+function paymentPaiseToRupees(paise) {
+  if (!Number.isSafeInteger(paise) || paise < 0) return null;
+  const canonical = `${Math.floor(paise / 100)}.${String(paise % 100).padStart(2, '0')}`;
+  const rupees = paise / 100;
+  return Number.isFinite(rupees) && rupees.toFixed(2) === canonical ? rupees : null;
+}
+let dashboardLoadSequence = 0;
+let dashboardReadyKey = null;
+let paidByStudent = new Map();
+let balancesByStudent = new Map();
+let dashboardAmounts = null;
+function dashboardKey() {
+  return user ? `${user.id}_${ym(month)}` : null;
+}
+function dashboardIsReady() {
+  return !!dashboardReadyKey && dashboardReadyKey === dashboardKey();
+}
+function requireDashboardData() {
+  if (dashboardIsReady()) return true;
+  toast('Payment data is unavailable. Reload the dashboard before continuing.', 'bg-red-600');
+  return false;
+}
+// Keyset pages avoid an implicit PostgREST row cap silently truncating balances.
+// Count and ID checks catch many concurrent changes, but are not a database snapshot.
+async function loadAllDashboardPages(makeQuery, isCurrent) {
+  const pageSize = 500;
+  const maxRows = 50000;
+  let expectedTotal = null, lastId = null;
+  const rows = [];
+  while (true) {
+    let query = makeQuery();
+    if (lastId !== null) query = query.gt('id', lastId);
+    const result = await query.order('id', { ascending: true }).limit(pageSize);
+    if (!isCurrent()) throw new Error('Dashboard load superseded');
+    if (!result || result.error || !Array.isArray(result.data) || !Number.isSafeInteger(result.count) || result.count < 0) throw new Error('Incomplete dashboard page');
+    if (expectedTotal === null) expectedTotal = result.count;
+    if (expectedTotal > maxRows || result.count !== expectedTotal - rows.length || result.data.length > result.count) throw new Error('Dashboard data changed or exceeds limit');
+    if (result.count === 0) {
+      if (result.data.length !== 0) throw new Error('Unexpected rows');
+      return rows;
+    }
+    if (!result.data.length) throw new Error('Empty page before end');
+    for (const row of result.data) {
+      if (!row || typeof row.id !== 'string' || !row.id || (lastId !== null && row.id <= lastId)) throw new Error('Invalid or duplicate page order');
+      lastId = row.id;
+      rows.push(row);
+    }
+    if (rows.length === expectedTotal) return rows;
   }
-
+}
+async function loadDashboardData(forceRefresh = false) {
+  const key = dashboardKey();
+  const sequence = ++dashboardLoadSequence;
+  dashboardReadyKey = null;
+  if (!key || !user) return 'error';
+  const teacherId = user.id;
   const start = ym(month) + '-01';
-  const end = new Date(month.getFullYear(), month.getMonth() + 1, 1).toISOString().slice(0, 10);
-
-  const [stuRes, payRes] = await Promise.all([
-    sb.from('students').select('*').eq('teacher_id', user.id).eq('is_active', true).order('name'),
-    sb.from('payments').select('*').eq('teacher_id', user.id).gte('payment_date', start).lt('payment_date', end)
-  ]);
-
-  students = stuRes.data || [];
-  payments = payRes.data || [];
-  cacheSet(cacheKey, { students, payments });
+  const end = nextMonthStart(month);
+  try {
+    // Do not reuse the old dashboard cache: older versions cached failed queries as empty arrays.
+    const isCurrent = () => sequence === dashboardLoadSequence && key === dashboardKey();
+    const [studentRows, paymentRows] = await Promise.all([
+      loadAllDashboardPages(() => sb.from('students').select('*', { count: 'exact' }).eq('teacher_id', teacherId).eq('is_active', true), isCurrent),
+      loadAllDashboardPages(() => sb.from('payments').select('*', { count: 'exact' }).eq('teacher_id', teacherId).gte('payment_date', start).lt('payment_date', end), isCurrent)
+    ]);
+    if (!isCurrent()) return 'stale';
+    // Preserve the current positive-fee policy but also reject sub-paise and
+    // amounts that cannot round-trip safely in the legacy rupee interface.
+    const feesPaise = new Map();
+    for (const student of studentRows) {
+      const fee = existingPaymentPaise(student.monthly_fee);
+      if (fee === null) throw new Error('Fee amount requires review');
+      feesPaise.set(student.id, fee);
+    }
+    const totalsPaise = new Map();
+    let allPaymentsPaise = 0;
+    for (const payment of paymentRows) {
+      const amountPaise = existingPaymentPaise(payment.amount);
+      if (typeof payment.student_id !== 'string' || !payment.student_id || amountPaise === null) throw new Error('Invalid payment amount or student');
+      const total = (totalsPaise.get(payment.student_id) || 0) + amountPaise;
+      allPaymentsPaise += amountPaise;
+      if (!Number.isSafeInteger(total) || paymentPaiseToRupees(total) === null ||
+          !Number.isSafeInteger(allPaymentsPaise) || paymentPaiseToRupees(allPaymentsPaise) === null) throw new Error('Unsafe payment total');
+      totalsPaise.set(payment.student_id, total);
+    }
+    const totals = new Map(Array.from(totalsPaise, ([id, paise]) => [id, paymentPaiseToRupees(paise)]));
+    const balances = new Map();
+    let activePaymentsPaise = 0, activeOutstandingPaise = 0;
+    for (const student of studentRows) {
+      const paid = totalsPaise.get(student.id) || 0;
+      const balance = Math.max(feesPaise.get(student.id) - paid, 0);
+      activePaymentsPaise += paid; activeOutstandingPaise += balance;
+      if (!Number.isSafeInteger(activePaymentsPaise) || paymentPaiseToRupees(activePaymentsPaise) === null ||
+          !Number.isSafeInteger(activeOutstandingPaise) || paymentPaiseToRupees(activeOutstandingPaise) === null ||
+          paymentPaiseToRupees(balance) === null) throw new Error('Unsafe dashboard total');
+      balances.set(student.id, paymentPaiseToRupees(balance));
+    }
+    const computedAmounts = {activePayments:paymentPaiseToRupees(activePaymentsPaise), activeOutstanding:paymentPaiseToRupees(activeOutstandingPaise), allPayments:paymentPaiseToRupees(allPaymentsPaise)};
+    students = studentRows.sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+    payments = paymentRows;
+    paidByStudent = totals; balancesByStudent = balances; dashboardAmounts = computedAmounts;
+    dashboardReadyKey = key;
+    return 'ok';
+  } catch (_) {
+    if (sequence !== dashboardLoadSequence || key !== dashboardKey()) return 'stale';
+    return 'error';
+  }
 }
 
 document.addEventListener('visibilitychange', () => {
@@ -880,7 +1164,10 @@ document.addEventListener('visibilitychange', () => {
 
 /* ===== Dashboard Render ===== */
 function getPaid(sid) {
-  return payments.filter(p => p.student_id === sid).reduce((t, p) => t + parseFloat(p.amount), 0);
+  return paidByStudent.get(sid) || 0;
+}
+function getStudentBalance(sid) {
+  return balancesByStudent.has(sid) ? balancesByStudent.get(sid) : null;
 }
 
 function changeMonth(delta) {
@@ -900,11 +1187,13 @@ function changeMonth(delta) {
     }
   }
 
+  dashboardReadyKey = null;
   month = newMonth;
   renderDashboard();
 }
 
 async function renderDashboard() {
+  updateOfflineBanner();
   document.getElementById('monthLabel').textContent =
     month.toLocaleString('en-IN', { month: 'long', year: 'numeric' });
 
@@ -915,57 +1204,116 @@ async function renderDashboard() {
       <div class="skeleton h-16 rounded-xl"></div>
     </div>`;
 
-  await loadDashboardData();
+  // Never leave prior totals on screen while the current month is loading.
+  ['totalStudents','totalCollected','totalPending'].forEach(id => document.getElementById(id).textContent = '—');
+  const status = await loadDashboardData();
+  if (status === 'stale') return;
+  if (status !== 'ok') {
+    document.getElementById('studentList').innerHTML = '<div role="alert" class="p-4 text-red-700">Could not load student and payment records. Balances are unavailable. <button type="button" onclick="renderDashboard()" class="underline font-bold">Try again</button></div>';
+    return;
+  }
 
-  let col = 0, pen = 0;
+  dashboardPage = 0;
+  renderDashboardPage();
+}
+
+let dashboardPage = 0;
+const dashboardPageSize = 50;
+function dashboardMatchingStudents() {
+  const query = (document.getElementById('dashboardSearch').value || '').trim().toLocaleLowerCase();
+  if (!query) return students;
+  return students.filter(s => `${s.name || ''} ${s.batch_name || ''}`.toLocaleLowerCase().includes(query));
+}
+function filterDashboard() {
+  dashboardPage = 0;
+  if (dashboardIsReady()) renderDashboardPage();
+}
+function changeDashboardPage(delta) {
+  if (!requireDashboardData()) return;
+  const maxPage = Math.max(0, Math.ceil(dashboardMatchingStudents().length / dashboardPageSize) - 1);
+  dashboardPage = Math.max(0, Math.min(maxPage, dashboardPage + delta));
+  renderDashboardPage();
+}
+/* Decorative, locally drawn avatars: no student photos or stored personal data. */
+const studentAvatarArt = [
+  `<circle cx="24" cy="24" r="23" fill="#a9efcf"/><path d="M14 10 11 5M34 10l3-5" stroke="#174b43" stroke-width="2" stroke-linecap="round"/><circle cx="10.5" cy="4.5" r="2.2" fill="#174b43"/><circle cx="37.5" cy="4.5" r="2.2" fill="#174b43"/><path d="M9 22c0-8 7-13 15-13s15 5 15 13c0 9-7 17-15 17S9 31 9 22Z" fill="#40c899"/><ellipse cx="18" cy="22" rx="3.1" ry="4" fill="#153f3a"/><ellipse cx="30" cy="22" rx="3.1" ry="4" fill="#153f3a"/><path d="M21 30q3 3 6 0" fill="none" stroke="#153f3a" stroke-width="2" stroke-linecap="round"/>`,
+  `<circle cx="24" cy="24" r="23" fill="#ffd5df"/><path d="M11 17 10 7l10 5M37 17l1-10-10 5" fill="#f58aa2" stroke="#7e3653" stroke-width="1.7" stroke-linejoin="round"/><circle cx="24" cy="25" r="14" fill="#ff9fb2"/><circle cx="19" cy="23" r="2" fill="#563145"/><circle cx="29" cy="23" r="2" fill="#563145"/><path d="M22 27q2 2 4 0m-2 1q0 3-3 3m3-3q0 3 3 3" fill="none" stroke="#563145" stroke-width="1.5" stroke-linecap="round"/><circle cx="15" cy="28" r="2" fill="#f17691"/><circle cx="33" cy="28" r="2" fill="#f17691"/>`,
+  `<circle cx="24" cy="24" r="23" fill="#dbd3ff"/><ellipse cx="17" cy="14" rx="4.5" ry="11" fill="#fff7ee" transform="rotate(-12 17 14)"/><ellipse cx="31" cy="14" rx="4.5" ry="11" fill="#fff7ee" transform="rotate(12 31 14)"/><ellipse cx="17" cy="13" rx="1.5" ry="6" fill="#efabc1" transform="rotate(-12 17 13)"/><ellipse cx="31" cy="13" rx="1.5" ry="6" fill="#efabc1" transform="rotate(12 31 13)"/><circle cx="24" cy="28" r="13" fill="#fff7ee"/><circle cx="19.5" cy="27" r="1.7" fill="#443956"/><circle cx="28.5" cy="27" r="1.7" fill="#443956"/><path d="M22 31q2 2 4 0" fill="none" stroke="#b96682" stroke-width="1.7" stroke-linecap="round"/>`,
+  `<circle cx="24" cy="24" r="23" fill="#ffe3ae"/><circle cx="13" cy="14" r="6" fill="#b4764d"/><circle cx="35" cy="14" r="6" fill="#b4764d"/><circle cx="24" cy="25" r="15" fill="#ca9163"/><ellipse cx="24" cy="30" rx="7" ry="5" fill="#f7d4aa"/><circle cx="18.5" cy="23" r="2" fill="#493022"/><circle cx="29.5" cy="23" r="2" fill="#493022"/><path d="M22 28h4l-2 3Z" fill="#493022"/><path d="M21 33q3 2 6 0" fill="none" stroke="#89543e" stroke-width="1.4" stroke-linecap="round"/>`,
+  `<circle cx="24" cy="24" r="23" fill="#b8ddff"/><path d="M24 8v4" stroke="#355781" stroke-width="2"/><circle cx="24" cy="7" r="2.5" fill="#ff9c81"/><rect x="9" y="13" width="30" height="26" rx="9" fill="#f8f6ef" stroke="#355781" stroke-width="1.6"/><rect x="13" y="18" width="22" height="13" rx="5" fill="#5176ae"/><circle cx="19" cy="24" r="2" fill="#fff"/><circle cx="29" cy="24" r="2" fill="#fff"/><path d="M20 35h8" stroke="#ef9c90" stroke-width="2" stroke-linecap="round"/>`
+];
+function studentAvatar(index) {
+  const variant = ((index % studentAvatarArt.length) + studentAvatarArt.length) % studentAvatarArt.length;
+  return `<span class="student-avatar" data-avatar="${variant + 1}" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false">${studentAvatarArt[variant]}</svg></span>`;
+}
+function renderDashboardPage() {
+  if (!dashboardIsReady()) return;
+  const {activePayments: col, activeOutstanding: pen} = dashboardAmounts;
   const groups = { Pending: [], Partial: [], Paid: [] };
-
-  students.forEach(s => {
+  const avatarIndexes = new Map(students.map((student, index) => [student.id, index]));
+  const matching = dashboardMatchingStudents();
+  document.getElementById('dashboardFilterStatus').textContent = `${matching.length} of ${students.length} students shown in this list`;
+  matching.forEach(s => {
     const p = getPaid(s.id);
-    const bal = Math.max(s.monthly_fee - p, 0);
-    col += p; pen += bal;
+    const bal = getStudentBalance(s.id);
     const g = p === 0 ? 'Pending' : bal > 0 ? 'Partial' : 'Paid';
     groups[g].push({ s, p, bal });
   });
 
   const colors = { Pending: 'red', Partial: 'yellow', Paid: 'green' };
-  const labels = { Pending: '❌ PENDING', Partial: '🟡 PARTIAL', Paid: '✅ PAID' };
+  const labels = { Pending: 'PENDING', Partial: 'PARTIAL', Paid: 'PAID' };
   let html = '';
+  let groupOffset = 0;
+  const pageStart = dashboardPage * dashboardPageSize;
+  const pageEnd = pageStart + dashboardPageSize;
 
-  for (const [g, arr] of Object.entries(groups)) {
+  for (const [g, all] of Object.entries(groups)) {
+    const arr = all.slice(Math.max(0, pageStart - groupOffset), Math.max(0, pageEnd - groupOffset));
+    groupOffset += all.length;
     if (!arr.length) continue;
     html += `<div class="bg-${colors[g]}-600 text-white rounded-t-xl px-4 py-2 text-sm font-bold mt-4 flex justify-between">
-      <span>${labels[g]}</span><span>${arr.length} student${arr.length > 1 ? 's' : ''}</span></div>`;
+      <span>${labels[g]}</span><span>${all.length} in this list</span></div>`;
     arr.forEach(({ s, p, bal }) => {
       const pct = Math.min(100, Math.round(p / s.monthly_fee * 100));
       html += `
         <div class="bg-white dark:bg-dark-card p-4 border-x border-b last:rounded-b-xl border-slate-100 dark:border-dark-border">
           <div class="flex justify-between items-start mb-1">
-            <button class="text-left font-bold text-slate-800 dark:text-dark-text text-base btn-press"
-              onclick="openDetail('${s.id}')">${s.name}</button>
-            <span class="text-xs text-slate-400 dark:text-dark-muted ml-2">${s.batch_name || ''}</span>
+            <button class="student-identity text-left font-bold text-slate-800 dark:text-dark-text text-base btn-press"
+              onclick="openDetail(${escapeHtmlText(JSON.stringify(s.id))})">${studentAvatar(avatarIndexes.get(s.id) ?? 0)}<span>${escapeHtmlText(s.name)}</span></button>
+            <span class="register-status">${g}</span><span class="register-batch text-xs text-slate-400 dark:text-dark-muted ml-2">${escapeHtmlText(s.batch_name || '')}</span>
           </div>
           <p class="text-sm text-slate-500 dark:text-dark-muted mb-2">
-            Fee ₹${s.monthly_fee} · Paid ₹${p}${g !== 'Paid' ? ` · Bal ₹${bal}` : ' ✓'}
+            Fee ₹${escapeHtmlText(s.monthly_fee)} · Paid ₹${p}${g !== 'Paid' ? ` · Bal ₹${bal}` : ' ✓'}
           </p>
           ${g !== 'Paid' ? `<div class="w-full bg-slate-100 dark:bg-dark-border rounded-full h-1.5 mb-2">
             <div class="bg-${colors[g]}-500 h-1.5 rounded-full transition-all duration-500" style="width:${pct}%"></div>
           </div>` : ''}
           <div class="flex gap-2">
-            <button onclick="openLog('${s.id}')"
+            <button onclick="openLog(${escapeHtmlText(JSON.stringify(s.id))})"
               class="flex-1 bg-primary-600 hover:bg-primary-700 text-white rounded-lg py-2 text-sm font-medium btn-press transition-colors"
               style="min-height:40px">Log Payment</button>
-            ${g !== 'Paid' ? `<button onclick="waRemind('${s.id}',${bal})"
+            ${g !== 'Paid' ? `<button onclick="waRemind(${escapeHtmlText(JSON.stringify(s.id))},${bal})"
               class="flex-1 bg-green-500 hover:bg-green-600 text-white rounded-lg py-2 text-sm font-medium btn-press transition-colors"
-              style="min-height:40px">💬 Remind</button>` : ''}
+              style="min-height:40px">Remind</button>` : ''}
           </div>
         </div>`;
     });
   }
 
+  if (matching.length > dashboardPageSize) {
+    const totalPages = Math.ceil(matching.length / dashboardPageSize);
+    html += `<nav aria-label="Student pages" class="flex justify-between items-center gap-2 mt-4 text-sm">
+      <button type="button" onclick="changeDashboardPage(-1)" ${dashboardPage === 0 ? 'disabled' : ''} class="px-3 py-2 border rounded-lg disabled:opacity-50">Previous</button>
+      <span aria-live="polite">Page ${dashboardPage + 1} of ${totalPages}</span>
+      <button type="button" onclick="changeDashboardPage(1)" ${dashboardPage + 1 >= totalPages ? 'disabled' : ''} class="px-3 py-2 border rounded-lg disabled:opacity-50">Next</button>
+    </nav>`;
+  }
+  if (!html && students.length && !matching.length) {
+    html = '<p class="text-center text-slate-500 dark:text-dark-muted mt-6">No matching students. Try a different name or group.</p>';
+  }
   document.getElementById('studentList').innerHTML = html ||
     `<div class="text-center text-slate-400 dark:text-dark-muted mt-12 p-4">
-      <div class="text-5xl mb-3">📚</div>
+      <div class="empty-book-icon" aria-hidden="true"></div>
       <p class="font-semibold text-lg">No students yet</p>
       <p class="text-sm mt-1">Tap "+ Student" to add your first student</p>
     </div>`;
@@ -977,103 +1325,135 @@ async function renderDashboard() {
 
 /* ===== Students ===== */
 async function loadStudents(forceRefresh = false) {
-  const cacheKey = `students_${user.id}`;
-  if (!forceRefresh) {
-    const cached = cacheGet(cacheKey);
-    if (cached) { students = cached; return; }
-  }
-  const { data } = await sb.from('students').select('*')
-    .eq('teacher_id', user.id).eq('is_active', true).order('name');
-  students = data || [];
-  cacheSet(cacheKey, students);
+  // Share the complete, validated dashboard data; never reuse old partial student caches.
+  return loadDashboardData(forceRefresh);
 }
 
 async function renderStudents() {
-  await loadStudents();
+  document.getElementById('allStudents').textContent = 'Loading students…';
+  const status = await loadStudents();
+  if (status === 'stale') return;
+  if (status !== 'ok') {
+    document.getElementById('allStudents').innerHTML = '<p role="alert">Could not load complete student and payment records. <button type="button" onclick="renderStudents()" class="underline font-bold">Try again</button></p>';
+    return;
+  }
   filterStudents();
 }
 
-function filterStudents() {
+let studentListPage = 0;
+const studentListPageSize = 50;
+function changeStudentListPage(delta) {
+  if (!dashboardIsReady()) return;
+  studentListPage += delta;
+  filterStudents(false);
+}
+function filterStudents(resetPage = true) {
+  if (!dashboardIsReady()) return;
+  if (resetPage) studentListPage = 0;
   const q = (document.getElementById('studentSearch').value || '').toLowerCase();
-  const filtered = students.filter(s => s.name.toLowerCase().includes(q));
-  document.getElementById('allStudents').innerHTML = filtered.map(s => `
-    <button onclick="openDetail('${s.id}')"
+  const filtered = students.filter(s => `${s.name || ''} ${escapeHtmlText(s.batch_name || '')}`.toLowerCase().includes(q));
+  const totalPages = Math.max(1, Math.ceil(filtered.length / studentListPageSize));
+  studentListPage = Math.max(0, Math.min(totalPages - 1, studentListPage));
+  const visible = filtered.slice(studentListPage * studentListPageSize, (studentListPage + 1) * studentListPageSize);
+  const avatarIndexes = new Map(students.map((student, index) => [student.id, index]));
+  let html = visible.map(s => `
+    <button onclick="openDetail(${escapeHtmlText(JSON.stringify(s.id))})"
       class="w-full bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-2 text-left btn-press hover:border-primary-200 transition-colors">
       <div class="flex justify-between items-center">
-        <span class="font-bold text-slate-800 dark:text-dark-text">${s.name}</span>
-        <span class="text-sm text-slate-500 dark:text-dark-muted">₹${s.monthly_fee}/mo</span>
+        <span class="student-list-identity">${studentAvatar(avatarIndexes.get(s.id) ?? 0)}<span class="font-bold text-slate-800 dark:text-dark-text">${escapeHtmlText(s.name)}</span></span>
+        <span class="text-sm text-slate-500 dark:text-dark-muted">₹${escapeHtmlText(s.monthly_fee)}/mo</span>
       </div>
-      <p class="text-xs text-slate-400 dark:text-dark-muted mt-0.5">${s.batch_name || 'No batch'}</p>
+      <p class="text-xs text-slate-400 dark:text-dark-muted mt-0.5">${escapeHtmlText(s.batch_name || 'No batch')}</p>
     </button>`).join('') ||
     '<p class="text-center text-slate-400 dark:text-dark-muted mt-6">No students found</p>';
+  if (totalPages > 1) {
+    html += `<nav aria-label="Student list pages" class="flex justify-between items-center gap-2 mt-4 text-sm">
+      <button type="button" onclick="changeStudentListPage(-1)" ${studentListPage === 0 ? 'disabled' : ''} class="px-3 py-2 border rounded-lg disabled:opacity-50">Previous</button>
+      <span aria-live="polite">Page ${studentListPage + 1} of ${totalPages} · ${filtered.length} students</span>
+      <button type="button" onclick="changeStudentListPage(1)" ${studentListPage + 1 >= totalPages ? 'disabled' : ''} class="px-3 py-2 border rounded-lg disabled:opacity-50">Next</button>
+    </nav>`;
+  }
+  document.getElementById('allStudents').innerHTML = html;
 }
 
 async function addStudent() {
   const name = clean(document.getElementById('stuName').value);
   const phone = document.getElementById('stuParentPhone').value.trim();
   const stuPhone = document.getElementById('stuStudentPhone').value.trim();
-  const fee = parseFloat(document.getElementById('stuFee').value);
+  const fee = parseLegacyRupees(document.getElementById('stuFee').value);
   const batch = clean(document.getElementById('stuBatch').value);
 
+  if (!user) return toast('Sign in before adding a student', 'bg-red-600');
   if (!name) return toast('Enter student name', 'bg-red-600');
   if (!/^[6-9]\d{9}$/.test(phone)) return toast('Parent phone must be 10 digits starting 6-9', 'bg-red-600');
   if (stuPhone && !/^[6-9]\d{9}$/.test(stuPhone)) return toast('Student phone must be 10 digits starting 6-9', 'bg-red-600');
-  if (!fee || fee < 1 || fee > 100000) return toast('Enter fee between ₹1 and ₹1,00,000', 'bg-red-600');
+  if (fee === null || fee < 1 || fee > 100000) return toast('Enter a fee from ₹1 to ₹1,00,000, with at most 2 decimal places.', 'bg-red-600');
 
-  const dup = students.find(s => s.name.toLowerCase() === name.toLowerCase());
+  const dup = students.find(s => String(s.name || '').toLowerCase() === name.toLowerCase());
   if (dup && !confirm(`"${dup.name}" already exists. Add anyway?`)) return;
 
-  const FREE_LIMIT = 25;
-  if (!window.proCached) {
-    const { count } = await sb.from('students')
-      .select('*', { count: 'exact', head: true })
-      .eq('teacher_id', user.id).eq('is_active', true);
-    if (count >= FREE_LIMIT) return toast(`Free plan: max ${FREE_LIMIT} students. Go Pro for unlimited!`, 'bg-slate-700');
-  }
-
   const btn = document.getElementById('addStuBtn');
-  btn.disabled = true; btn.textContent = 'Saving…';
+  if (btn.disabled) return;
+  const ownerId = user.id, requestEpoch = accountEpoch, requestMonth = ym(month);
+  const isCurrent = () => !!user && user.id === ownerId && accountEpoch === requestEpoch;
+  const status = document.getElementById('studentSaveStatus');
+  btn.disabled = true; btn.textContent = 'Checking…';
+  status.textContent = ''; status.classList.add('hidden');
 
-  // Try insert with student_phone; if column doesn't exist, retry without it
-  const insertData = {
-    teacher_id: user.id,
-    name,
-    parent_phone: phone,
-    monthly_fee: fee,
-    batch_name: batch
-  };
-  if (stuPhone) insertData.student_phone = stuPhone;
-
-  let { error } = await sb.from('students').insert(insertData);
-
-  if (error && String(error.message || '').toLowerCase().includes('student_phone')) {
-    // retry without student_phone
-    delete insertData.student_phone;
-    const retry = await sb.from('students').insert(insertData);
-    error = retry.error;
+  // Client-side check is only a convenience, not concurrent or server-side enforcement.
+  if (!window.proCached) {
+    let result;
+    try {
+      result = await sb.from('students').select('*', { count: 'exact', head: true })
+        .eq('teacher_id', ownerId).eq('is_active', true);
+    } catch (_) { result = null; }
+    if (!isCurrent()) return;
+    if (!result || result.error || !Number.isSafeInteger(result.count) || result.count < 0) {
+      status.textContent = 'Could not check the student limit. No student was added. Check your connection and try again.';
+      status.classList.remove('hidden'); btn.disabled = false; btn.textContent = 'Save Student'; return;
+    }
+    if (result.count >= 25) {
+      btn.disabled = false; btn.textContent = 'Save Student';
+      return toast('Free plan: max 25 students. Go Pro for unlimited!', 'bg-slate-700');
+    }
   }
 
+  const insertData = {teacher_id: ownerId, name, parent_phone: phone, monthly_fee: fee, batch_name: batch};
+  if (stuPhone) insertData.student_phone = stuPhone;
+  btn.textContent = 'Saving…';
+  let result;
+  try { result = await sb.from('students').insert(insertData); }
+  catch (_) { result = null; }
+  if (!isCurrent()) return;
+  if (!result || result.error) {
+    // A rejected or lost response can be ambiguous. Never retry the insert automatically,
+    // or silently drop a student phone number to work around a schema mismatch.
+    status.textContent = 'Save could not be confirmed. Check the student list or contact support before trying again. After checking, refresh to unlock this form. The student phone number was not silently removed.';
+    status.classList.remove('hidden'); btn.textContent = 'Check student list'; return;
+  }
   btn.disabled = false; btn.textContent = 'Save Student';
-  if (error) return toast(error.message, 'bg-red-600');
-
-  cacheInvalidate(`students_${user.id}`);
-  cacheInvalidate(`dashboard_${user.id}_${ym(month)}`);
-
+  cacheInvalidate(`students_${ownerId}`);
+  cacheInvalidate(`dashboard_${ownerId}_${requestMonth}`);
   ['stuName','stuParentPhone','stuStudentPhone','stuFee','stuBatch'].forEach(id => document.getElementById(id).value = '');
-
   toast('Student added ✓');
   show('appScreen');
 }
 
 /* ===== Payments ===== */
 function openLog(sid) {
-  const s = students.find(x => x.id === sid) || {};
+  if (!requireDashboardData()) return;
+  const s = students.find(x => x.id === sid);
+  if (!s || getStudentBalance(sid) === null) return toast('Student record is unavailable. Reload the dashboard.', 'bg-red-600');
   const p = getPaid(sid);
   document.getElementById('payStudentId').value = sid;
   document.getElementById('payStudentInfo').textContent =
-    `${s.name} — Fee ₹${s.monthly_fee} · Paid ₹${p} · Balance ₹${Math.max(s.monthly_fee - p, 0)}`;
-  document.getElementById('payDate').value = new Date().toISOString().slice(0, 10);
+    `${s.name} — Fee ₹${s.monthly_fee} · Paid ₹${p} · Balance ₹${getStudentBalance(s.id)}`;
+  document.getElementById('payDate').value = localDate(new Date());
   document.getElementById('payAmount').value = '';
+  document.getElementById('paymentSaveStatus').classList.add('hidden');
+  document.getElementById('paymentSaveStatus').textContent = '';
+  document.getElementById('savePayBtn').disabled = false;
+  document.getElementById('savePayBtn').textContent = 'Save Payment';
   document.getElementById('payNote').value = '';
   selectMode('');
   show('logPaymentScreen');
@@ -1089,23 +1469,29 @@ function selectMode(m) {
 }
 
 async function savePayment() {
+  if (!requireDashboardData()) return;
   const sid = document.getElementById('payStudentId').value;
-  const amt = parseFloat(document.getElementById('payAmount').value);
+  const amt = parseLegacyRupees(document.getElementById('payAmount').value);
   const note = clean(document.getElementById('payNote').value);
   const date = document.getElementById('payDate').value;
 
-  if (!amt || amt <= 0) return toast('Enter a valid amount', 'bg-red-600');
+  if (amt === null || amt <= 0) return toast('Enter a positive rupee amount with at most 2 decimal places.', 'bg-red-600');
   if (!selectedMode) return toast('Select Cash, UPI, or Bank', 'bg-red-600');
   if (!date) return toast('Select a payment date', 'bg-red-600');
 
   const s = students.find(x => x.id === sid);
-  const bal = s.monthly_fee - getPaid(sid);
-  if (amt > bal && bal > 0 && !confirm(`₹${amt} exceeds balance ₹${bal}. Continue as advance?`)) return;
+  if (!s) return toast('Student record is unavailable. Reload the dashboard.', 'bg-red-600');
+  const bal = getStudentBalance(sid);
+  if (date.slice(0, 7) !== ym(month)) {
+    if (!confirm('This payment date is outside the month shown on the dashboard. The displayed balance does not apply to that payment date. Continue?')) return;
+  } else if (amt > bal && !confirm(`₹${amt} exceeds this month's displayed balance ₹${bal}. Extra payment will not automatically reduce a later month's balance. Continue?`)) return;
 
   const btn = document.getElementById('savePayBtn');
+  if (btn.disabled) return;
   btn.disabled = true; btn.textContent = 'Saving…';
 
   const client_id = crypto.randomUUID();
+  const ownerId = user.id, paymentEpoch = accountEpoch, paymentPeriod = ym(month);
   const row = {
     client_id,
     student_id: sid,
@@ -1117,82 +1503,298 @@ async function savePayment() {
   };
 
   const saved = await savePaymentRow(row);
-
+  // Do not update another account's UI after a delayed payment response.
+  if (!user || user.id !== ownerId || accountEpoch !== paymentEpoch) return;
+  if (saved === 'storage-failed' || saved === 'uncertain-storage-failed') {
+    const status = document.getElementById('paymentSaveStatus');
+    status.textContent = saved === 'uncertain-storage-failed'
+      ? 'Save status is unknown and this browser could not keep a retry copy. Do not submit again. Check payment history when connected, or contact support.'
+      : 'This browser could not keep the offline payment. It was not sent. Record the details safely and try again when connected.';
+    status.classList.remove('hidden');
+    // Prevent repeat submission on this form; a failed network response can follow a successful commit.
+    btn.disabled = true; btn.textContent = 'Check payment status';
+    return;
+  }
   btn.disabled = false; btn.textContent = 'Save Payment';
 
-  cacheInvalidate(`dashboard_${user.id}_${ym(month)}`);
-  cacheInvalidate(`payments_${user.id}_${ym(month)}`);
+  cacheInvalidate(`dashboard_${ownerId}_${paymentPeriod}`);
+  cacheInvalidate(`payments_${ownerId}_${paymentPeriod}`);
 
-  if (saved) {
+  if (saved === 'saved') {
+    let undoInFlight = false, undoFinished = false;
     toast(`₹${amt} logged for ${s.name} ✓ — tap to undo`, 'bg-green-600', async () => {
-      const { error } = await sb.from('payments').delete().eq('client_id', client_id);
-      if (!error) {
-        cacheInvalidate(`dashboard_${user.id}_${ym(month)}`);
+      if (undoInFlight || undoFinished) return;
+      if (!user || user.id !== ownerId || accountEpoch !== paymentEpoch) return;
+      undoInFlight = true;
+      const outcome = await undoConfirmedPayment(client_id, ownerId);
+      if (!user || user.id !== ownerId || accountEpoch !== paymentEpoch) return;
+      undoFinished = true;
+      if (outcome === 'confirmed') {
+        cacheInvalidate(`dashboard_${ownerId}_${paymentPeriod}`);
+        cacheInvalidate(`payments_${ownerId}_${paymentPeriod}`);
         toast('Payment undone', 'bg-slate-700');
         renderDashboard();
+      } else {
+        toast('Undo could not be confirmed. Check payment history before trying again.', 'bg-red-600');
       }
     });
   } else {
-    toast('Saved offline — will sync when online', 'bg-yellow-600');
+    toast('Payment is waiting to sync. Do not enter it again; check its status after reconnecting.', 'bg-yellow-600');
   }
 
   show('appScreen');
 }
 
+// A returned matching deleted row is required; a lost response remains unknown.
+// This legacy hard delete is not an audit-safe reversal and is not launch-ready.
+async function undoConfirmedPayment(clientId, ownerId) {
+  try {
+    const { data, error } = await sb.from('payments').delete()
+      .eq('teacher_id', ownerId).eq('client_id', clientId)
+      .select('teacher_id,client_id').maybeSingle();
+    if (error || !data || data.teacher_id !== ownerId || data.client_id !== clientId) return 'unconfirmed';
+    return 'confirmed';
+  } catch (_) { return 'unconfirmed'; }
+}
+
 async function savePaymentRow(row) {
-  if (!navigator.onLine) { offlineQueue(row); return false; }
-  const { error } = await sb.from('payments').insert(row);
-  if (error) { offlineQueue(row); return false; }
-  return true;
+  const wasOnline = navigator.onLine;
+  if (wasOnline) {
+    try {
+      const { error } = await sb.from('payments').insert(row);
+      if (!error) return 'saved';
+      // A returned error may be a rejection or an uncertain result; don't call it confirmed.
+    } catch (_) {
+      // The server may have committed before the response was lost.
+    }
+  }
+  try {
+    await offlineQueue(row);
+    return 'queued';
+  } catch (_) {
+    return wasOnline ? 'uncertain-storage-failed' : 'storage-failed';
+  }
 }
 
 /* ===== Offline Queue for payments ===== */
-function offlineQueue(row) {
-  const q = JSON.parse(localStorage.getItem('fb_offline_queue') || '[]');
-  q.push(row);
-  localStorage.setItem('fb_offline_queue', JSON.stringify(q));
-  updateOfflineBanner();
+// All queue writers in this version cooperate through the same origin-wide lock.
+// Older tabs and browsers without Web Locks cannot be made safe by this code.
+async function withPaymentQueueLock(action, wait) {
+  if (!navigator.locks || typeof navigator.locks.request !== 'function') throw new Error('Safe queue locking unavailable');
+  if (!wait) return navigator.locks.request('feebook-payment-queue-v1', { mode: 'exclusive', ifAvailable: true }, lock => {
+    if (!lock) return false;
+    return action();
+  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+  try {
+    return await navigator.locks.request('feebook-payment-queue-v1', { mode: 'exclusive', signal: controller.signal }, lock => {
+      clearTimeout(timer);
+      if (!lock) throw new Error('Safe queue lock unavailable');
+      return action();
+    });
+  } finally { clearTimeout(timer); }
 }
+async function offlineQueue(row) {
+  await withPaymentQueueLock(() => {
+    const q = JSON.parse(localStorage.getItem('fb_offline_queue') || '[]');
+    if (!Array.isArray(q)) throw new Error('Invalid payment queue');
+    q.push(row);
+    localStorage.setItem('fb_offline_queue', JSON.stringify(q));
+  }, true);
+  try { updateOfflineBanner(); } catch (_) {}
+}
+// A unique-violation response is only confirmed when the server row matches.
+// Any missing data, unsupported numeric representation or read error stays pending.
+function comparablePaymentAmount(value) {
+  if (typeof value !== 'string' && typeof value !== 'number') return null;
+  const raw = String(value);
+  if (!/^\d+(?:\.\d+)?$/.test(raw)) return null;
+  const [whole, fractional = ''] = raw.split('.');
+  const normalizedWhole = whole.replace(/^0+(?=\d)/, '');
+  const normalizedFraction = fractional.replace(/0+$/, '');
+  return normalizedFraction ? normalizedWhole + '.' + normalizedFraction : normalizedWhole;
+}
+async function paymentAlreadyMatches(row, ownerId) {
+  if (!row || typeof row.client_id !== 'string' || !row.client_id || row.teacher_id !== ownerId) return false;
+  try {
+    const { data, error } = await sb.from('payments')
+      .select('client_id,teacher_id,student_id,amount,payment_mode,note,payment_date')
+      .eq('teacher_id', ownerId).eq('client_id', row.client_id).maybeSingle();
+    if (error || !data || !user || user.id !== ownerId) return false;
+    const left = comparablePaymentAmount(row.amount);
+    const right = comparablePaymentAmount(data.amount);
+    return left !== null && right !== null && left === right &&
+      ['client_id','teacher_id','student_id','payment_mode','note','payment_date']
+        .every(field => row[field] === data[field]);
+  } catch (_) { return false; }
+}
+let queueFlushRunning = false;
 async function flushOfflineQueue() {
-  if (!navigator.onLine) return;
+  if (!navigator.onLine || queueFlushRunning || !user) return;
+  queueFlushRunning = true;
+  try {
+  await withPaymentQueueLock(async () => {
   const q = JSON.parse(localStorage.getItem('fb_offline_queue') || '[]');
+  if (!Array.isArray(q)) throw new Error('Invalid payment queue');
   if (!q.length) return;
+  // Keep every failed or unconfirmed payment for review and retry.
+  // This is a partial legacy fix, not a complete multi-tab sync solution.
   let synced = 0;
+  const remaining = [];
+  const ownerId = user.id;
   for (const row of q) {
-    const { error } = await sb.from('payments').insert(row);
-    if (!error) synced++;
+    if (!user || user.id !== ownerId || row.teacher_id !== ownerId) { remaining.push(row); continue; }
+    try {
+      const { error } = await sb.from('payments').insert(row);
+      if (!user || user.id !== ownerId) { remaining.push(row); continue; }
+      if (!error) { synced++; continue; }
+      if (error.code === '23505' && await paymentAlreadyMatches(row, ownerId) && user && user.id === ownerId) {
+        synced++; // A matching server record confirms this exact queued payment.
+      } else remaining.push(row);
+    } catch (_) { remaining.push(row); }
   }
-  localStorage.setItem('fb_offline_queue', '[]');
-  if (synced > 0) toast(`Synced ${synced} offline payment${synced > 1 ? 's' : ''} ✓`);
+  // Re-read before saving so entries added during this sync survive.
+  const handled = new Set(q.map(row => row.client_id));
+  const latest = JSON.parse(localStorage.getItem('fb_offline_queue') || '[]');
+  const added = latest.filter(row => !handled.has(row.client_id));
+  localStorage.setItem('fb_offline_queue', JSON.stringify(remaining.concat(added)));
+  if (user && user.id === ownerId && synced > 0) toast(`Synced ${synced} offline payment${synced > 1 ? 's' : ''} ✓`);
+  if (user && user.id === ownerId && remaining.some(row => row && row.teacher_id === ownerId)) toast('Some payments are still waiting to sync. Do not clear browser data.', 'bg-yellow-600');
   updateOfflineBanner();
+  }, false);
+  } catch (_) {
+    toast('Could not safely sync queued payments. Keep browser data and try again.', 'bg-yellow-600');
+  } finally { queueFlushRunning = false; }
+}
+function localPendingPayments() {
+  try {
+    const raw = localStorage.getItem('fb_offline_queue');
+    const rows = raw === null ? [] : JSON.parse(raw);
+    if (!Array.isArray(rows) || rows.some(row => !row || typeof row !== 'object' || typeof row.teacher_id !== 'string' || !row.teacher_id || typeof row.student_id !== 'string' || !row.student_id || typeof row.client_id !== 'string' || !row.client_id)) return {ok:false, rows:[]};
+    return {ok:true, rows:user ? rows.filter(row => row.teacher_id === user.id) : []};
+  } catch (_) { return {ok:false, rows:[]}; }
 }
 function updateOfflineBanner() {
-  const q = JSON.parse(localStorage.getItem('fb_offline_queue') || '[]');
   const banner = document.getElementById('offlineBanner');
+  const notice = document.getElementById('pendingPaymentNotice');
+  const text = document.getElementById('pendingPaymentText');
+  const button = document.getElementById('syncPendingBtn');
+  if (!user) { banner.classList.add('hidden'); notice.classList.add('hidden'); return; }
+  const pending = localPendingPayments();
   if (!navigator.onLine) {
-    banner.textContent = '📴 Offline — payments will sync when online';
-    banner.classList.remove('hidden');
-  } else if (q.length > 0) {
-    banner.textContent = `🔄 Syncing ${q.length} offline payment${q.length > 1 ? 's' : ''}…`;
+    const message = 'Offline — payment sync is not confirmed. Keep this browser data.';
+    if (banner.textContent !== message) banner.textContent = message;
     banner.classList.remove('hidden');
   } else banner.classList.add('hidden');
+  if (!pending.ok) {
+    const message = 'Payment queue could not be read. Do not clear browser data. Check payment history and contact support before sharing balances.';
+    if (text.textContent !== message) text.textContent = message;
+    notice.classList.remove('hidden'); button.classList.add('hidden');
+  } else if (pending.rows.length) {
+    const n = pending.rows.length;
+    const message = `${n} payment${n === 1 ? '' : 's'} on this device awaiting confirmation. Not included in balances unless already recorded on the server. Do not enter again or clear browser data.`;
+    if (text.textContent !== message) text.textContent = message;
+    notice.classList.remove('hidden'); button.classList.remove('hidden');
+  } else notice.classList.add('hidden');
 }
-window.addEventListener('online', () => { flushOfflineQueue(); updateOfflineBanner(); });
+async function syncPendingPayments() {
+  if (!user) return;
+  const ownerId = user.id, epoch = accountEpoch;
+  const button = document.getElementById('syncPendingBtn');
+  if (button.disabled) return;
+  button.disabled = true; button.textContent = 'Checking…';
+  try {
+    if (!navigator.onLine) return toast('Offline: reconnect before checking payments.', 'bg-yellow-600');
+    await flushOfflineQueue();
+    if (!user || user.id !== ownerId || accountEpoch !== epoch) return;
+    if (!document.getElementById('appScreen').classList.contains('hidden')) await renderDashboard();
+  } finally {
+    if (user && user.id === ownerId && accountEpoch === epoch) {
+      button.disabled = false; button.textContent = 'Check and sync'; updateOfflineBanner();
+    }
+  }
+}
+function requireNoLocalPendingForStudent(studentId) {
+  const pending = localPendingPayments();
+  if (!pending.ok) {
+    toast('Cannot read the local payment queue. Check payment history and contact support before sharing a balance.', 'bg-red-600'); return false;
+  }
+  if (pending.rows.some(row => row.student_id === studentId)) {
+    toast('This student has an unconfirmed payment on this device. Check sync and payment history before sharing a balance.', 'bg-yellow-600'); return false;
+  }
+  return true;
+}
+window.addEventListener('online', () => { syncPendingPayments(); updateOfflineBanner(); });
 window.addEventListener('offline', updateOfflineBanner);
+window.addEventListener('storage', e => { if (e.key === 'fb_offline_queue' || e.key === null) updateOfflineBanner(); });
 setInterval(updateOfflineBanner, 5000);
 
 /* ===== WhatsApp Reminder ===== */
-function waRemind(sid, bal) {
-  const s = students.find(x => x.id === sid);
-  if (!s) return;
-  const msg = `Namaste ji 🙏\n\nYe ek vinit suchna hai ki *${s.name}* ki is mahine (${month.toLocaleString('en-IN', { month: 'long' })}) ki tuition fees mein *₹${bal}* baaki hai.\n\nAapki suvidha anusar jald payment kar dein.\n\nDhanyawad 🙏\n${profile.name}\nFeeBook Fee Tracker`;
-  const phone = s.parent_phone ? '91' + s.parent_phone : '';
-  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`);
+function closeReminderPreview() {
+  reminderRequestSequence++;
+  reminderPreview = null;
+  const dialog = document.getElementById('reminderDialog');
+  if (dialog && dialog.open) dialog.close();
+  const link = document.getElementById('openReminderLink'); if (link) link.removeAttribute('href');
+  const text = document.getElementById('reminderText'); if (text) text.textContent = '';
+  const recipient = document.getElementById('reminderRecipient'); if (recipient) recipient.textContent = '';
+}
+async function waRemind(sid, _displayedBalance) {
+  if (!requireDashboardData()) return;
+  if (!user || !profile || !navigator.onLine || !requireNoLocalPendingForStudent(sid)) {
+    if (!navigator.onLine) toast('Connect to refresh the records before preparing a reminder.', 'bg-yellow-600');
+    return;
+  }
+  const origin = !document.getElementById('studentDetailScreen').classList.contains('hidden') ? 'studentDetailScreen' : 'appScreen';
+  closeReminderPreview();
+  const request = reminderRequestSequence, ownerId = user.id, epoch = accountEpoch, period = ym(month);
+  const contextIsCurrent = () => !!user && user.id === ownerId && accountEpoch === epoch && ym(month) === period &&
+    reminderRequestSequence === request && !document.getElementById(origin).classList.contains('hidden') &&
+    (origin !== 'studentDetailScreen' || (!!currentDetail && currentDetail.id === sid));
+  const status = await loadDashboardData();
+  if (!contextIsCurrent() || status === 'stale') return;
+  if (status !== 'ok') return toast('Could not refresh records. No reminder was prepared.', 'bg-red-600');
+  if (!requireNoLocalPendingForStudent(sid)) return;
+  const student = students.find(row => row.id === sid);
+  if (!student) return toast('Student is no longer in the active list.', 'bg-red-600');
+  const amount = getStudentBalance(sid);
+  if (!Number.isFinite(amount) || amount <= 0) return toast('No outstanding amount is shown in the refreshed records. No reminder prepared.', 'bg-slate-700');
+  const phone = typeof student.parent_phone === 'string' ? student.parent_phone.trim() : '';
+  if (phone && !/^[6-9]\d{9}$/.test(phone)) return toast('The parent phone is not a supported Indian number. Check it before sharing.', 'bg-red-600');
+  const monthName = month.toLocaleString('en-IN', { month: 'long', year: 'numeric' });
+  const msg = `Namaste ji 🙏\n\nAapke records check karne ke liye ek namra reminder: *${student.name}* ki ${monthName} fee mein *₹${amount.toLocaleString('en-IN')}* baaki dikh raha hai. Agar payment kar diya hai, kripya humein bata dein.\n\nDhanyawad 🙏\n${profile.name}\nFeeBook Fee Tracker`;
+  if (origin === 'appScreen') renderDashboardPage();
+  const dialog = document.getElementById('reminderDialog');
+  document.getElementById('reminderRecipient').textContent = phone ? `Parent number: +91 ${phone}` : 'No parent number on file. Choose the recipient in WhatsApp.';
+  document.getElementById('reminderText').textContent = msg;
+  const link = document.getElementById('openReminderLink');
+  link.href = `https://wa.me/${phone ? '91' + phone : ''}?text=${encodeURIComponent(msg)}`;
+  reminderPreview = {ownerId, epoch, period, sid, fee:student.monthly_fee, paid:getPaid(sid), phone, loadSequence:dashboardLoadSequence, expiresAt:Date.now()+30000, origin};
+  dialog.showModal();
+  document.getElementById('cancelReminderBtn').focus();
+}
+function validateReminderPreview(event) {
+  const p = reminderPreview;
+  const student = p && students.find(row => row.id === p.sid);
+  const valid = !!p && !!user && user.id === p.ownerId && accountEpoch === p.epoch && ym(month) === p.period &&
+    Date.now() <= p.expiresAt && navigator.onLine && dashboardIsReady() && dashboardLoadSequence === p.loadSequence &&
+    !document.getElementById(p.origin).classList.contains('hidden') && student && student.monthly_fee === p.fee &&
+    getPaid(p.sid) === p.paid && String(student.parent_phone || '').trim() === p.phone;
+  if (!valid || !requireNoLocalPendingForStudent(p.sid)) {
+    event.preventDefault(); closeReminderPreview();
+    toast('Reminder needs a fresh check. Open it again before sharing.', 'bg-yellow-600');
+    return;
+  }
+  setTimeout(closeReminderPreview, 0);
 }
 
 /* ===== Student Detail ===== */
 async function openDetail(sid) {
-  await loadStudents();
+  if (currentDetail && (notesDirty || notesSaving) && !canLeaveNotes()) return;
+  const status = await loadDashboardData();
+  if (status === 'stale') return;
+  if (status !== 'ok') { requireDashboardData(); return; }
   currentDetail = students.find(x => x.id === sid);
   if (!currentDetail) return;
 
@@ -1200,14 +1802,15 @@ async function openDetail(sid) {
   document.getElementById('detBatch').textContent = currentDetail.batch_name || '';
   document.getElementById('detCall').href = 'tel:91' + currentDetail.parent_phone;
   document.getElementById('stuNotes').value = currentDetail.performance_notes || '';
+  resetNoteEditor();
 
   const p = getPaid(sid);
-  const bal = Math.max(currentDetail.monthly_fee - p, 0);
+  const bal = getStudentBalance(sid);
   const pct = Math.min(100, Math.round(p / currentDetail.monthly_fee * 100));
 
   document.getElementById('detSummary').innerHTML = `
     <div class="flex justify-between text-sm mb-2">
-      <span class="text-slate-600 dark:text-dark-muted">Monthly ₹${currentDetail.monthly_fee}</span>
+      <span class="text-slate-600 dark:text-dark-muted">Monthly ₹${escapeHtmlText(currentDetail.monthly_fee)}</span>
       <span class="text-green-600 font-bold">Paid ₹${p}</span>
       <span class="${bal > 0 ? 'text-red-600' : 'text-green-600'} font-bold">
         ${bal > 0 ? `Bal ₹${bal}` : 'Fully Paid ✓'}</span>
@@ -1233,120 +1836,281 @@ function detTab(t) {
   if (t === 'attendance') renderDetAttendance();
 }
 
+// Escape database-sourced text at HTML output boundaries; input cleaning is not enough.
+function escapeHtmlText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 function renderDetailPayments() {
   const list = payments
     .filter(x => x.student_id === currentDetail.id)
-    .sort((a, b) => b.payment_date.localeCompare(a.payment_date));
+    .sort((a, b) => String(b.payment_date ?? '').localeCompare(String(a.payment_date ?? '')));
 
   document.getElementById('detPayments').innerHTML = list.map(p => `
     <div class="bg-white dark:bg-dark-card rounded-xl p-3 mb-2 border border-slate-100 dark:border-dark-border">
       <div class="flex justify-between text-sm">
-        <span class="text-slate-500 dark:text-dark-muted">${p.payment_date}</span>
-        <span class="font-bold text-slate-800 dark:text-dark-text">₹${p.amount}</span>
-        <span class="text-slate-400 dark:text-dark-muted">${p.payment_mode}</span>
+        <span class="text-slate-500 dark:text-dark-muted">${escapeHtmlText(p.payment_date)}</span>
+        <span class="font-bold text-slate-800 dark:text-dark-text">₹${escapeHtmlText(p.amount)}</span>
+        <span class="text-slate-400 dark:text-dark-muted">${escapeHtmlText(p.payment_mode)}</span>
       </div>
-      ${p.note ? `<p class="text-xs text-slate-400 dark:text-dark-muted mt-1">${p.note}</p>` : ''}
+      ${p.note ? `<p class="text-xs text-slate-400 dark:text-dark-muted mt-1">${escapeHtmlText(p.note)}</p>` : ''}
+      ${typeof p.id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(p.id) && user && p.teacher_id === user.id
+        ? `<button type="button" onclick="sharePaymentRecord('${p.id}')" class="mt-2 text-sm font-semibold text-primary-700 dark:text-primary-300 underline">Share payment record</button>` : ''}
     </div>`).join('') ||
     '<p class="text-center text-slate-400 dark:text-dark-muted mt-4 py-4">No payments this month</p>';
 }
 
-async function renderDetAttendance() {
-  const start = ym(month) + '-01';
-  const end = new Date(month.getFullYear(), month.getMonth() + 1, 1).toISOString().slice(0, 10);
-  const { data } = await sb.from('attendance')
-    .select('*').eq('student_id', currentDetail.id).gte('date', start).lt('date', end);
 
-  const byDay = {};
-  (data || []).forEach(a => byDay[parseInt(a.date.slice(8))] = a.status);
-  const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
-  const colors = {
-    present: 'bg-green-600 text-white',
-    absent: 'bg-red-500 text-white',
-    late: 'bg-yellow-500 text-white'
-  };
-
-  let html = '<div class="grid grid-cols-7 gap-1 mb-3">';
-  ['S','M','T','W','T','F','S'].forEach(d => html += `<div class="text-center text-xs text-slate-400 dark:text-dark-muted py-1">${d}</div>`);
-  for (let d = 1; d <= days; d++) {
-    const st = byDay[d];
-    html += `<div class="aspect-square rounded-lg flex items-center justify-center text-xs font-medium ${st ? colors[st] : 'bg-slate-100 dark:bg-dark-border text-slate-400 dark:text-dark-muted'}">${d}</div>`;
+// A single payment entry is not a bank confirmation or an immutable receipt.
+let paymentRecordSequence = 0, paymentRecordPreview = null;
+function closePaymentRecordPreview() {
+  paymentRecordSequence++; paymentRecordPreview = null;
+  const dialog = document.getElementById('paymentRecordDialog'); if (dialog && dialog.open) dialog.close();
+  const text = document.getElementById('paymentRecordText'); if (text) text.textContent = '';
+  const link = document.getElementById('whatsappPaymentRecordLink'); if (link) link.removeAttribute('href');
+}
+async function sharePaymentRecord(paymentId) {
+  if (!requireDashboardData()) return;
+  if (!user || !currentDetail || typeof paymentId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(paymentId)) return;
+  if (!navigator.onLine) return toast('Connect to refresh the payment record before sharing.', 'bg-yellow-600');
+  const ownerId = user.id, epoch = accountEpoch, studentId = currentDetail.id, period = ym(month);
+  if (!requireNoLocalPendingForStudent(studentId)) return;
+  if (!payments.some(x => x.id === paymentId && x.teacher_id === ownerId && x.student_id === studentId)) return toast('This payment record is unavailable. Reload and check the payment history.', 'bg-red-600');
+  closePaymentRecordPreview();
+  const request = paymentRecordSequence, loadSequence = dashboardLoadSequence;
+  const current = () => request === paymentRecordSequence && !!user && user.id === ownerId && accountEpoch === epoch &&
+    !!currentDetail && currentDetail.id === studentId && ym(month) === period && dashboardIsReady() && dashboardLoadSequence === loadSequence &&
+    !document.getElementById('studentDetailScreen').classList.contains('hidden');
+  let result;
+  try { result = await sb.from('payments').select('id,teacher_id,student_id,amount,payment_date,payment_mode').eq('teacher_id',ownerId).eq('student_id',studentId).eq('id',paymentId).maybeSingle(); }
+  catch (_) { if (current()) toast('Could not refresh this payment record. Nothing prepared.', 'bg-red-600'); return; }
+  if (!current()) return;
+  const p = result && result.data;
+  if (!result || result.error || !p || p.id !== paymentId || p.teacher_id !== ownerId || p.student_id !== studentId) return toast('Could not confirm this payment record. Reload and check payment history.', 'bg-red-600');
+  if (!requireNoLocalPendingForStudent(studentId)) return;
+  const amountText = String(p.amount ?? ''), amount = parseLegacyRupees(amountText);
+  const validDate = typeof p.payment_date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.payment_date) && !Number.isNaN(Date.parse(p.payment_date+'T00:00:00Z')) && new Date(p.payment_date+'T00:00:00Z').toISOString().slice(0,10) === p.payment_date;
+  if (amount === null || amount <= 0 || !validDate || !['Cash','UPI','Bank'].includes(p.payment_mode)) return toast('This payment record needs review before sharing.', 'bg-red-600');
+  const msg = `*FEE PAYMENT RECORD*\n\nStudent: ${currentDetail.name}\nAccount: ${profile?.name || 'FeeBook account'}\nDate recorded for payment: ${p.payment_date}\nRecorded amount: ₹${amountText}\nMethod: ${p.payment_mode}\nRecord reference: ${p.id}\n\nThis is one payment entry, not a monthly balance statement. Verify cash or the receiving bank/UPI account separately. The record may have changed since it was checked.\nGenerated from FeeBook records.`;
+  paymentRecordPreview = {request,ownerId,epoch,studentId,period,loadSequence,expiresAt:Date.now()+30000,text:msg};
+  document.getElementById('paymentRecordText').textContent = msg;
+  document.getElementById('whatsappPaymentRecordLink').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  document.getElementById('nativePaymentRecordBtn').hidden = typeof navigator.share !== 'function';
+  document.getElementById('paymentRecordDialog').showModal();
+  document.getElementById('cancelPaymentRecordBtn').focus();
+}
+function paymentRecordPreviewIsValid() {
+  const p = paymentRecordPreview;
+  return !!p && !!user && user.id === p.ownerId && accountEpoch === p.epoch && !!currentDetail && currentDetail.id === p.studentId &&
+    ym(month) === p.period && Date.now() <= p.expiresAt && navigator.onLine && dashboardIsReady() && dashboardLoadSequence === p.loadSequence &&
+    !document.getElementById('studentDetailScreen').classList.contains('hidden') && requireNoLocalPendingForStudent(p.studentId);
+}
+function validatePaymentRecordLink(event) {
+  if (!paymentRecordPreviewIsValid()) {event.preventDefault();closePaymentRecordPreview();toast('Payment record needs a fresh check. Open it again before sharing.', 'bg-yellow-600');return;}
+  setTimeout(closePaymentRecordPreview, 0);
+}
+async function sharePaymentRecordNative() {
+  if (!paymentRecordPreviewIsValid()) {closePaymentRecordPreview();return toast('Payment record needs a fresh check. Open it again before sharing.', 'bg-yellow-600');}
+  const preview = paymentRecordPreview;
+  try {
+    await navigator.share({title:'Fee payment record',text:preview.text});
+    if (paymentRecordPreview === preview) {closePaymentRecordPreview();toast('Share sheet closed. Verify whether the message was sent.');}
+  } catch (err) {
+    if (paymentRecordPreview !== preview || err?.name === 'AbortError') return;
+    toast('Could not open the share sheet. You can choose Open WhatsApp instead.', 'bg-yellow-600');
   }
-  html += '</div>';
-
-  const tot = (data || []).length;
-  const pre = (data || []).filter(a => a.status !== 'absent').length;
-  html += `<p class="text-sm text-slate-600 dark:text-dark-muted">${pre}/${tot} classes attended (${tot ? Math.round(pre/tot*100) : 0}%)</p>`;
-  document.getElementById('detAttendance').innerHTML = html;
 }
 
+// Do not let a failed or stale student-detail query masquerade as zero attendance.
+let detailAttendanceRequest = 0;
+async function renderDetAttendance() {
+  const panel = document.getElementById('detAttendance');
+  const request = ++detailAttendanceRequest;
+  if (!user || !currentDetail) { panel.textContent = 'Attendance is unavailable. Reopen the student record.'; return; }
+  const ownerId = user.id, studentId = currentDetail.id, monthKey = ym(month);
+  const start = monthKey + '-01', end = nextMonthStart(month);
+  const isCurrent = () => request === detailAttendanceRequest && user && user.id === ownerId &&
+    currentDetail && currentDetail.id === studentId && ym(month) === monthKey;
+  panel.textContent = 'Loading attendance…';
+  try {
+    const { data, error, count } = await sb.from('attendance')
+      .select('*', { count: 'exact' }).eq('teacher_id', ownerId).eq('student_id', studentId)
+      .gte('date', start).lt('date', end);
+    if (!isCurrent()) return;
+    if (error || !Array.isArray(data) || !Number.isSafeInteger(count) || count !== data.length)
+      throw new Error('Incomplete attendance response');
+    const byDay = {};
+    for (const row of data) {
+      if (!row || typeof row.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(row.date) ||
+          row.date < start || row.date >= end || !['present', 'absent', 'late'].includes(row.status))
+        throw new Error('Invalid attendance row');
+      const day = Number(row.date.slice(8));
+      const daysInMonth = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+      if (day < 1 || day > daysInMonth || byDay[day]) throw new Error('Invalid or duplicate attendance day');
+      byDay[day] = row.status;
+    }
+    const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+    const colors = { present: 'bg-green-600 text-white', absent: 'bg-red-500 text-white', late: 'bg-yellow-500 text-white' };
+    let html = '<div class="grid grid-cols-7 gap-1 mb-3">';
+    ['S','M','T','W','T','F','S'].forEach(d => html += `<div class="text-center text-xs text-slate-400 dark:text-dark-muted py-1">${d}</div>`);
+    for (let d = 1; d <= days; d++) {
+      const st = byDay[d];
+      html += `<div class="aspect-square rounded-lg flex items-center justify-center text-xs font-medium ${st ? colors[st] : 'bg-slate-100 dark:bg-dark-border text-slate-400 dark:text-dark-muted'}">${d}</div>`;
+    }
+    const attended = data.filter(a => a.status !== 'absent').length;
+    html += `</div><p class="text-sm text-slate-600 dark:text-dark-muted">${attended}/${data.length} classes attended (${data.length ? Math.round(attended/data.length*100) : 0}%)</p>`;
+    panel.innerHTML = html;
+  } catch (_) {
+    if (isCurrent()) panel.textContent = 'Could not load complete attendance. Please select the Attendance tab to retry.';
+  }
+}
+
+// Notes are scoped to the captured account and student, never the later selection.
+function resetNoteEditor() {
+  clearTimeout(notesTimer); notesTimer = null; notesDirty = false; notesSaving = false; notesRevision++;
+  document.getElementById('stuNotes').disabled = false;
+  document.getElementById('notesStatus').textContent = 'Notes are saved after you stop typing.';
+  document.getElementById('retryNotesBtn').classList.add('hidden');
+}
+function canLeaveNotes() {
+  if (notesSaving) { toast('Note is saving. Please wait.', 'bg-yellow-600'); return false; }
+  if (notesDirty && !confirm('Your note is not confirmed saved. Leave and discard the unsaved changes?')) return false;
+  if (notesDirty) resetNoteEditor();
+  return true;
+}
 function saveNotes() {
+  if (!user || !currentDetail || notesSaving) return;
+  notesDirty = true;
+  const snapshot = {owner: user.id, student: currentDetail.id, value: clean(document.getElementById('stuNotes').value), revision: ++notesRevision};
+  document.getElementById('notesStatus').textContent = 'Unsaved changes. Waiting to save…';
+  document.getElementById('retryNotesBtn').classList.add('hidden');
   clearTimeout(notesTimer);
-  notesTimer = setTimeout(async () => {
-    const notes = clean(document.getElementById('stuNotes').value);
-    await sb.from('students').update({ performance_notes: notes }).eq('id', currentDetail.id);
-    cacheInvalidate(`students_${user.id}`);
-  }, 800);
+  notesTimer = setTimeout(() => persistNotes(snapshot), 800);
+}
+function retryNotesSave() { if (!notesSaving && notesDirty) saveNotes(); }
+async function persistNotes(snapshot) {
+  if (!user || user.id !== snapshot.owner || !currentDetail || currentDetail.id !== snapshot.student || snapshot.revision !== notesRevision) return;
+  notesTimer = null; notesSaving = true;
+  const editor = document.getElementById('stuNotes');
+  editor.disabled = true;
+  document.getElementById('notesStatus').textContent = 'Saving note…';
+  try {
+    const {data, error} = await sb.from('students').update({performance_notes: snapshot.value})
+      .eq('teacher_id', snapshot.owner).eq('id', snapshot.student).select('id').maybeSingle();
+    if (!user || user.id !== snapshot.owner || !currentDetail || currentDetail.id !== snapshot.student || snapshot.revision !== notesRevision) return;
+    if (error || !data || data.id !== snapshot.student) throw new Error('Note save not confirmed');
+    currentDetail.performance_notes = snapshot.value;
+    editor.value = snapshot.value;
+    notesDirty = false;
+    try { cacheInvalidate(`students_${snapshot.owner}`); } catch (_) {}
+    document.getElementById('notesStatus').textContent = 'Note saved.';
+    document.getElementById('retryNotesBtn').classList.add('hidden');
+  } catch (_) {
+    if (!user || user.id !== snapshot.owner || !currentDetail || currentDetail.id !== snapshot.student || snapshot.revision !== notesRevision) return;
+    document.getElementById('notesStatus').textContent = 'Save could not be confirmed. Your note is still here; check before retrying.';
+    document.getElementById('retryNotesBtn').classList.remove('hidden');
+  } finally {
+    if (user && user.id === snapshot.owner && currentDetail && currentDetail.id === snapshot.student && snapshot.revision === notesRevision) {
+      notesSaving = false; editor.disabled = false;
+    }
+  }
 }
 
+let studentRemovalRunning = false;
 async function deleteStudent() {
-  if (!confirm(`Remove ${currentDetail.name}? Payment history will be preserved.`)) return;
-  await sb.from('students').update({ is_active: false }).eq('id', currentDetail.id);
-  cacheInvalidate(`students_${user.id}`);
-  cacheInvalidate(`dashboard_${user.id}_${ym(month)}`);
-  toast('Student removed');
-  show('appScreen');
+  if (studentRemovalRunning || !user || !currentDetail) return;
+  const ownerId = user.id, studentId = currentDetail.id;
+  if (!confirm(`Remove ${currentDetail.name} from the active student list? This action does not delete payment records.`)) return;
+  if (!canLeaveNotes()) return;
+  if (!user || user.id !== ownerId || !currentDetail || currentDetail.id !== studentId) return;
+  studentRemovalRunning = true;
+  try {
+    const {data, error} = await sb.from('students').update({is_active: false})
+      .eq('teacher_id', ownerId).eq('id', studentId).select('id,is_active').maybeSingle();
+    if (!user || user.id !== ownerId || !currentDetail || currentDetail.id !== studentId) return;
+    if (error || !data || data.id !== studentId || data.is_active !== false) throw new Error('Removal not confirmed');
+    try {
+      cacheInvalidate(`students_${ownerId}`);
+      cacheInvalidate(`dashboard_${ownerId}_${ym(month)}`);
+    } catch (_) {}
+    toast('Student removed from the active list.');
+    show('appScreen');
+  } catch (_) {
+    if (user && user.id === ownerId && currentDetail && currentDetail.id === studentId)
+      toast('Removal could not be confirmed. Check the student list before trying again.', 'bg-red-600');
+  } finally { studentRemovalRunning = false; }
 }
 
 function waRemindDetail() {
-  waRemind(currentDetail.id, Math.max(currentDetail.monthly_fee - getPaid(currentDetail.id), 0));
+  if (currentDetail) waRemind(currentDetail.id);
 }
 
-/* ===== Receipt (native share first, WhatsApp fallback) ===== */
+/* ===== User-reviewed monthly statement ===== */
+let statementSequence = 0, statementPreview = null;
+function closeStatementPreview() {
+  statementSequence++; statementPreview = null;
+  const dialog = document.getElementById('statementDialog'); if (dialog && dialog.open) dialog.close();
+  const text = document.getElementById('statementText'); if (text) text.textContent = '';
+  const link = document.getElementById('whatsappStatementLink'); if (link) link.removeAttribute('href');
+}
 async function generateReceipt() {
-  const s = currentDetail;
-  const p = getPaid(s.id);
-  const bal = Math.max(s.monthly_fee - p, 0);
-  const today = new Date().toLocaleDateString('en-IN');
-  const monthName = month.toLocaleString('en-IN', { month: 'long', year: 'numeric' });
-
-  const receipt = `🧾 *FEE RECEIPT*
-━━━━━━━━━━━━━━━━━━━━
-📚 FeeBook
-
-*Teacher:* ${profile.name}
-*Student:* ${s.name}
-*Month:* ${monthName}
-*Date:* ${today}
-━━━━━━━━━━━━━━━━━━━━
-*Monthly Fee:* ₹${s.monthly_fee}
-*Amount Paid:* ₹${p}
-*Balance Due:* ₹${bal}
-*Status:* ${bal === 0 ? '✅ FULLY PAID' : bal === s.monthly_fee ? '❌ PENDING' : '🟡 PARTIALLY PAID'}
-━━━━━━━━━━━━━━━━━━━━
-Generated by FeeBook 📚
-feebook.vercel.app`;
-
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: `Fee Receipt - ${s.name}`, text: receipt });
-      toast('Receipt shared ✓');
-      return;
-    } catch (err) {
-      if (err?.name === 'AbortError') return;
-    }
+  if (!requireDashboardData()) return;
+  if (!user || !currentDetail || !profile) return;
+  if (!navigator.onLine) return toast('Connect to refresh records before preparing a statement.', 'bg-yellow-600');
+  if (!requireNoLocalPendingForStudent(currentDetail.id)) return;
+  closeStatementPreview();
+  const sequence = statementSequence, ownerId = user.id, epoch = accountEpoch, studentId = currentDetail.id, period = ym(month);
+  const current = () => sequence === statementSequence && !!user && user.id === ownerId && accountEpoch === epoch &&
+    !!currentDetail && currentDetail.id === studentId && ym(month) === period && !document.getElementById('studentDetailScreen').classList.contains('hidden');
+  const status = await loadDashboardData();
+  if (!current() || status === 'stale') return;
+  if (status !== 'ok') return toast('Could not refresh records. No statement was prepared.', 'bg-red-600');
+  if (!requireNoLocalPendingForStudent(studentId)) return;
+  const student = students.find(row => row.id === studentId);
+  if (!student) return toast('Student is no longer in the active list. No statement prepared.', 'bg-red-600');
+  const paid = getPaid(studentId), balance = getStudentBalance(studentId);
+  if (!Number.isFinite(paid) || !Number.isFinite(balance)) return toast('Amounts need review before sharing.', 'bg-red-600');
+  const monthName = month.toLocaleString('en-IN', {month:'long',year:'numeric'});
+  const text = `*MONTHLY FEE SUMMARY*\n\nTeacher: ${profile.name}\nStudent: ${student.name}\nMonth: ${monthName}\nPrepared: ${new Date().toLocaleDateString('en-IN')}\n\nCurrent monthly fee: ₹${student.monthly_fee}\nPayments recorded in this month: ₹${paid}\nDifference shown for this month: ₹${balance}\n\nThis is not an individual payment receipt. Current fee may differ from historical fees; earlier balances, other devices and bank transfers may not be reflected. Please verify records separately.\nGenerated from FeeBook records.`;
+  statementPreview = {sequence,ownerId,epoch,studentId,period,fee:student.monthly_fee,paid,loadSequence:dashboardLoadSequence,expiresAt:Date.now()+30000,text};
+  document.getElementById('statementText').textContent = text;
+  document.getElementById('whatsappStatementLink').href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  document.getElementById('nativeStatementBtn').hidden = typeof navigator.share !== 'function';
+  document.getElementById('statementDialog').showModal();
+  document.getElementById('cancelStatementBtn').focus();
+}
+function statementPreviewIsValid() {
+  const p = statementPreview, student = p && students.find(row => row.id === p.studentId);
+  return !!p && !!user && user.id === p.ownerId && accountEpoch === p.epoch && !!currentDetail && currentDetail.id === p.studentId &&
+    ym(month) === p.period && Date.now() <= p.expiresAt && navigator.onLine && dashboardIsReady() && dashboardLoadSequence === p.loadSequence &&
+    !document.getElementById('studentDetailScreen').classList.contains('hidden') && !!student && student.monthly_fee === p.fee &&
+    getPaid(p.studentId) === p.paid && requireNoLocalPendingForStudent(p.studentId);
+}
+function validateStatementLink(event) {
+  if (!statementPreviewIsValid()) {event.preventDefault();closeStatementPreview();toast('Statement needs a fresh check. Open it again before sharing.', 'bg-yellow-600');return;}
+  setTimeout(closeStatementPreview, 0);
+}
+async function shareStatementNative() {
+  if (!statementPreviewIsValid()) {closeStatementPreview();return toast('Statement needs a fresh check. Open it again before sharing.', 'bg-yellow-600');}
+  const preview = statementPreview;
+  try {
+    await navigator.share({title:'Monthly fee summary',text:preview.text});
+    if (statementPreview === preview) {closeStatementPreview();toast('Share sheet closed. Verify whether the message was sent.');}
+  } catch (err) {
+    if (statementPreview !== preview) return;
+    if (err && err.name === 'AbortError') return;
+    toast('Could not open the share sheet. You can choose Open WhatsApp instead.', 'bg-yellow-600');
   }
-
-  const phone = s.parent_phone ? '91' + s.parent_phone : '';
-  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(receipt)}`);
 }
 
 /* ===== Attendance (Free) + Holiday banner ===== */
 async function openAttendance() {
-  document.getElementById('attDate').value = new Date().toISOString().slice(0, 10);
-  await loadStudents();
+  document.getElementById('attDate').value = localDate(new Date());
+  const status = await loadStudents();
+  if (status === 'stale') return;
+  if (status !== 'ok') { toast('Could not load complete records. Please try again.', 'bg-red-600'); return; }
   const batches = [...new Set(students.map(s => s.batch_name).filter(Boolean))];
   document.getElementById('attBatch').innerHTML =
-    '<option value="">All Batches</option>' + batches.map(b => `<option>${b}</option>`).join('');
+    '<option value="">All Batches</option>' + batches.map(b => `<option>${escapeHtmlText(b)}</option>`).join('');
   show('attendanceScreen');
   holidayOverride = false;
   loadAttendance();
@@ -1362,8 +2126,38 @@ function overrideHoliday() {
   loadAttendance();
 }
 
+let attendanceLoadSequence = 0;
+let attendanceReadyKey = null;
+let attendanceStudents = [];
+let attendancePage = 0;
+let attendancePrefilled = 0;
+let attendanceBaseline = new Map();
+let attendanceDirtyStudents = new Set();
+let attendanceSelection = null;
+let attendanceSaving = false;
+const attendancePageSize = 50;
+window.addEventListener('beforeunload', event => {
+  if (attendanceDirtyStudents.size || notesDirty || notesSaving) { event.preventDefault(); event.returnValue = ''; }
+});
 async function loadAttendance() {
+  if (attendanceSaving) {
+    if (attendanceSelection) { document.getElementById('attDate').value = attendanceSelection.date; document.getElementById('attBatch').value = attendanceSelection.batch; }
+    toast('Attendance is saving. Please wait.', 'bg-yellow-600');
+    return;
+  }
+  if (attendanceDirtyStudents.size && !confirm('You have unsaved attendance changes. Discard them and change the date or batch?')) {
+    if (attendanceSelection) { document.getElementById('attDate').value = attendanceSelection.date; document.getElementById('attBatch').value = attendanceSelection.batch; }
+    return;
+  }
+  attendanceDirtyStudents.clear();
+  attendanceSelection = null;
+  document.getElementById('attProgress').textContent = 'Loading attendance…';
+  const sequence = ++attendanceLoadSequence;
+  attendanceReadyKey = null;
   attState = {};
+  const saveBtn = document.getElementById('saveAttBtn');
+  saveBtn.disabled = true;
+  document.getElementById('attList').textContent = 'Loading attendance…';
   const batch = document.getElementById('attBatch').value;
   const date = document.getElementById('attDate').value;
   const list = students.filter(s => !batch || s.batch_name === batch);
@@ -1375,6 +2169,7 @@ async function loadAttendance() {
       holidayBanner.classList.remove('hidden');
       document.getElementById('holidayText').textContent = `🎉 ${HOLIDAY_NAMES[date] || 'Holiday today'} — No class scheduled`;
       document.getElementById('attList').innerHTML = '';
+      document.getElementById('attProgress').textContent = 'Attendance is not loaded for this date.';
       document.getElementById('saveAttBtn').style.display = 'none';
       return;
     }
@@ -1382,6 +2177,7 @@ async function loadAttendance() {
       holidayBanner.classList.remove('hidden');
       document.getElementById('holidayText').textContent = `📅 This is an off day (not in your working days)`;
       document.getElementById('attList').innerHTML = '';
+      document.getElementById('attProgress').textContent = 'Attendance is not loaded for this date.';
       document.getElementById('saveAttBtn').style.display = 'none';
       return;
     }
@@ -1390,27 +2186,68 @@ async function loadAttendance() {
   holidayBanner.classList.add('hidden');
   document.getElementById('saveAttBtn').style.display = '';
 
-  const [todayRes, yesterdayRes] = await Promise.all([
-    sb.from('attendance').select('*').eq('teacher_id', user.id).eq('date', date),
-    sb.from('attendance').select('*').eq('teacher_id', user.id)
-      .eq('date', new Date(Date.now() - 864e5).toISOString().slice(0, 10))
-  ]);
-
-  (todayRes.data || []).forEach(a => attState[a.student_id] = a.status);
-
+  if (!user || !date || !dashboardIsReady()) {
+    document.getElementById('attProgress').textContent = 'Attendance unavailable.';
+    document.getElementById('attList').textContent = 'Student records or date are unavailable. Return to the dashboard and try again.';
+    return;
+  }
+  const ownerId = user.id;
+  const readyKey = `${ownerId}|${date}|${batch}`;
+  const isCurrent = () => sequence === attendanceLoadSequence && user && user.id === ownerId && dashboardIsReady() && document.getElementById('attDate').value === date && document.getElementById('attBatch').value === batch;
+  const now = new Date();
+  const previousDay = localDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+  let todayRows, yesterdayRows;
+  try {
+    [todayRows, yesterdayRows] = await Promise.all([
+      loadAllDashboardPages(() => sb.from('attendance').select('*', { count: 'exact' }).eq('teacher_id', ownerId).eq('date', date), isCurrent),
+      loadAllDashboardPages(() => sb.from('attendance').select('*', { count: 'exact' }).eq('teacher_id', ownerId).eq('date', previousDay), isCurrent)
+    ]);
+    if (!isCurrent()) return;
+    if ([...todayRows, ...yesterdayRows].some(a => !a.student_id || !['present','absent','late'].includes(a.status))) throw new Error('Invalid attendance record');
+  } catch (_) {
+    if (!isCurrent()) return;
+    document.getElementById('attProgress').textContent = 'Attendance unavailable.';
+    document.getElementById('attList').innerHTML = '<p role="alert">Could not load complete attendance records. <button type="button" onclick="loadAttendance()" class="underline font-bold">Try again</button></p>';
+    return;
+  }
+  todayRows.forEach(a => attState[a.student_id] = a.status);
+  const yesterdayByStudent = new Map(yesterdayRows.map(a => [a.student_id, a.status]));
+  let prefilled = 0;
   list.forEach(s => {
-    if (!attState[s.id]) {
-      const y = (yesterdayRes.data || []).find(a => a.student_id === s.id);
-      if (y) attState[s.id] = y.status;
+    if (!attState[s.id] && yesterdayByStudent.has(s.id)) {
+      attState[s.id] = yesterdayByStudent.get(s.id);
+      prefilled++;
     }
   });
+  attendanceReadyKey = readyKey;
+  attendanceSelection = {date, batch};
+  attendanceBaseline = new Map(Object.entries(attState));
+  attendanceDirtyStudents.clear();
+  saveBtn.disabled = false;
 
-  document.getElementById('attList').innerHTML = list.map(s => `
+  attendanceStudents = list;
+  attendancePage = 0;
+  attendancePrefilled = prefilled;
+  updateAttendanceProgress();
+  renderAttendancePage();
+}
+
+function changeAttendancePage(delta) {
+  if (!user || !dashboardIsReady() || attendanceReadyKey !== `${user.id}|${document.getElementById('attDate').value}|${document.getElementById('attBatch').value}`) return;
+  const maxPage = Math.max(0, Math.ceil(attendanceStudents.length / attendancePageSize) - 1);
+  attendancePage = Math.max(0, Math.min(maxPage, attendancePage + delta));
+  renderAttendancePage();
+}
+function renderAttendancePage() {
+  if (!attendanceReadyKey || !dashboardIsReady()) return;
+  const visible = attendanceStudents.slice(attendancePage * attendancePageSize, (attendancePage + 1) * attendancePageSize);
+  const prefillNotice = attendancePrefilled ? `<p role="status" class="text-sm text-amber-800 mb-3">${attendancePrefilled} students have a status copied from yesterday. Check each one before saving.</p>` : '';
+  let html = prefillNotice + (visible.map(s => `
     <div class="flex items-center justify-between bg-white dark:bg-dark-card rounded-xl p-3 mb-2 border border-slate-100 dark:border-dark-border">
-      <span class="font-medium text-sm text-slate-800 dark:text-dark-text">${s.name}</span>
+      <span class="font-medium text-sm text-slate-800 dark:text-dark-text">${escapeHtmlText(s.name)}</span>
       <div class="flex gap-1">
         ${['present','absent','late'].map(st => `
-          <button onclick="setAtt('${s.id}','${st}')" id="att-${s.id}-${st}"
+          <button onclick="setAtt(${escapeHtmlText(JSON.stringify(s.id))},'${st}')" id="att-${escapeHtmlText(s.id)}-${st}"
             class="px-3 py-2 rounded-lg text-xs font-medium btn-press ${attState[s.id] === st
               ? st === 'present' ? 'bg-green-600 text-white'
                 : st === 'absent' ? 'bg-red-500 text-white' : 'bg-yellow-500 text-white'
@@ -1418,11 +2255,30 @@ async function loadAttendance() {
             ${st === 'present' ? '✓ P' : st === 'absent' ? '✗ A' : '⏰ L'}
           </button>`).join('')}
       </div>
-    </div>`).join('') || '<p class="text-center text-slate-400 dark:text-dark-muted py-4">No students in this batch</p>';
+    </div>`).join('') || '<p class="text-center text-slate-400 dark:text-dark-muted py-4">No students in this batch</p>');
+  const totalPages = Math.ceil(attendanceStudents.length / attendancePageSize);
+  if (totalPages > 1) {
+    html += `<nav aria-label="Attendance pages" class="flex justify-between items-center gap-2 mt-4 text-sm">
+      <button type="button" onclick="changeAttendancePage(-1)" ${attendancePage === 0 ? 'disabled' : ''} class="px-3 py-2 border rounded-lg disabled:opacity-50">Previous</button>
+      <span aria-live="polite">Page ${attendancePage + 1} of ${totalPages}</span>
+      <button type="button" onclick="changeAttendancePage(1)" ${attendancePage + 1 >= totalPages ? 'disabled' : ''} class="px-3 py-2 border rounded-lg disabled:opacity-50">Next</button>
+    </nav>`;
+  }
+  document.getElementById('attList').innerHTML = html;
 }
 
+function updateAttendanceProgress() {
+  const marked = attendanceStudents.reduce((n, student) => n + (attState[student.id] ? 1 : 0), 0);
+  const copied = attendancePrefilled ? ` · ${attendancePrefilled} copied from yesterday` : '';
+  const unsaved = attendanceDirtyStudents.size ? ` · ${attendanceDirtyStudents.size} unsaved change${attendanceDirtyStudents.size === 1 ? '' : 's'}` : '';
+  document.getElementById('attProgress').textContent = `${marked} of ${attendanceStudents.length} marked · ${attendanceStudents.length - marked} unmarked${copied}${unsaved}`;
+}
 function setAtt(sid, st) {
+  if (!attendanceReadyKey || attendanceSaving || !['present','absent','late'].includes(st)) return;
   attState[sid] = st;
+  if (attendanceBaseline.get(sid) === st) attendanceDirtyStudents.delete(sid);
+  else attendanceDirtyStudents.add(sid);
+  updateAttendanceProgress();
   ['present','absent','late'].forEach(x => {
     const el = document.getElementById(`att-${sid}-${x}`);
     if (!el) return;
@@ -1435,58 +2291,102 @@ function setAtt(sid, st) {
 
 async function saveAttendance() {
   const btn = document.getElementById('saveAttBtn');
-  btn.disabled = true; btn.textContent = 'Saving…';
   const date = document.getElementById('attDate').value;
-
+  const batch = document.getElementById('attBatch').value;
+  if (btn.disabled || !user || !dashboardIsReady() || attendanceReadyKey !== `${user.id}|${date}|${batch}`) return;
+  if (attendancePrefilled && !confirm(`${attendancePrefilled} attendance statuses were copied from yesterday. Have you checked them before saving?`)) return;
+  const ownerId = user.id;
+  const sequence = attendanceLoadSequence;
+  attendanceSaving = true;
+  document.getElementById('attDate').disabled = true;
+  document.getElementById('attBatch').disabled = true;
+  btn.disabled = true; btn.textContent = 'Saving…';
   const rows = Object.entries(attState).map(([sid, st]) => ({
-    student_id: sid, teacher_id: user.id, date, status: st
+    student_id: sid, teacher_id: ownerId, date, status: st
   }));
-
-  if (rows.length) await sb.from('attendance').upsert(rows, { onConflict: 'student_id,date' });
-
-  btn.disabled = false; btn.textContent = 'Save Attendance';
-  toast(`Attendance saved for ${rows.length} students ✓`);
-  show('appScreen');
+  try {
+    if (rows.length) {
+      const { error } = await sb.from('attendance').upsert(rows, { onConflict: 'student_id,date' });
+      if (error) throw new Error('Attendance save unconfirmed');
+    }
+    if (!user || user.id !== ownerId || sequence !== attendanceLoadSequence) return;
+    attendanceDirtyStudents.clear();
+    attendanceSaving = false;
+    document.getElementById('attDate').disabled = false;
+    document.getElementById('attBatch').disabled = false;
+    btn.disabled = false; btn.textContent = 'Save Attendance';
+    toast(`Attendance saved for ${rows.length} students ✓`);
+    show('appScreen');
+  } catch (_) {
+    if (!user || user.id !== ownerId || sequence !== attendanceLoadSequence) return;
+    attendanceSaving = false;
+    document.getElementById('attDate').disabled = false;
+    document.getElementById('attBatch').disabled = false;
+    btn.disabled = false; btn.textContent = 'Save Attendance';
+    toast('Attendance save could not be confirmed. Check records before trying again.', 'bg-red-600');
+  } finally {
+    attendanceSaving = false;
+    document.getElementById('attDate').disabled = false;
+    document.getElementById('attBatch').disabled = false;
+  }
 }
 
 /* ===== Homework (DB save + WA share + native share with file) ===== */
+// Only absolute HTTP(S) links without embedded credentials are clickable.
+function safeHomeworkResourceLink(value) {
+  if (typeof value !== 'string') return null;
+  try {
+    const url = new URL(value);
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return null;
+    return url.href;
+  } catch (_) { return null; }
+}
 async function loadHomework() {
-  document.getElementById('hwDate').value = new Date().toISOString().slice(0, 10);
-  await loadStudents();
+  if (!user) return;
+  const ownerId = user.id, epoch = accountEpoch, requestMonth = ym(month), sequence = ++homeworkLoadSequence;
+  const isCurrent = () => !!user && user.id === ownerId && accountEpoch === epoch && ym(month) === requestMonth && homeworkLoadSequence === sequence;
+  if (!document.getElementById('hwDate').value) document.getElementById('hwDate').value = localDate(new Date());
+  document.getElementById('hwList').textContent = 'Loading homework…';
+  let status;
+  try { status = await loadStudents(); } catch (_) { status = 'error'; }
+  if (!isCurrent() || status === 'stale') return;
+  if (status !== 'ok') { document.getElementById('hwList').textContent = 'Could not load complete student records. Please try again.'; return; }
   const batches = [...new Set(students.map(s => s.batch_name).filter(Boolean))];
   document.getElementById('hwBatch').innerHTML =
-    '<option value="">All Batches</option>' + batches.map(b => `<option>${b}</option>`).join('');
+    '<option value="">All Batches</option>' + batches.map(b => `<option>${escapeHtmlText(b)}</option>`).join('');
 
-  const start = ym(month) + '-01';
-  const end = new Date(month.getFullYear(), month.getMonth() + 1, 1).toISOString().slice(0, 10);
-  const res = await sb.from('homework')
-    .select('*')
-    .eq('teacher_id', user.id)
-    .gte('hw_date', start)
-    .lt('hw_date', end)
-    .order('hw_date', { ascending: false })
-    .limit(10);
+  const start = requestMonth + '-01';
+  const end = nextMonthStart(month);
+  let res;
+  try {
+    res = await sb.from('homework').select('*').eq('teacher_id', ownerId)
+      .gte('hw_date', start).lt('hw_date', end).order('hw_date', { ascending: false }).limit(10);
+  } catch (_) { res = {error:{message:'Connection problem. Please try again.'}}; }
+  if (!isCurrent()) return;
+  if (!res || (!res.error && !Array.isArray(res.data))) res = {error:{message:'Incomplete response. Please try again.'}};
 
   if (res.error) {
     document.getElementById('hwList').innerHTML =
-      `<p class="text-center text-red-600 py-4">Homework load failed: ${res.error.message}</p>`;
+      `<p class="text-center text-red-600 py-4">Homework load failed: ${escapeHtmlText(res.error.message)}</p>`;
     return;
   }
 
   const data = res.data || [];
-  document.getElementById('hwList').innerHTML = data.map(h => `
+  // A 10-row query is not a complete history; say so whenever more may exist.
+  const homeworkNotice = data.length >= 10 ? '<p role="status" class="text-sm text-slate-600 dark:text-dark-muted mb-3">Showing the latest 10 entries for this month. Older entries may not be shown.</p>' : '';
+  document.getElementById('hwList').innerHTML = homeworkNotice + (data.map(h => `
     <div class="bg-white dark:bg-dark-card rounded-xl p-3 mb-2 border border-slate-100 dark:border-dark-border">
       <div class="flex justify-between items-start mb-1">
-        <span class="text-xs font-bold text-purple-600 dark:text-purple-400">${h.hw_date} · ${h.batch_name || 'All'}</span>
-        <span class="text-xs text-slate-400 dark:text-dark-muted">${h.subject || ''}</span>
+        <span class="text-xs font-bold text-purple-600 dark:text-purple-400">${escapeHtmlText(h.hw_date)} · ${escapeHtmlText(h.batch_name || 'All')}</span>
+        <span class="text-xs text-slate-400 dark:text-dark-muted">${escapeHtmlText(h.subject || '')}</span>
       </div>
-      <p class="text-sm text-slate-700 dark:text-dark-text">${h.homework_text}</p>
-      ${h.topic_covered ? `<p class="text-xs text-slate-500 dark:text-dark-muted mt-1">📖 Topic: ${h.topic_covered}</p>` : ''}
-      ${h.resource_link ? `<a href="${h.resource_link}" target="_blank" class="text-xs text-primary-600 dark:text-primary-400 underline mt-1 block">🔗 Resource Link</a>` : ''}
-      <button onclick="shareHwEntry('${h.id}')"
-        class="mt-2 text-xs bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-3 py-1 rounded-lg btn-press">📤 Share</button>
+      <p class="text-sm text-slate-700 dark:text-dark-text">${escapeHtmlText(h.homework_text)}</p>
+      ${h.topic_covered ? `<p class="text-xs text-slate-500 dark:text-dark-muted mt-1">Topic: ${escapeHtmlText(h.topic_covered)}</p>` : ''}
+      ${h.resource_link ? (safeHomeworkResourceLink(h.resource_link) ? `<a href="${escapeHtmlText(safeHomeworkResourceLink(h.resource_link))}" target="_blank" rel="noopener noreferrer" class="text-xs text-primary-600 dark:text-primary-400 underline mt-1 block">Resource Link</a>` : '<p class="text-xs text-red-700 mt-1">Resource link unavailable: use an HTTP or HTTPS URL.</p>') : ''}
+      <button onclick="shareHwEntry(${escapeHtmlText(JSON.stringify(h.id))})"
+        class="mt-2 text-xs bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-3 py-1 rounded-lg btn-press">Share</button>
     </div>`).join('') ||
-    '<p class="text-center text-slate-400 dark:text-dark-muted mt-4 py-4">No homework this month</p>';
+    '<p class="text-center text-slate-400 dark:text-dark-muted mt-4 py-4">No homework this month</p>');
 }
 
 async function saveHomework() {
@@ -1496,23 +2396,30 @@ async function saveHomework() {
   const subject = clean(document.getElementById('hwSubject').value);
   const topic = clean(document.getElementById('hwTopic').value);
   const link = document.getElementById('hwLink').value.trim();
-
+  if (!user) return toast('Sign in before saving homework', 'bg-red-600');
   if (!hwText) return toast('Enter homework details', 'bg-red-600');
   if (!date) return toast('Select a date', 'bg-red-600');
-
-  const { error } = await sb.from('homework').insert({
-    teacher_id: user.id,
-    hw_date: date,
-    batch_name: batch || null,
-    subject: subject || null,
-    homework_text: hwText,
-    topic_covered: topic || null,
-    resource_link: link || null
-  });
-
-  if (error) return toast('Save failed: ' + error.message, 'bg-red-600');
-
-  ['hwText','hwSubject','hwTopic','hwLink'].forEach(id => document.getElementById(id).value = '');
+  const btn = document.getElementById('saveHomeworkBtn');
+  if (btn.disabled) return;
+  const ownerId = user.id, epoch = accountEpoch;
+  const isCurrent = () => !!user && user.id === ownerId && accountEpoch === epoch;
+  const status = document.getElementById('homeworkSaveStatus');
+  btn.disabled = true; btn.textContent = 'Saving…';
+  status.classList.add('hidden'); status.textContent = '';
+  const original = Object.fromEntries(['hwText','hwSubject','hwTopic','hwLink'].map(id => [id, document.getElementById(id).value]));
+  let result;
+  try {
+    result = await sb.from('homework').insert({teacher_id: ownerId, hw_date: date,
+      batch_name: batch || null, subject: subject || null, homework_text: hwText,
+      topic_covered: topic || null, resource_link: link || null});
+  } catch (_) { result = null; }
+  if (!isCurrent()) return;
+  if (!result || result.error) {
+    status.textContent = 'Save could not be confirmed. Check homework history before trying again; refresh after checking to unlock this form.';
+    status.classList.remove('hidden'); btn.textContent = 'Check homework history'; return;
+  }
+  for (const id of Object.keys(original)) if (document.getElementById(id).value === original[id]) document.getElementById(id).value = '';
+  btn.disabled = false; btn.textContent = 'Save';
   toast('Homework saved ✓');
   loadHomework();
 }
@@ -1529,6 +2436,7 @@ function buildHomeworkMessage(hw) {
 }
 
 function shareHomeworkWA() {
+  if (!user || !profile) return toast('Sign in before sharing homework', 'bg-red-600');
   const hwText = clean(document.getElementById('hwText').value);
   const date = document.getElementById('hwDate').value;
   const batch = document.getElementById('hwBatch').value;
@@ -1551,7 +2459,10 @@ async function shareHomeworkWithFile() {
   const topic = clean(document.getElementById('hwTopic').value);
   const link = document.getElementById('hwLink').value.trim();
 
+  if (!user || !profile) return toast('Sign in before sharing homework', 'bg-red-600');
   if (!hwText) return toast('Enter homework first', 'bg-red-600');
+  const ownerId = user.id, epoch = accountEpoch;
+  const shareIsCurrent = () => !!user && user.id === ownerId && accountEpoch === epoch;
 
   const hw = { hw_date: date, batch_name: batch, subject, homework_text: hwText, topic_covered: topic, resource_link: link };
   const msg = buildHomeworkMessage(hw);
@@ -1563,7 +2474,7 @@ async function shareHomeworkWithFile() {
 
   fileInput.onchange = async (e) => {
     const file = e.target.files?.[0];
-    if (!file) return;
+    if (!file || !shareIsCurrent()) return;
 
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
@@ -1572,12 +2483,12 @@ async function shareHomeworkWithFile() {
           text: msg,
           files: [file]
         });
-        toast('Shared successfully ✓');
+        if (shareIsCurrent()) toast('Shared successfully ✓');
       } catch (err) {
-        if (err?.name !== 'AbortError') toast('Share failed — try "Text Only"', 'bg-red-600');
+        if (shareIsCurrent() && err?.name !== 'AbortError') toast('Share failed — try "Text Only"', 'bg-red-600');
       }
     } else {
-      toast('Your browser doesn’t support file sharing. Use "Text Only".', 'bg-yellow-600');
+      if (shareIsCurrent()) toast('Your browser doesn’t support file sharing. Use "Text Only".', 'bg-yellow-600');
     }
   };
 
@@ -1585,64 +2496,179 @@ async function shareHomeworkWithFile() {
 }
 
 async function shareHwEntry(hwId) {
-  const { data } = await sb.from('homework').select('*').eq('id', hwId).single();
-  if (!data) return;
-  const msg = buildHomeworkMessage(data);
-  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`);
+  if (!user || !profile || typeof hwId !== 'string' || !hwId) return;
+  const ownerId = user.id, epoch = accountEpoch;
+  const shareIsCurrent = () => !!user && user.id === ownerId && accountEpoch === epoch && !!profile;
+  let result;
+  try {
+    result = await sb.from('homework').select('*').eq('teacher_id', ownerId).eq('id', hwId).single();
+  } catch (_) { result = null; }
+  if (!shareIsCurrent()) return;
+  if (!result || result.error || !result.data || result.data.id !== hwId || result.data.teacher_id !== ownerId) {
+    return toast('Homework could not be confirmed for this account. Reload and try again.', 'bg-red-600');
+  }
+  const msg = buildHomeworkMessage(result.data);
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
 }
 
 /* ===== Expenses ===== */
 async function addExpense() {
   const desc = clean(document.getElementById('expDesc').value);
-  const amt = parseFloat(document.getElementById('expAmount').value);
+  const amt = parseLegacyRupees(document.getElementById('expAmount').value);
   if (!desc) return toast('Enter a description', 'bg-red-600');
-  if (!amt || amt < 1) return toast('Enter a valid amount', 'bg-red-600');
+  if (amt === null || amt < 1) return toast('Enter an expense of at least ₹1 with at most 2 decimal places.', 'bg-red-600');
+  if (!user) return toast('Sign in before recording an expense', 'bg-red-600');
+  const btn = document.getElementById('addExpenseBtn');
+  if (btn.disabled) return;
+  const ownerId = user.id, epoch = accountEpoch;
+  const isCurrent = () => !!user && user.id === ownerId && accountEpoch === epoch;
+  const oldDesc = document.getElementById('expDesc').value, oldAmount = document.getElementById('expAmount').value;
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+  const status = document.getElementById('expenseSaveStatus');
+  status.classList.add('hidden');
+  try {
+    const { error } = await sb.from('expenses').insert({
+      teacher_id: ownerId, description: desc, amount: amt,
+      category: document.getElementById('expCat').value,
+      expense_date: localDate(new Date())
+    });
+    if (error) throw new Error('Expense save unconfirmed');
+  } catch (_) {
+    if (!isCurrent()) return;
+    status.textContent = 'Expense save could not be confirmed. Do not enter it again until you check the expense list or contact support.';
+    status.classList.remove('hidden');
+    btn.textContent = 'Check expense status';
+    // Keep entered values and do not offer an immediate duplicate submission.
+    return;
+  }
+  if (!isCurrent()) return;
+  if (document.getElementById('expDesc').value === oldDesc) document.getElementById('expDesc').value = '';
+  if (document.getElementById('expAmount').value === oldAmount) document.getElementById('expAmount').value = '';
+  btn.disabled = false;
+  btn.textContent = 'Add Expense';
+  await loadExpenses();
+}
 
-  await sb.from('expenses').insert({
-    teacher_id: user.id,
-    description: desc,
-    amount: amt,
-    category: document.getElementById('expCat').value,
-    expense_date: new Date().toISOString().slice(0, 10)
-  });
-
-  document.getElementById('expDesc').value = '';
-  document.getElementById('expAmount').value = '';
-  loadExpenses();
+// INR expense totals: allow signed/zero historical entries without altering them.
+// Unsupported precision/representations leave the list visible but totals unavailable.
+function existingExpensePaise(value) {
+  if (typeof value !== 'number' && typeof value !== 'string') return null;
+  if (typeof value === 'number' && !Number.isFinite(value)) return null;
+  const text = String(value).trim();
+  if (!text || text.length > 64 || !/^[+-]?\d+(?:\.\d+)?$/.test(text)) return null;
+  const sign = text[0] === '-' ? -1 : 1;
+  const unsigned = /^[+-]/.test(text) ? text.slice(1) : text;
+  if (/^0+(?:\.0+)?$/.test(unsigned)) return 0;
+  const paise = existingPaymentPaise(unsigned);
+  return paise === null ? null : sign * paise;
+}
+function signedPaiseToRupees(paise) {
+  if (!Number.isSafeInteger(paise)) return null;
+  const absolute = paymentPaiseToRupees(Math.abs(paise));
+  return absolute === null ? null : paise === 0 ? 0 : paise < 0 ? -absolute : absolute;
+}
+function calculateExpenseSummary(rows, incomeRupees) {
+  const incomePaise = existingExpensePaise(incomeRupees);
+  if (incomePaise === null) return null;
+  let totalPaise = 0;
+  for (const row of rows) {
+    const amount = existingExpensePaise(row.amount);
+    if (amount === null) return null;
+    totalPaise += amount;
+    if (signedPaiseToRupees(totalPaise) === null) return null;
+  }
+  const total = signedPaiseToRupees(totalPaise);
+  const difference = signedPaiseToRupees(incomePaise - totalPaise);
+  return total === null || difference === null ? null : {total, difference};
 }
 
 async function loadExpenses() {
+  expenseRows = []; expensePage = 0; expenseViewKey = null; expenseViewSequence = null;
+  document.getElementById('profitCard').textContent = 'Loading records…';
+  document.getElementById('expList').textContent = '';
+  const status = await loadDashboardData();
+  if (status === 'stale') return;
+  if (status !== 'ok') {
+    document.getElementById('profitCard').textContent = 'Could not load payment records. Totals are unavailable.';
+    return;
+  }
   const start = ym(month) + '-01';
-  const end = new Date(month.getFullYear(), month.getMonth() + 1, 1).toISOString().slice(0, 10);
-  const { data: expData } = await sb.from('expenses').select('*')
-    .eq('teacher_id', user.id).gte('expense_date', start).lt('expense_date', end);
+  const end = nextMonthStart(month);
+  const loadKey = dashboardKey();
+  const loadSequence = dashboardLoadSequence;
+  const isCurrent = () => dashboardIsReady() && dashboardKey() === loadKey && dashboardLoadSequence === loadSequence;
+  let expData;
+  try {
+    expData = await loadAllDashboardPages(() => sb.from('expenses').select('*', { count: 'exact' })
+      .eq('teacher_id', user.id).gte('expense_date', start).lt('expense_date', end), isCurrent);
+    if (!isCurrent()) return;
+  } catch (_) {
+    if (!isCurrent()) return;
+    document.getElementById('profitCard').textContent = 'Could not load complete records. Totals are unavailable.';
+    return;
+  }
 
-  const total = (expData || []).reduce((t, e) => t + parseFloat(e.amount), 0);
-  const income = payments.reduce((t, p) => t + parseFloat(p.amount), 0);
+  const income = dashboardAmounts.allPayments;
+  const summary = calculateExpenseSummary(expData, income);
+  if (!summary) {
+    document.getElementById('profitCard').textContent = 'Expense totals are unavailable because an amount needs review. The recorded list is shown below; no records were changed.';
+  } else {
+    document.getElementById('profitCard').innerHTML = `
+      <div class="flex justify-between text-sm">
+        <div class="text-center"><p class="text-slate-500 dark:text-dark-muted text-xs">Payments</p><p class="font-bold text-green-600 text-base">₹${income.toLocaleString('en-IN')}</p></div>
+        <div class="text-center"><p class="text-slate-500 dark:text-dark-muted text-xs">Expenses</p><p class="font-bold text-red-600 text-base">₹${summary.total.toLocaleString('en-IN')}</p></div>
+        <div class="text-center"><p class="text-slate-500 dark:text-dark-muted text-xs">Collections − expenses</p><p class="font-bold text-primary-600 dark:text-primary-400 text-base">₹${summary.difference.toLocaleString('en-IN')}</p></div>
+      </div><p class="text-xs text-slate-500 dark:text-dark-muted mt-2">Selected month: all recorded payments (including inactive students) minus recorded expenses. Not accounting profit; pending offline payments are excluded.</p>`;
+  }
 
-  document.getElementById('profitCard').innerHTML = `
-    <div class="flex justify-between text-sm">
-      <div class="text-center"><p class="text-slate-500 dark:text-dark-muted text-xs">Income</p><p class="font-bold text-green-600 text-base">₹${income.toLocaleString('en-IN')}</p></div>
-      <div class="text-center"><p class="text-slate-500 dark:text-dark-muted text-xs">Expenses</p><p class="font-bold text-red-600 text-base">₹${total.toLocaleString('en-IN')}</p></div>
-      <div class="text-center"><p class="text-slate-500 dark:text-dark-muted text-xs">Profit</p><p class="font-bold text-primary-600 dark:text-primary-400 text-base">₹${(income - total).toLocaleString('en-IN')}</p></div>
-    </div>`;
-
-  document.getElementById('expList').innerHTML = (expData || [])
-    .sort((a, b) => b.expense_date.localeCompare(a.expense_date))
-    .map(e => `
-      <div class="flex justify-between bg-white dark:bg-dark-card rounded-xl p-3 mb-2 border border-slate-100 dark:border-dark-border text-sm">
-        <div><p class="font-medium text-slate-800 dark:text-dark-text">${e.description}</p>
-          <p class="text-xs text-slate-400 dark:text-dark-muted">${e.category} · ${e.expense_date}</p></div>
-        <span class="font-bold text-slate-800 dark:text-dark-text">₹${e.amount}</span>
+  expenseRows = expData.slice().sort((a, b) => String(b.expense_date || '').localeCompare(String(a.expense_date || '')));
+  expenseViewKey = loadKey; expenseViewSequence = loadSequence;
+  renderExpensePage();
+}
+function changeExpensePage(delta) {
+  if (!dashboardIsReady() || dashboardKey() !== expenseViewKey || dashboardLoadSequence !== expenseViewSequence) return;
+  const max = Math.max(0, Math.ceil(expenseRows.length / expensePageSize) - 1);
+  expensePage = Math.max(0, Math.min(max, expensePage + delta));
+  renderExpensePage();
+}
+function renderExpensePage() {
+  if (!dashboardIsReady() || dashboardKey() !== expenseViewKey || dashboardLoadSequence !== expenseViewSequence) return;
+  const totalPages = Math.max(1, Math.ceil(expenseRows.length / expensePageSize));
+  expensePage = Math.max(0, Math.min(totalPages - 1, expensePage));
+  const visible = expenseRows.slice(expensePage * expensePageSize, (expensePage + 1) * expensePageSize);
+  const rows = visible.map(e => `
+      <div class="expense-row flex justify-between bg-white dark:bg-dark-card rounded-xl p-3 mb-2 border border-slate-100 dark:border-dark-border text-sm">
+        <div><p class="font-medium text-slate-800 dark:text-dark-text">${escapeHtmlText(e.description)}</p>
+          <p class="text-xs text-slate-400 dark:text-dark-muted">${escapeHtmlText(e.category)} · ${escapeHtmlText(e.expense_date)}</p></div>
+        <span class="font-bold text-slate-800 dark:text-dark-text">₹${escapeHtmlText(e.amount)}</span>
       </div>`).join('') || '<p class="text-center text-slate-400 dark:text-dark-muted py-4">No expenses this month</p>';
+  const navigation = totalPages > 1 ? `<nav aria-label="Expense pages" class="flex justify-between items-center gap-2 mt-4 text-sm">
+    <button type="button" onclick="changeExpensePage(-1)" ${expensePage === 0 ? 'disabled' : ''} class="px-3 py-2 border rounded-lg disabled:opacity-50">Previous</button>
+    <span aria-live="polite">Page ${expensePage + 1} of ${totalPages} · ${expenseRows.length} expenses</span>
+    <button type="button" onclick="changeExpensePage(1)" ${expensePage + 1 >= totalPages ? 'disabled' : ''} class="px-3 py-2 border rounded-lg disabled:opacity-50">Next</button>
+  </nav>` : '';
+  document.getElementById('expList').innerHTML = rows + navigation;
 }
 
 /* ===== Reports ===== */
 async function renderReports() {
-  await loadDashboardData();
+  reportPage = 0; reportViewKey = null; reportViewSequence = null;
+  document.getElementById('repSummary').textContent = 'Loading records…';
+  document.getElementById('repTable').textContent = '';
+  const status = await loadDashboardData();
+  if (status === 'stale') return;
+  if (status !== 'ok') {
+    document.getElementById('repSummary').textContent = 'Could not load payment records. Return to the dashboard and try again.';
+    return;
+  }
+  renderReportContents();
+}
+function renderReportContents() {
+  if (!dashboardIsReady()) return;
   document.getElementById('repMonth').textContent = month.toLocaleString('en-IN', { month: 'long', year: 'numeric' });
 
-  const income = payments.reduce((t, p) => t + parseFloat(p.amount), 0);
+  const income = dashboardAmounts.allPayments;
   const fp = students.filter(s => getPaid(s.id) >= s.monthly_fee).length;
   const pp = students.filter(s => { const p = getPaid(s.id); return p > 0 && p < s.monthly_fee; }).length;
   const up = students.length - fp - pp;
@@ -1652,49 +2678,117 @@ async function renderReports() {
     <div class="grid grid-cols-3 gap-3 text-center mb-3">
       <div><p class="text-xs md:text-sm text-slate-500 dark:text-dark-muted">Collected</p><p class="font-bold text-green-600 text-base">₹${income.toLocaleString('en-IN')}</p></div>
       <div><p class="text-xs md:text-sm text-slate-500 dark:text-dark-muted">Students</p><p class="font-bold text-primary-600 dark:text-primary-400 text-base">${students.length}</p></div>
-      <div><p class="text-xs text-slate-500 dark:text-dark-muted">Collection%</p><p class="font-bold text-slate-700 dark:text-dark-text text-base">${rate}%</p></div>
+      <div><p class="text-xs text-slate-500 dark:text-dark-muted">Fully paid students</p><p class="font-bold text-slate-700 dark:text-dark-text text-base">${rate}%</p></div>
     </div>
     <div class="w-full bg-slate-100 dark:bg-dark-border rounded-full h-2 mb-2">
       <div class="bg-green-600 h-2 rounded-full transition-all duration-500" style="width:${rate}%"></div>
     </div>
-    <div class="text-xs text-slate-500 dark:text-dark-muted text-center">✅ ${fp} paid · 🟡 ${pp} partial · ❌ ${up} pending</div>`;
+    <div class="text-xs text-slate-500 dark:text-dark-muted text-center">${fp} paid · ${pp} partial · ${up} pending</div>
+    <p class="text-xs text-slate-500 dark:text-dark-muted mt-2">Student counts include active students only; collected payments also include inactive students. Pending offline payments are excluded.</p>`;
 
+  reportViewKey = dashboardKey(); reportViewSequence = dashboardLoadSequence;
+  renderReportPage();
+}
+function changeReportPage(delta) {
+  if (!dashboardIsReady() || dashboardKey() !== reportViewKey || dashboardLoadSequence !== reportViewSequence) return;
+  const max = Math.max(0, Math.ceil(students.length / reportPageSize) - 1);
+  reportPage = Math.max(0, Math.min(max, reportPage + delta));
+  renderReportPage();
+}
+function renderReportPage() {
+  if (!dashboardIsReady() || dashboardKey() !== reportViewKey || dashboardLoadSequence !== reportViewSequence) return;
+  const totalPages = Math.max(1, Math.ceil(students.length / reportPageSize));
+  reportPage = Math.max(0, Math.min(totalPages - 1, reportPage));
+  const visible = students.slice(reportPage * reportPageSize, (reportPage + 1) * reportPageSize);
   document.getElementById('repTable').innerHTML = `
     <p class="font-semibold text-slate-700 dark:text-dark-text mb-2 text-sm">Student Summary</p>` +
-    (students.map(s => {
+    (visible.map(s => {
       const p = getPaid(s.id);
       const pct = Math.min(100, Math.round(p / s.monthly_fee * 100));
-      return `<div class="py-2 border-b border-slate-100 dark:border-dark-border last:border-0">
+      return `<div class="report-student-row py-2 border-b border-slate-100 dark:border-dark-border last:border-0">
         <div class="flex justify-between text-sm mb-1">
-          <span class="text-slate-700 dark:text-dark-text">${s.name}</span>
-          <span class="${p >= s.monthly_fee ? 'text-green-600' : 'text-red-600'} font-medium">₹${p} / ₹${s.monthly_fee}</span>
+          <span class="text-slate-700 dark:text-dark-text">${escapeHtmlText(s.name)}</span>
+          <span class="${p >= s.monthly_fee ? 'text-green-600' : 'text-red-600'} font-medium">₹${p} / ₹${escapeHtmlText(s.monthly_fee)}</span>
         </div>
         <div class="w-full bg-slate-100 dark:bg-dark-border rounded-full h-1">
           <div class="${p >= s.monthly_fee ? 'bg-green-500' : 'bg-red-400'} h-1 rounded-full" style="width:${pct}%"></div>
         </div>
       </div>`;
-    }).join('') || '<p class="text-center text-slate-400 dark:text-dark-muted py-4">No students yet</p>');
+    }).join('') || '<p class="text-center text-slate-400 dark:text-dark-muted py-4">No students yet</p>') +
+    (totalPages > 1 ? `<nav aria-label="Report pages" class="flex justify-between items-center gap-2 mt-4 text-sm">
+      <button type="button" onclick="changeReportPage(-1)" ${reportPage === 0 ? 'disabled' : ''} class="px-3 py-2 border rounded-lg disabled:opacity-50">Previous</button>
+      <span aria-live="polite">Page ${reportPage + 1} of ${totalPages} · ${students.length} students</span>
+      <button type="button" onclick="changeReportPage(1)" ${reportPage + 1 >= totalPages ? 'disabled' : ''} class="px-3 py-2 border rounded-lg disabled:opacity-50">Next</button>
+    </nav>` : '');
 }
 
-async function exportReport() {
-  if (!window.proCached) return toast('Export is a Pro feature — Settings → Go Pro', 'bg-slate-700');
 
-  const income = payments.reduce((t, p) => t + parseFloat(p.amount), 0);
+let reportShareSequence = 0, reportSharePreview = null;
+function closeReportSharePreview() {
+  reportShareSequence++; reportSharePreview = null;
+  const dialog = document.getElementById('reportShareDialog'); if (dialog && dialog.open) dialog.close();
+  const text = document.getElementById('reportShareText'); if (text) text.textContent = '';
+  const link = document.getElementById('whatsappReportLink'); if (link) link.removeAttribute('href');
+}
+function requireNoLocalPendingForReport() {
+  const pending = localPendingPayments();
+  if (!pending.ok) {toast('Cannot read the payment queue. Check payment history before sharing a report.', 'bg-red-600');return false;}
+  if (pending.rows.length) {toast('This account has unconfirmed payments on this device. Check sync and history before sharing a report.', 'bg-yellow-600');return false;}
+  return true;
+}
+async function exportReport() {
+  if (!requireDashboardData()) return;
+  if (!window.proCached) return toast('Export is a Pro feature — Settings → Go Pro', 'bg-slate-700');
+  if (!user || !profile) return;
+  if (!navigator.onLine) return toast('Connect to refresh records before sharing a report.', 'bg-yellow-600');
+  if (!requireNoLocalPendingForReport()) return;
+  closeReportSharePreview();
+  const sequence = reportShareSequence, ownerId = user.id, epoch = accountEpoch, period = ym(month);
+  const current = () => sequence === reportShareSequence && !!user && user.id === ownerId && accountEpoch === epoch && ym(month) === period &&
+    !document.getElementById('reportsScreen').classList.contains('hidden');
+  document.getElementById('repSummary').textContent = 'Refreshing records…';
+  document.getElementById('repTable').textContent = '';
+  const status = await loadDashboardData();
+  if (!current() || status === 'stale') return;
+  if (status !== 'ok') {document.getElementById('repSummary').textContent = 'Could not refresh payment records. Return to the dashboard and try again.';return toast('No report was prepared.', 'bg-red-600');}
+  renderReportContents();
+  if (!window.proCached || !requireNoLocalPendingForReport()) return;
+  const income = dashboardAmounts.allPayments;
+  if (!Number.isFinite(income)) return toast('Report total needs review before sharing.', 'bg-red-600');
   const fp = students.filter(s => getPaid(s.id) >= s.monthly_fee).length;
   const pp = students.filter(s => { const p = getPaid(s.id); return p > 0 && p < s.monthly_fee; }).length;
-
-  const msg = `📊 *FeeBook Monthly Report*\nMonth: ${month.toLocaleString('en-IN', { month: 'long', year: 'numeric' })}\nTeacher: ${profile.name}\n\nTotal Students: ${students.length}\n✅ Fully Paid: ${fp}\n🟡 Partial: ${pp}\n❌ Pending: ${students.length - fp - pp}\n\n💰 Total Collected: ₹${income.toLocaleString('en-IN')}\n📈 Collection Rate: ${students.length ? Math.round(fp / students.length * 100) : 0}%\n\nGenerated by FeeBook 📚\nfeebook.vercel.app`;
-  window.open('https://wa.me/?text=' + encodeURIComponent(msg));
+  const msg = `*FeeBook Monthly Report Summary*\nMonth: ${month.toLocaleString('en-IN', { month:'long',year:'numeric' })}\nTeacher: ${profile.name}\n\nActive students: ${students.length}\nShown as fully paid: ${fp}\nShown as partial: ${pp}\nShown as pending: ${students.length - fp - pp}\n\nRecorded payments: ₹${income.toLocaleString('en-IN')}\nStudents shown as fully paid: ${students.length ? Math.round(fp / students.length * 100) : 0}%\n\nStudent counts include active students only; recorded payments include inactive students. Pending offline payments are excluded. Current fees are used for historical months; earlier balances, other devices and bank transfers may not be reflected. Verify records before sharing.\n\nGenerated from FeeBook records.`;
+  reportSharePreview = {sequence, ownerId, epoch, period, loadSequence:dashboardLoadSequence, expiresAt:Date.now()+30000};
+  document.getElementById('reportShareText').textContent = msg;
+  document.getElementById('whatsappReportLink').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  document.getElementById('reportShareDialog').showModal();
+  document.getElementById('cancelReportShareBtn').focus();
+}
+function validateReportShareLink(event) {
+  const p = reportSharePreview;
+  const current = !!p && !!user && user.id === p.ownerId && accountEpoch === p.epoch && ym(month) === p.period &&
+    Date.now() <= p.expiresAt && navigator.onLine && !!window.proCached && dashboardIsReady() && dashboardLoadSequence === p.loadSequence &&
+    !document.getElementById('reportsScreen').classList.contains('hidden');
+  if (!current || !requireNoLocalPendingForReport()) {event.preventDefault();closeReportSharePreview();toast('Report needs a fresh check. Open it again before sharing.', 'bg-yellow-600');return;}
+  setTimeout(closeReportSharePreview, 0);
 }
 
 /* ===== Settings (payment code + referral) ===== */
 async function renderSettings() {
   if (!user) return;
-
-  const { data: subs } = await sb.from('subscriptions')
-    .select('*').eq('teacher_id', user.id)
-    .order('expiry_date', { ascending: false }).limit(1);
-
+  const ownerId = user.id, epoch = accountEpoch, sequence = ++settingsLoadSequence;
+  const isCurrent = () => !!user && user.id === ownerId && accountEpoch === epoch && settingsLoadSequence === sequence;
+  let subResult;
+  try { subResult = await sb.from('subscriptions').select('*').eq('teacher_id', ownerId)
+    .order('expiry_date', { ascending: false }).limit(1); }
+  catch (_) { subResult = null; }
+  if (!isCurrent()) return;
+  if (!subResult || subResult.error || !Array.isArray(subResult.data)) {
+    document.getElementById('proCard').textContent = 'Could not load plan details. Please try again.';
+    document.getElementById('myCode').textContent = 'Code unavailable';
+    return;
+  }
+  const subs = subResult.data;
   const active = subs?.[0] && new Date(subs[0].expiry_date) >= new Date();
   const days = active ? Math.ceil((new Date(subs[0].expiry_date) - new Date()) / 864e5) : 0;
 
@@ -1703,55 +2797,63 @@ async function renderSettings() {
          <span class="text-2xl">✨</span>
          <p class="font-bold text-green-600 dark:text-green-400 text-base">FeeBook Pro Active</p>
        </div>
-       <p class="text-sm text-slate-500 dark:text-dark-muted">Expires ${subs[0].expiry_date} · ${days} days remaining</p>
+       <p class="text-sm text-slate-500 dark:text-dark-muted">Expires ${escapeHtmlText(subs[0].expiry_date)} · ${days} days remaining</p>
        <a href="mailto:frankmanvideo@gmail.com?subject=FeeBook Pro Renewal" target="_blank"
          class="block text-center bg-yellow-500 hover:bg-yellow-600 text-white rounded-xl py-3 font-medium mt-3 btn-press transition-colors">
          Email to Renew →</a>`
     : `<p class="font-bold text-base dark:text-dark-text mb-1">Free Plan</p>
        <p class="text-sm text-slate-500 dark:text-dark-muted">
-         Pro: unlimited students, full history, report export, advanced reports.<br>
+         Pro includes additional features, subject to the available plan.<br>
          <strong class="text-primary-600 dark:text-primary-400">₹99/month</strong>
        </p>
        <div class="mt-3 bg-slate-50 dark:bg-dark-border rounded-xl p-3 text-xs text-slate-500 dark:text-dark-muted">
          ✅ Free: 25 students, attendance, expenses, current month reports<br>
-         ⭐ Pro: Unlimited everything + export + history
+         ⭐ Pro: additional tools for managing your records
        </div>`;
 
-  // payment code
-  let { data: codes } = await sb.from('payment_codes')
-    .select('*').eq('teacher_id', user.id).eq('status', 'pending')
-    .order('created_at', { ascending: false }).limit(1);
-
-  if (!codes?.length) {
+  // Never fabricate a code when reading or inserting it fails.
+  let codeResult;
+  try { codeResult = await sb.from('payment_codes').select('*').eq('teacher_id', ownerId)
+    .eq('status', 'pending').order('created_at', { ascending: false }).limit(1); }
+  catch (_) { codeResult = null; }
+  if (!isCurrent()) return;
+  let codes = codeResult && !codeResult.error && Array.isArray(codeResult.data) ? codeResult.data : null;
+  if (codes && !codes.length) {
     const code = 'FB-' + crypto.randomUUID().slice(0, 4).toUpperCase() + '-' + crypto.randomUUID().slice(0, 5).toUpperCase();
-    await sb.from('payment_codes').insert({ teacher_id: user.id, code });
-    codes = [{ code }];
+    let inserted;
+    try { inserted = await sb.from('payment_codes').insert({ teacher_id: ownerId, code }); }
+    catch (_) { inserted = null; }
+    if (!isCurrent()) return;
+    if (inserted && !inserted.error) codes = [{code}];
+    else codes = null;
   }
-  document.getElementById('myCode').textContent = codes[0].code;
+  document.getElementById('myCode').textContent = codes && codes[0] && typeof codes[0].code === 'string'
+    ? codes[0].code : 'Code unavailable — check before retrying';
 
   // account card
   document.getElementById('accountCard').innerHTML = `
     <p class="font-semibold mb-2 dark:text-dark-text">Account</p>
-    <p class="text-sm text-slate-600 dark:text-dark-muted">${profile.name}</p>
-    <p class="text-sm text-slate-500 dark:text-dark-muted">+91 ${profile.phone || 'Not set'}</p>
-    <p class="text-sm text-slate-500 dark:text-dark-muted">${user.email || 'Google Login'}</p>`;
+    <p class="text-sm text-slate-600 dark:text-dark-muted">${escapeHtmlText(profile.name)}</p>
+    <p class="text-sm text-slate-500 dark:text-dark-muted">+91 ${escapeHtmlText(profile.phone || 'Not set')}</p>
+    <p class="text-sm text-slate-500 dark:text-dark-muted">${escapeHtmlText(user.email || 'Google Login')}</p>`;
 
   // referral
   const ref = 'FB' + user.id.slice(0, 6).toUpperCase();
   const refMsg = encodeURIComponent(`Try FeeBook — best free fee tracker for tuition teachers. Use my referral code *${ref}* to get 7 days Pro free! feebook.vercel.app 📚`);
   document.getElementById('referralCard').innerHTML = `
-    <p class="font-semibold mb-1 dark:text-dark-text">Refer a Teacher 🎁</p>
-    <p class="text-sm text-slate-500 dark:text-dark-muted mb-1">Your code: <span class="font-mono font-bold text-primary-600 dark:text-primary-400">${ref}</span></p>
+    <p class="font-semibold mb-1 dark:text-dark-text">Refer a Teacher</p>
+    <p class="text-sm text-slate-500 dark:text-dark-muted mb-1">Your code: <span class="font-mono font-bold text-primary-600 dark:text-primary-400">${escapeHtmlText(ref)}</span></p>
     <p class="text-xs text-slate-400 dark:text-dark-muted mb-3">They get 7 days Pro free · You get 7 days Pro extension</p>
-    <button onclick="window.open('https://wa.me/?text=${refMsg}')"
+    <button onclick="window.open(${escapeHtmlText(JSON.stringify('https://wa.me/?text=' + refMsg))}, '_blank', 'noopener,noreferrer')"
       class="w-full bg-green-600 hover:bg-green-700 text-white rounded-xl py-3 font-medium text-sm btn-press transition-colors">
-      📤 Share via WhatsApp</button>`;
+      Share via WhatsApp</button>`;
 
   updateWorkingDayUI();
 }
 
 function copyCode() {
   const code = document.getElementById('myCode').textContent;
+  if (!/^FB-[A-Z0-9]{4}-[A-Z0-9]{5}$/.test(code)) return toast('No confirmed code is available to copy.', 'bg-slate-700');
   navigator.clipboard.writeText(code).then(() => {
     toast('Code copied ✓ — paste it in your email to request Pro');
   }).catch(() => {
@@ -1761,24 +2863,60 @@ function copyCode() {
 
 async function activateManual() {
   const code = clean(document.getElementById('manualCode').value).toUpperCase();
+  if (!user) return toast('Sign in before activating a code', 'bg-red-600');
   if (!code) return toast('Enter your activation code', 'bg-red-600');
-  const { data } = await sb.rpc('activate_with_code', { p_code: code });
-
-  if (data === 'ok') {
+  const btn = document.getElementById('activateBtn');
+  if (btn.disabled) return;
+  const ownerId = user.id, epoch = accountEpoch;
+  const isCurrent = () => !!user && user.id === ownerId && accountEpoch === epoch;
+  btn.disabled = true; btn.textContent = 'Checking…';
+  let result;
+  try { result = await sb.rpc('activate_with_code', { p_code: code }); } catch (_) { result = null; }
+  if (!isCurrent()) return;
+  if (!result || result.error || !['ok','used','not_yours','invalid','pending'].includes(result.data)) {
+    btn.textContent = 'Check status';
+    return toast('Activation could not be confirmed. Check plan status or contact support before retrying.', 'bg-red-600');
+  }
+  btn.disabled = false; btn.textContent = 'Activate';
+  if (result.data === 'ok') {
     toast('🎉 Pro Activated for 30 days!');
-    document.getElementById('manualCode').value = '';
-    cacheInvalidate(`pro_${user.id}`);
+    if (document.getElementById('manualCode').value.toUpperCase() === code) document.getElementById('manualCode').value = '';
+    cacheInvalidate(`pro_${ownerId}`);
     await refreshPro();
-    renderSettings();
-  } else if (data === 'used') toast('This code was already used', 'bg-red-600');
-  else if (data === 'not_yours') toast('That code belongs to a different account', 'bg-red-600');
+    if (isCurrent()) renderSettings();
+  } else if (result.data === 'used') toast('This code was already used', 'bg-red-600');
+  else if (result.data === 'pending') toast('Payment approval is pending. Contact FeeBook support after paying.', 'bg-yellow-600');
+  else if (result.data === 'not_yours') toast('That code belongs to a different account', 'bg-red-600');
   else toast('Invalid code — check again or WhatsApp support', 'bg-red-600');
 }
 
-/* ===== Service Worker ===== */
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').catch(() => {});
+/* No new service worker is installed by this candidate. Existing installations require a reviewed cache migration. */
+
+document.getElementById('cancelReportShareBtn').addEventListener('click', closeReportSharePreview);
+document.getElementById('reportShareDialog').addEventListener('cancel', closeReportSharePreview);
+document.getElementById('whatsappReportLink').addEventListener('click', validateReportShareLink);
+document.getElementById('cancelPaymentRecordBtn').addEventListener('click', closePaymentRecordPreview);
+document.getElementById('paymentRecordDialog').addEventListener('cancel', closePaymentRecordPreview);
+document.getElementById('whatsappPaymentRecordLink').addEventListener('click', validatePaymentRecordLink);
+document.getElementById('nativePaymentRecordBtn').addEventListener('click', sharePaymentRecordNative);
+document.getElementById('cancelStatementBtn').addEventListener('click', closeStatementPreview);
+document.getElementById('statementDialog').addEventListener('cancel', closeStatementPreview);
+document.getElementById('whatsappStatementLink').addEventListener('click', validateStatementLink);
+document.getElementById('nativeStatementBtn').addEventListener('click', shareStatementNative);
+document.getElementById('cancelReminderBtn').addEventListener('click', closeReminderPreview);
+document.getElementById('openReminderLink').addEventListener('click', validateReminderPreview);
+document.getElementById('reminderDialog').addEventListener('cancel', closeReminderPreview);
+
+/* The shortcut asks the user to select a student before recording a payment. */
+function focusPaymentStudent() {
+  if (!show('appScreen')) return;
+  const field = document.getElementById('dashboardSearch');
+  field.focus();
+  field.scrollIntoView({block:'center',behavior:'auto'});
+  toast('Find a student, then choose Log Payment.', 'bg-slate-700');
 }
+document.getElementById('recordPaymentShortcut').addEventListener('click', focusPaymentStudent);
+document.getElementById('navPaymentShortcut').addEventListener('click', focusPaymentStudent);
 
 /* ===== START ===== */
 initApp();
