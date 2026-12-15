@@ -256,3 +256,36 @@ html:not(.dark) body #bottomNav button[aria-current="page"]{background:#dfe7f5!i
 
 /* Light mode: plan badge needs dark ink on the cream header. */
 html:not(.dark) #proBadge{color:#17213a!important;background:#e4ddd0!important;border:1px solid #8d99ad!important}
+
+/* All interior screens: keep foregrounds paired with their actual surfaces. */
+html.dark body:not(:has(#appScreen:not(.hidden))) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen){color:#f6eddf!important}
+html.dark body:not(:has(#appScreen:not(.hidden))) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen)>:is(h1,h2,h3,p),
+html.dark body:not(:has(#appScreen:not(.hidden))) #reportsScreen :is(.report-intro,#repMonth,.report-jump a){color:#f6eddf!important}
+html.dark body:not(:has(#appScreen:not(.hidden))) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen) :is([class~="bg-white"],[class*="dark:bg-dark-card"]):not(input):not(select):not(textarea){background:#11192c!important;color:#f6eddf!important;border-color:#4a5871!important}
+html.dark body:not(:has(#appScreen:not(.hidden))) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen) :is([class~="bg-white"],[class*="dark:bg-dark-card"]) :is(h2,h3,p,span,summary,label,li,strong){color:#f6eddf!important}
+html.dark body:not(:has(#appScreen:not(.hidden))) #reportsScreen .report-student-row [class*="text-red-"]{color:#ffb3a5!important}
+html.dark body:not(:has(#appScreen:not(.hidden))) #reportsScreen .feature-tag{background:#f6e7cd!important;color:#5c3e17!important}
+html:not(.dark) body:not(:has(#appScreen:not(.hidden))) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen){background:#fffaf1!important;color:#17213a!important}
+html:not(.dark) body:not(:has(#appScreen:not(.hidden))) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen)>:is(h1,h2,h3,p),
+html:not(.dark) body:not(:has(#appScreen:not(.hidden))) #reportsScreen :is(.report-intro,#repMonth,.report-jump a){color:#17213a!important}
+html:not(.dark) body:not(:has(#appScreen:not(.hidden))) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen) :is([class~="bg-white"],[class*="dark:bg-dark-card"]):not(input):not(select):not(textarea){background:#fffdf8!important;color:#17213a!important;border-color:#bdc7d6!important}
+html:not(.dark) body:not(:has(#appScreen:not(.hidden))) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen) :is([class~="bg-white"],[class*="dark:bg-dark-card"]) :is(h2,h3,p,span,summary,label,li,strong){color:#17213a!important}
+html:not(.dark) body:not(:has(#appScreen:not(.hidden))) #reportsScreen .report-student-row [class*="text-red-"]{color:#a52f2a!important}
+html:not(.dark) body:not(:has(#appScreen:not(.hidden))) #reportsScreen .feature-tag{background:#f6e7cd!important;color:#5c3e17!important}
+#settingsScreen .plan-upgrade-link{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-top:18px;padding:12px 16px;border-radius:12px;background:#f0d9aa!important;color:#17213a!important;font-size:15px;font-weight:750;text-decoration:none}
+#settingsScreen .plan-upgrade-link span{color:#17213a!important}
+#settingsScreen .activation-card summary{cursor:pointer;min-height:32px;line-height:1.5}
+#settingsScreen .activation-card[open] summary{margin-bottom:10px}
+html.dark body:not(:has(#appScreen:not(.hidden))) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen){background-color:#07112d!important}
+
+/* Round 6 light-mode guard: interior screens use cream surfaces, so restore dark-on-light text where dark-palette rules leaked into light mode. */
+html:not(.dark) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen) :is(button,a)[class*="text-primary-"]{color:#1d4ed8!important}
+html:not(.dark) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen) [class*="dark:text-dark-"]{color:#17213a!important}
+html:not(.dark) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen) [class*="text-slate-800"]{color:#1e293b!important}
+html:not(.dark) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen) [class*="text-slate-700"]{color:#334155!important}
+html:not(.dark) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen) [class*="text-slate-500"]{color:#4b5565!important}
+html:not(.dark) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen) :is(input,textarea)::placeholder{color:#5b6578!important;opacity:1}
+html.dark body:not(:has(#appScreen:not(.hidden))) #settingsScreen .plan-upgrade-link,html.dark body:not(:has(#appScreen:not(.hidden))) #settingsScreen .plan-upgrade-link span{color:#17213a!important}
+html.dark body:not(:has(#appScreen:not(.hidden))) #reportsScreen .feature-tag,html.dark body:not(:has(#appScreen:not(.hidden))) #settingsScreen .feature-tag{background:#f6e7cd!important;color:#5c3e17!important}
+html:not(.dark) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen) :is(button,a):is([class*="bg-primary-100"],[class*="bg-primary-50"],[class*="dark:bg-primary-900"]){background:#dbe7ff!important;color:#17213a!important;border-color:#8fa6d8!important}
+html.dark body:not(:has(#appScreen:not(.hidden))) #reportsScreen .feature-tag.feature-tag,html.dark body:not(:has(#appScreen:not(.hidden))) #settingsScreen .feature-tag.feature-tag{color:#5c3e17!important}
