@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Intentionally empty: every public page currently carries noindex because its content is still being verified.
-     Add a <url> entry for each page here only after its noindex is removed and its claims are verified. -->
+<!-- Lists only pages that are indexable (no noindex) and whose claims were reviewed.
+     app.html (app and account screens) and privacy-review.html (draft) are intentionally excluded. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://feebook.vercel.app/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://feebook.vercel.app/help.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
