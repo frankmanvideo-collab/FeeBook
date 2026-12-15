@@ -204,3 +204,28 @@ html.dark body:not(:has(#appScreen:not(.hidden))) :is(#studentsScreen,#addStuden
 #reportShareDialog #whatsappReportLink{background:#f7e8d3;color:#151622;text-decoration:none}
 #reportShareDialog :is(button,a):focus-visible{outline:3px solid #ffcb7b;outline-offset:3px}
 
+
+/* Explicit light mode: keep the same layout while changing surfaces and contrast. */
+html:not(.dark) body:has(#appScreen:not(.hidden)){background:#eceef4!important;background-image:linear-gradient(145deg,#eef0f6,#f7eee2)!important;color:#1b2640!important}
+html:not(.dark) #appScreen:not(.hidden){background:#fffaf1!important;color:#17213a!important;box-shadow:0 20px 65px #38436125!important}
+html:not(.dark) #appScreen:not(.hidden):before{opacity:.08}
+html:not(.dark) #appScreen :is(h1,.cinematic-title,#teacherName,#monthLabel,#totalStudents,#totalCollected,#totalPending){color:#17213a!important}
+html:not(.dark) #appScreen>.grid.grid-cols-3>div p:first-child{color:#526079!important}
+html:not(.dark) #appScreen :is([aria-label="Previous month"],[aria-label="Next month"]){color:#1b2640!important;border-color:#8590a4!important}
+html:not(.dark) #appScreen>.cinematic-actions button{background:#fff!important;color:#17213a!important;border-color:#ccd2df!important;box-shadow:0 7px 20px #28355612!important}
+html:not(.dark) #appScreen>.cinematic-actions button:nth-child(n+4){background:#e9edf5!important;color:#18243a!important}
+html:not(.dark) #appScreen :is(input,select){background:#fff!important;color:#17213a!important;border-color:#aab4c5!important}
+html:not(.dark) #appScreen :is(input,textarea)::placeholder{color:#5a6679!important}
+html:not(.dark) #appScreen #studentList{background:#fff!important;color:#17213a!important;border-color:#d6dce7!important}
+html:not(.dark) #appScreen #studentList :is(p,span,div){color:#263148}
+html:not(.dark) #appScreen #studentList .register-status{background:#e7eaf1!important;color:#1a2a42!important}
+html:not(.dark) #appScreen #darkToggle{background:#e1e6ef!important;color:#17213a!important}
+html:not(.dark) body:not(:has(#appScreen:not(.hidden))){background:#eef0f5!important;background-image:linear-gradient(145deg,#f5f3ef,#e8edf7)!important;color:#17213a!important}
+html:not(.dark) body:not(:has(#appScreen:not(.hidden))) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen){color:#17213a!important}
+html:not(.dark) body:not(:has(#appScreen:not(.hidden))) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen) :is(h1,h2,h3,p,label){color:#17213a!important}
+html:not(.dark) body:not(:has(#appScreen:not(.hidden))) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen) [class*="bg-white"]:not(input):not(textarea):not(select){background:#fffdf8!important;color:#17213a!important;border-color:#d2d8e3!important}
+html:not(.dark) body:not(:has(#appScreen:not(.hidden))) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen) :is(input:not([type="hidden"]),textarea,select){background:#fff!important;color:#17213a!important;border-color:#aab5c7!important}
+html:not(.dark) body:not(:has(#appScreen:not(.hidden))) :is(#studentsScreen,#addStudentScreen,#logPaymentScreen,#studentDetailScreen,#attendanceScreen,#expensesScreen,#reportsScreen,#settingsScreen,#homeworkScreen) :is(input,textarea)::placeholder{color:#626d80!important}
+html:not(.dark) #bottomNav{background:#fffdf8!important;border-color:#cbd4e1!important}
+html:not(.dark) #bottomNav button{color:#273650!important}
+.fb-brand-mark img{width:43px;height:43px;display:block;object-fit:cover;border-radius:50%}

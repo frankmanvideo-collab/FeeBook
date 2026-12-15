@@ -35,10 +35,10 @@
 <meta name="twitter:title" content="FeeBook — Fee Tracker for Tuition Teachers">
 <meta name="twitter:description" content="A fee-tracking web app in development for tuition teachers. Not yet verified for production financial use.">
 <meta name="twitter:image" content="https://feebook.vercel.app/icon-512.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=brand1">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
-<link rel="apple-touch-icon" href="/icon-192.png">
-<link rel="shortcut icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png?v=brand1">
+<link rel="shortcut icon" href="/icon-192.png?v=brand1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2563EB" id="themeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -85,7 +85,7 @@
   @keyframes slideUp { from { transform: translateY(100%); opacity:0; } to { transform: translateY(0); opacity:1; } }
 </style>
 <link rel="stylesheet" href="/assets/premium-legacy.css">
-<link rel="stylesheet" href="/assets/cinematic-dashboard.css?v=20261213-cinematic3">
+<link rel="stylesheet" href="/assets/cinematic-dashboard.css?v=brand-theme-20261214">
 </head>
 <body class="bg-[#F8FAFC] dark:bg-dark-bg min-h-screen transition-colors duration-300">
 
@@ -111,7 +111,7 @@
 
 <!-- LOADING SCREEN -->
 <div id="loadingScreen" class="fixed inset-0 bg-primary-600 flex flex-col items-center justify-center z-50">
-  <img src="/icon-192.png" alt="FeeBook" class="w-24 h-24 mb-4 rounded-2xl shadow-2xl">
+  <img src="/icon-192.png?v=brand1" alt="FeeBook" class="w-24 h-24 mb-4 rounded-2xl shadow-2xl">
   <h1 class="text-3xl font-bold text-white">FeeBook</h1>
   <p class="text-blue-200 mt-2">Loading...</p>
   <div class="mt-6 w-48 h-1 bg-blue-400/30 rounded-full overflow-hidden">
@@ -124,7 +124,7 @@
 <div id="authScreen" class="hidden max-w-md mx-auto p-6 pt-10 screen-transition">
   <div class="bg-white dark:bg-dark-card p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-dark-border">
     <div class="text-center mb-8">
-      <img src="/icon-192.png" alt="FeeBook" class="w-20 h-20 mx-auto mb-3 rounded-2xl shadow-lg">
+      <img src="/icon-192.png?v=brand1" alt="FeeBook" class="w-20 h-20 mx-auto mb-3 rounded-2xl shadow-lg">
       <h1 class="text-3xl font-bold text-primary-600 dark:text-primary-400">FeeBook</h1>
       <p class="text-slate-500 dark:text-dark-muted mt-1">India's simplest fee tracker for tuition teachers</p>
     </div>
@@ -178,7 +178,7 @@
   <div class="bg-primary-600 dark:bg-primary-900 text-white p-5 rounded-b-2xl">
     <div class="flex justify-between items-center">
       <div class="flex items-center gap-2">
-        <span class="fb-brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="5" y="5" width="38" height="38" rx="13" fill="#F8E7CE"/><path d="M12 15c4-2 8-1 12 2 4-3 8-4 12-2v16c-4-1-8 0-12 2-4-2-8-3-12-2V15Z" fill="#243477" stroke="#101937" stroke-width="2" stroke-linejoin="round"/><path d="M24 17v16" stroke="#F8E7CE" stroke-width="1.4"/><circle cx="18" cy="22" r="1.5" fill="#fff"/><circle cx="30" cy="22" r="1.5" fill="#fff"/><path d="M20 27c2 2 6 2 8 0" stroke="#F8E7CE" stroke-width="1.6" stroke-linecap="round"/><circle cx="15" cy="26" r="1.5" fill="#f6aaa5"/><circle cx="33" cy="26" r="1.5" fill="#f6aaa5"/></svg></span>
+        <span class="fb-brand-mark" aria-hidden="true"><img src="/icon-192.png?v=brand1" alt="" width="43" height="43"></span>
         <span><h1 class="text-xl font-bold">FeeBook</h1><span class="fb-brand-subtitle">YOUR FEE WORKSPACE</span></span>
       </div>
       <div class="flex items-center gap-2">
@@ -228,6 +228,16 @@
 <div id="studentsScreen" class="hidden max-w-md mx-auto p-4 pb-24 screen-transition">
   <h2 class="text-xl font-bold mb-3 dark:text-dark-text">Students</h2>
   <input id="studentSearch" oninput="filterStudents()" placeholder="Search name, class or batch…" aria-label="Search students by name or group" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 mb-3 text-base focus:border-primary-500 outline-none">
+  <details class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4">
+    <summary class="font-semibold cursor-pointer">Import students from CSV · Coaching / Institution</summary>
+    <p class="text-sm mt-2">Up to 100 students per file. Columns must be: name, parent_phone, monthly_fee, batch_name. Use UTF-8 CSV; parent phone and batch may be blank. This adds new students—it does not update or deduplicate existing records.</p>
+    <button type="button" onclick="downloadStudentCsvTemplate()" class="mt-3 underline font-semibold">Download blank CSV template</button>
+    <label class="block mt-3" for="studentCsvFile">Choose CSV file</label><input id="studentCsvFile" type="file" accept=".csv,text/csv" onchange="prepareStudentCsv(this)" class="w-full mt-2">
+    <div id="studentCsvPreview" aria-live="polite" class="mt-3 text-sm"></div>
+    <label id="studentCsvConfirmWrap" class="hidden block mt-3 text-sm"><input id="studentCsvConfirm" type="checkbox"> I checked the rows and possible duplicates.</label>
+    <button id="studentCsvSave" type="button" onclick="submitStudentCsv()" disabled class="mt-3 bg-primary-600 text-white rounded-xl px-4 py-3 font-medium disabled:opacity-50">Import checked students</button>
+    <p id="studentCsvStatus" role="status" class="mt-2 text-sm"></p>
+  </details>
   <div id="allStudents"></div>
 </div>
 
@@ -347,26 +357,56 @@
   <p id="repMonth" class="text-sm text-slate-500 dark:text-dark-muted mb-4"></p>
   <div id="repSummary" class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4"></div>
   <div id="repTable" class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4"></div>
+  <section class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4" aria-labelledby="batchReportTitle">
+    <h3 id="batchReportTitle" class="font-semibold mb-2">Batch summary</h3>
+    <p class="text-sm text-slate-500 dark:text-dark-muted mb-3">For coaching and institution plans: active students grouped by batch for the selected month.</p>
+    <button id="loadBatchSummary" type="button" onclick="loadSchoolBatchSummary()" class="bg-primary-600 text-white rounded-xl px-4 py-3 font-medium">Load batch summary</button>
+    <button id="downloadBatchCsv" type="button" onclick="downloadSchoolBatchCsv()" disabled class="bg-primary-600 text-white rounded-xl px-4 py-3 font-medium disabled:opacity-50">Download CSV</button>
+    <div id="schoolBatchSummary" aria-live="polite" class="mt-3 text-sm"></div>
+  </section>
+  <details class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4">
+    <summary class="font-semibold cursor-pointer">Institution branches (owner only)</summary>
+    <p class="text-sm mt-2">Assign students to branches and review totals. A student's current assignment is used for all months, including past months; this is not a historical branch ledger. Staff access is not available.</p>
+    <label class="block mt-3" for="institutionBranchName">New branch name</label><input id="institutionBranchName" maxlength="60" class="w-full border rounded-xl p-2 dark:bg-dark-card">
+    <button id="institutionCreate" onclick="createInstitutionBranch()" class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2">Create branch</button>
+    <button id="institutionLoad" onclick="loadInstitutionBranches()" class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2">Load branches &amp; report</button>
+    <label class="block mt-3" for="institutionStudent">Student</label><select id="institutionStudent" class="w-full border rounded-xl p-2 dark:bg-dark-card"></select>
+    <label class="block mt-3" for="institutionBranch">Assign to branch</label><select id="institutionBranch" class="w-full border rounded-xl p-2 dark:bg-dark-card"></select>
+    <button id="institutionAssign" onclick="assignInstitutionBranch()" disabled class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2 disabled:opacity-50">Save assignment</button>
+    <p id="institutionStatus" role="status" class="mt-2 text-sm"></p><div id="institutionReport" class="mt-2 text-sm"></div>
+  </details>
   <button onclick="exportReport()" class="w-full bg-green-600 hover:bg-green-700 text-white rounded-xl py-4 font-semibold text-base btn-press transition-colors" style="min-height:52px">Export via WhatsApp (Pro)</button>
 </div>
 
 <!-- ══════════ SETTINGS ══════════ -->
 <div id="settingsScreen" class="hidden max-w-md mx-auto p-5 pb-24 screen-transition">
   <h2 class="text-xl font-bold mb-4 dark:text-dark-text">Settings</h2>
+  <details class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4">
+    <summary class="font-semibold cursor-pointer">Institution staff access</summary>
+    <p class="text-sm mt-2">Owner: invite a trusted staff member to view one branch's totals only. Invite code is a secret: anyone who gets it can claim access. It expires after 24 hours and works once. You can cancel an unused invite or revoke access.</p>
+    <button id="staffOwnerLoad" onclick="loadStaffOwnerControls()" class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2">Load owner controls</button>
+    <label for="staffInviteBranch" class="block mt-2">Branch to share</label><select id="staffInviteBranch" class="w-full border rounded-xl p-2 dark:bg-dark-card"></select>
+    <button id="staffInviteCreate" onclick="createStaffInvite()" disabled class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2 disabled:opacity-50">Create one-use invite</button>
+    <p id="staffInviteSecret" class="mt-2 break-all" aria-live="polite"></p>
+    <div id="staffOwnerList" class="mt-2 text-sm"></div><div id="staffInviteList" class="mt-2 text-sm"></div><p id="staffOwnerStatus" role="status" class="text-sm mt-2"></p>
+    <hr class="my-3"><p class="text-sm">Staff: sign in to your own account, then enter your invite code. Branch totals only; no student details or edit access.</p>
+    <label for="staffAcceptCode" class="block mt-2">Staff invite code</label><input id="staffAcceptCode" maxlength="72" autocomplete="off" class="w-full border rounded-xl p-2 dark:bg-dark-card">
+    <button id="staffAcceptButton" onclick="acceptStaffInvite()" class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2">Accept invite</button>
+    <button id="staffLoadButton" onclick="loadStaffBranches()" class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2">My shared branches</button>
+    <label for="staffSharedBranch" class="block mt-2">Shared branch</label><select id="staffSharedBranch" class="w-full border rounded-xl p-2 dark:bg-dark-card"></select>
+    <label for="staffReportMonth" class="block mt-2">Report month</label><input id="staffReportMonth" type="month" class="w-full border rounded-xl p-2 dark:bg-dark-card">
+    <button id="staffReportButton" onclick="loadStaffReport()" disabled class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2 disabled:opacity-50">View branch report</button>
+    <p id="staffStatus" role="status" class="text-sm mt-2"></p><div id="staffReport" class="mt-2 text-sm"></div>
+  </details>
   <div id="proCard" class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4"></div>
-  <div class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4">
-    <p class="font-semibold mb-1 dark:text-dark-text">Your Payment Code</p>
-    <p class="text-xs text-slate-500 dark:text-dark-muted mb-2">Plot twist: this app's developer can't even set up a UPI ID 💀 (minor problem, literally 😅). Email your code below to <a href="mailto:frankmanvideo@gmail.com" class="text-primary-600 dark:text-primary-400 font-semibold underline">frankmanvideo@gmail.com</a> and I'll manually activate Pro for you — trustworthy, mummy-approved 😂🙏</p>
-    <p id="myCode" class="text-xl font-mono font-bold text-primary-600 dark:text-primary-400 mb-3">Loading…</p>
-    <div class="flex gap-2 mb-3">
-      <button onclick="copyCode()" class="flex-1 bg-primary-600 hover:bg-primary-700 text-white rounded-xl py-3 font-medium text-sm btn-press transition-colors">Copy Code</button>
-      <a id="bmcLink" href="mailto:frankmanvideo@gmail.com?subject=FeeBook Pro Request" target="_blank" class="flex-1 text-center bg-yellow-500 hover:bg-yellow-600 text-white rounded-xl py-3 font-medium text-sm btn-press transition-colors" style="line-height:20px; padding-top:10px">Email for Pro →</a>
-    </div>
-    <p class="text-xs text-slate-400 dark:text-dark-muted mb-1">Got an activation code from admin via email? Enter it here:</p>
-    <div class="flex gap-2">
-      <input id="manualCode" placeholder="FB-XXXX-XXXXX" class="flex-1 border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 font-mono text-sm focus:border-primary-500 outline-none">
-      <button id="activateBtn" onclick="activateManual()" class="bg-green-600 hover:bg-green-700 text-white rounded-xl px-4 font-medium text-sm btn-press transition-colors">Activate</button>
-    </div>
+  <div class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4" role="status">
+    <p class="font-semibold mb-1 dark:text-dark-text">Activate Pro</p>
+    <p class="text-sm text-slate-500 dark:text-dark-muted">Contact FeeBook support for the ₹99 Pro plan. After your payment is verified, support can give you a single-use code.</p>
+    <a href="mailto:frankmanvideo@gmail.com?subject=FeeBook%20Pro%20enquiry" class="underline font-semibold">Contact FeeBook support</a>
+    <label for="manualCode" class="block text-sm mt-4 mb-1">Code from support</label>
+    <div class="flex gap-2"><input id="manualCode" maxlength="64" autocomplete="off" autocapitalize="characters" placeholder="Enter your code" class="flex-1 min-w-0 border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 font-mono text-sm focus:border-primary-500 outline-none"><button id="activateBtn" onclick="activateManual()" class="bg-primary-600 text-white rounded-xl px-4 font-medium text-sm btn-press">Activate</button></div>
+    <p class="text-xs text-slate-500 dark:text-dark-muted mt-2">Each code works once. Keep it private until you use it.</p>
+    <span id="myCode" hidden></span>
   </div>
   <div class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4">
     <p class="font-semibold mb-2 dark:text-dark-text">Working Days</p>
@@ -626,13 +666,15 @@ function initDarkMode() {
   const isDark = saved !== null ? saved === 'true' : prefersDark;
   document.documentElement.classList.toggle('dark', isDark);
   const btn = document.getElementById('darkToggle');
-  if (btn) btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  if (btn) { btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode'); btn.textContent = isDark ? '☀' : '☾'; }
+  document.getElementById('themeColor').content = isDark ? '#0b1328' : '#f7f2e8';
 }
 function toggleDarkMode() {
   const isDark = document.documentElement.classList.toggle('dark');
   localStorage.setItem('fb_darkmode', isDark);
   document.getElementById('darkToggle').setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-  document.getElementById('themeColor').content = isDark ? '#0f172a' : '#2563EB';
+  document.getElementById('darkToggle').textContent = isDark ? '☀' : '☾';
+  document.getElementById('themeColor').content = isDark ? '#0b1328' : '#f7f2e8';
 }
 
 /* ===== PWA Install Prompt ===== */
@@ -705,6 +747,10 @@ function updateWorkingDayUI() {
 // Pending payment rows are intentionally retained; they are not a secure vault.
 function clearAccountView() {
   accountEpoch++; homeworkLoadSequence++; settingsLoadSequence++; proLoadSequence++;
+  resetBatchSummary();
+  resetInstitutionBranches();
+  resetStaffAccess();
+  clearStudentCsv();
   closeReminderPreview();
   closeStatementPreview();
   closePaymentRecordPreview();
@@ -1414,7 +1460,7 @@ async function addStudent() {
     }
     if (result.count >= 25) {
       btn.disabled = false; btn.textContent = 'Save Student';
-      return toast('Free plan: max 25 students. Go Pro for unlimited!', 'bg-slate-700');
+      return toast('Free plan: max 25 students. Activate a Pro code in Settings to continue.', 'bg-slate-700');
     }
   }
 
@@ -2653,6 +2699,8 @@ function renderExpensePage() {
 
 /* ===== Reports ===== */
 async function renderReports() {
+  resetBatchSummary();
+  resetInstitutionBranches();
   reportPage = 0; reportViewKey = null; reportViewSequence = null;
   document.getElementById('repSummary').textContent = 'Loading records…';
   document.getElementById('repTable').textContent = '';
@@ -2723,6 +2771,91 @@ function renderReportPage() {
 }
 
 
+let batchSummarySequence = 0, batchCsvSnapshot = null;
+function resetBatchSummary() { batchSummarySequence++; batchCsvSnapshot=null; const o=document.getElementById('schoolBatchSummary'), b=document.getElementById('loadBatchSummary'), d=document.getElementById('downloadBatchCsv'); if(o) o.textContent=''; if(b) b.disabled=false; if(d) d.disabled=true; }
+function batchMoneyDisplay(v) {
+  if ((typeof v !== 'number' && typeof v !== 'string') || (typeof v === 'number' && !Number.isFinite(v))) return null;
+  const text = String(v).trim();
+  if (!/^\d+(?:\.\d{1,2})?$/.test(text)) return null;
+  const parts = text.split('.');
+  const units = BigInt(parts[0]) * 100n + BigInt((parts[1] || '').padEnd(2,'0'));
+  if (units > BigInt(Number.MAX_SAFE_INTEGER)) return null;
+  const whole = units / 100n, fraction = (units % 100n).toString().padStart(2,'0');
+  return `₹${whole.toLocaleString('en-IN')}.${fraction}`;
+}
+async function loadSchoolBatchSummary() {
+  if (!user || !navigator.onLine) return toast('Sign in and connect to load the batch summary.', 'bg-yellow-600');
+  if (!requireNoLocalPendingForReport()) return;
+  const seq=++batchSummarySequence, owner=user.id, epoch=accountEpoch, period=ym(month);
+  const current=()=>seq===batchSummarySequence && !!user && user.id===owner && accountEpoch===epoch && ym(month)===period && !document.getElementById('reportsScreen').classList.contains('hidden');
+  const output=document.getElementById('schoolBatchSummary'), btn=document.getElementById('loadBatchSummary');
+  if (btn.disabled) return;
+  btn.disabled=true; batchCsvSnapshot=null; document.getElementById('downloadBatchCsv').disabled=true; output.textContent='Loading batch summary…';
+  let result; try { result=await sb.rpc('school_batch_summary',{p_month:period+'-01'}); } catch (_) { result=null; }
+  if (!current()) return;
+  btn.disabled=false;
+  if (!result || result.error || !Array.isArray(result.data)) {output.textContent='Batch summary unavailable. Check your coaching or institution plan, connection, and recorded amounts.'; return;}
+  if (!requireNoLocalPendingForReport()) { output.textContent='Summary not shown while payments are unconfirmed on this device.'; return; }
+  const mapped=[], csvRows=[];
+  for (const row of result.data) {
+    const count=Number(row.student_count), fees=batchMoneyDisplay(row.fees), paid=batchMoneyDisplay(row.recorded_payments), due=batchMoneyDisplay(row.shown_due), excess=batchMoneyDisplay(row.shown_overpayment);
+    if (typeof row.batch_name!=='string' || !Number.isSafeInteger(count) || count<0 || !fees || !paid || !due || !excess) {output.textContent='Summary unavailable: reported amounts need review.'; return;}
+    mapped.push(`<div class="border-t border-slate-300 py-3"><strong>${escapeHtmlText(row.batch_name)}</strong><p>Active students: ${count}</p><p>Current fees: ${fees} · Recorded payments: ${paid}</p><p>Shown due: ${due} · Shown overpayment: ${excess}</p></div>`);
+    csvRows.push([row.batch_name, String(count), String(row.fees), String(row.recorded_payments), String(row.shown_due), String(row.shown_overpayment)]);
+  }
+  batchCsvSnapshot={owner,epoch,period,seq,expiresAt:Date.now()+60000,rows:csvRows};
+  document.getElementById('downloadBatchCsv').disabled=csvRows.length===0;
+  output.innerHTML=(mapped.join('') || '<p>No active students for this account.</p>') + '<p class="text-xs mt-3">Uses current student fees and payments dated in the selected month. Earlier balances, advances to other months, unconfirmed payments on other devices, and bank settlement are not included.</p>';
+}
+
+
+let institutionSeq=0,institutionSnapshot=null;
+function resetInstitutionBranches(){institutionSeq++;institutionSnapshot=null;for(const id of ['institutionStatus','institutionReport','institutionStudent','institutionBranch']){const e=document.getElementById(id);if(e)e.textContent='';}for(const id of ['institutionLoad','institutionCreate']){const e=document.getElementById(id);if(e)e.disabled=false;}const a=document.getElementById('institutionAssign');if(a)a.disabled=true;const n=document.getElementById('institutionBranchName');if(n)n.value='';}
+function institutionCurrent(s){return !!s&&!!user&&user.id===s.owner&&accountEpoch===s.epoch&&ym(month)===s.period&&s.seq===institutionSeq&&!document.getElementById('reportsScreen').classList.contains('hidden');}
+async function loadInstitutionBranches(){
+ if(!user||!navigator.onLine||!requireNoLocalPendingForReport())return;
+ const snap={owner:user.id,epoch:accountEpoch,period:ym(month),seq:++institutionSeq};institutionSnapshot=null;
+ const status=document.getElementById('institutionStatus'), report=document.getElementById('institutionReport'),btn=document.getElementById('institutionLoad');btn.disabled=true;document.getElementById('institutionAssign').disabled=true;status.textContent='Loading…';report.textContent='';
+ let lists;try{lists=await Promise.all([sb.rpc('institution_list_branches'),sb.rpc('institution_branch_summary',{p_month:snap.period+'-01'}),sb.rpc('institution_student_assignments')]);}catch(_){lists=null;}
+ if(!institutionCurrent(snap))return;btn.disabled=false;
+ if(!lists||lists.some(r=>!r||r.error||!Array.isArray(r.data))||!requireNoLocalPendingForReport()){status.textContent='Could not load. Check your institution plan, connection and recorded amounts.';return;}
+ const [branches,rows,assignments]=lists.map(r=>r.data);if(assignments.some(x=>typeof x.student_id!=='string'||typeof x.branch_id!=='string')||branches.some(x=>typeof x.id!=='string'||typeof x.name!=='string')||rows.some(x=>typeof x.branch_name!=='string'||!Number.isSafeInteger(Number(x.student_count))||Number(x.student_count)<0||[x.fees,x.recorded_payments,x.shown_due,x.shown_overpayment].some(v=>!batchMoneyDisplay(v)))){status.textContent='Report data needs review.';return;}
+ const studentsSelect=document.getElementById('institutionStudent'), branchSelect=document.getElementById('institutionBranch');studentsSelect.textContent='';branchSelect.textContent='';
+ const add=(el,v,label)=>{const o=document.createElement('option');o.value=v;o.textContent=label;el.appendChild(o);};add(studentsSelect,'','Choose student');for(const s of students){const assigned=assignments.find(x=>x.student_id===s.id), branch=assigned&&branches.find(b=>b.id===assigned.branch_id);add(studentsSelect,s.id,`${s.name} · ${s.batch_name||'No batch'} · ${branch?branch.name:'Unassigned'}`);}add(branchSelect,'','Unassigned');for(const b of branches)add(branchSelect,b.id,b.name);
+ institutionSnapshot=snap;document.getElementById('institutionAssign').disabled=false;status.textContent='Select a student and branch to change the current assignment.';
+ const toPaisa=v=>{const [a,b='']=String(v).split('.');return BigInt(a)*100n+BigInt(b.padEnd(2,'0'));}; const displaySum=key=>{const amount=rows.reduce((a,r)=>a+toPaisa(r[key]),0n);return `₹${(amount/100n).toLocaleString('en-IN')}.${String(amount%100n).padStart(2,'0')}`;};
+ report.innerHTML=`<div class="border-t py-2"><strong>All branches + unassigned</strong><p>Fees ${displaySum('fees')} · Recorded ${displaySum('recorded_payments')}</p><p>Shown due ${displaySum('shown_due')} · Overpayment ${displaySum('shown_overpayment')}</p></div>`+rows.map(r=>`<div class="border-t py-2"><strong>${escapeHtmlText(r.branch_name)}</strong><p>${Number(r.student_count)} active students · Fees ${batchMoneyDisplay(r.fees)} · Recorded ${batchMoneyDisplay(r.recorded_payments)}</p><p>Shown due ${batchMoneyDisplay(r.shown_due)} · Overpayment ${batchMoneyDisplay(r.shown_overpayment)}</p></div>`).join('')+'<p class="text-xs mt-2">Current student assignments and fees; selected-month payments only. Previous arrears, cross-month advances, inactive students, other-device pending payments and bank settlement excluded.</p>';
+}
+async function createInstitutionBranch(){
+ if(!user||!navigator.onLine)return;const name=document.getElementById('institutionBranchName').value.trim();if(!name||name.length>60||/[\x00-\x1f\x7f]/.test(name))return toast('Enter a branch name up to 60 characters.','bg-yellow-600');
+ const owner=user.id,epoch=accountEpoch,btn=document.getElementById('institutionCreate'),status=document.getElementById('institutionStatus');btn.disabled=true;status.textContent='Creating branch…';let r;try{r=await sb.rpc('institution_create_branch',{p_name:name});}catch(_){r=null;}if(!user||user.id!==owner||accountEpoch!==epoch)return;btn.disabled=false;
+ if(!r||r.error){status.textContent='Could not confirm creation. Load branches and check the name before retrying.';return;}document.getElementById('institutionBranchName').value='';await loadInstitutionBranches();
+}
+async function assignInstitutionBranch(){
+ const snap=institutionSnapshot, sid=document.getElementById('institutionStudent').value, bid=document.getElementById('institutionBranch').value;if(!institutionCurrent(snap)||!sid||!students.some(x=>x.id===sid))return toast('Load branches and select a student.','bg-yellow-600');
+ if(!confirm('Change this student’s current branch? Past-month reports will also use the new assignment.'))return;
+ const btn=document.getElementById('institutionAssign'),status=document.getElementById('institutionStatus');btn.disabled=true;status.textContent='Saving assignment…';let r;try{r=await sb.rpc('institution_assign_student',{p_student_id:sid,p_branch_id:bid||null});}catch(_){r=null;}if(!institutionCurrent(snap))return;
+ if(!r||r.error){status.textContent='Could not confirm assignment. Reload branches and check before retrying.';return;}await loadInstitutionBranches();
+}
+
+function csvCell(v, isText=false) {
+  let text=String(v).replace(/[\r\n\t]/g,' ');
+  // Guard spreadsheet formulas, including formulas preceded by whitespace.
+  if (isText && /^[\s]*[=+\-@]/.test(text)) text="'"+text;
+  return '"'+text.replace(/"/g,'""')+'"';
+}
+function downloadSchoolBatchCsv() {
+  const snap=batchCsvSnapshot;
+  const current=!!snap && !!user && user.id===snap.owner && accountEpoch===snap.epoch && ym(month)===snap.period && snap.seq===batchSummarySequence && Date.now()<=snap.expiresAt && navigator.onLine && !document.getElementById('reportsScreen').classList.contains('hidden');
+  if (!current || !requireNoLocalPendingForReport()) { resetBatchSummary(); return toast('Load a fresh batch summary before downloading.', 'bg-yellow-600'); }
+  const header=['Batch','Active students','Current monthly fees (INR)','Recorded payments this month (INR)','Shown due (INR)','Shown overpayment (INR)'];
+  const disclaimer=['Important: current fees and payments dated in selected month only; prior arrears, cross-month advances, other-device pending payments and bank settlement excluded.'];
+  const content='\uFEFF'+[disclaimer.map(v=>csvCell(v,true)).join(','),header.map(v=>csvCell(v,true)).join(','),...snap.rows.map(r=>r.map((v,i)=>csvCell(v,i===0)).join(','))].join('\r\n')+'\r\n';
+  const blob=new Blob([content],{type:'text/csv;charset=utf-8'}), url=URL.createObjectURL(blob), link=document.createElement('a');
+  link.href=url; link.download=`feebook-batches-${snap.period}.csv`; document.body.appendChild(link); link.click(); link.remove(); setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+
+
 let reportShareSequence = 0, reportSharePreview = null;
 function closeReportSharePreview() {
   reportShareSequence++; reportSharePreview = null;
@@ -2773,6 +2906,98 @@ function validateReportShareLink(event) {
   setTimeout(closeReportSharePreview, 0);
 }
 
+
+/* Paid CSV roster import: append-only, explicit preview and idempotent retry. */
+let studentCsvState=null, studentCsvGeneration=0;
+function clearStudentCsv() {
+  studentCsvGeneration++; studentCsvState=null;
+  for (const id of ['studentCsvPreview','studentCsvStatus']) { const e=document.getElementById(id); if(e)e.textContent=''; }
+  const file=document.getElementById('studentCsvFile'), check=document.getElementById('studentCsvConfirm'), wrap=document.getElementById('studentCsvConfirmWrap'), save=document.getElementById('studentCsvSave');
+  if(file){file.value='';file.disabled=false;} if(check)check.checked=false; if(wrap)wrap.classList.add('hidden'); if(save)save.disabled=true;
+}
+function downloadStudentCsvTemplate() {
+  const blob=new Blob(['name,parent_phone,monthly_fee,batch_name\r\n'],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob), link=document.createElement('a'); link.href=url; link.download='feebook-students-template.csv'; document.body.appendChild(link); link.click(); link.remove(); setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+function parseStudentCsv(text) {
+  text=String(text).replace(/^\uFEFF/,''); if(text.length>100000) throw Error('File is too large.');
+  const rows=[]; let row=[],field='',quoted=false,closed=false;
+  for(let i=0;i<text.length;i++) { const c=text[i];
+    if(quoted){if(c==='"'){if(text[i+1]==='"'){field+='"';i++;}else{quoted=false;closed=true;}}else field+=c;continue;}
+    if(closed && c!==',' && c!=='\n' && c!=='\r') throw Error('Unexpected text after a quoted field.');
+    if(c==='"'){if(field!==''||closed)throw Error('Unexpected quote.');quoted=true;continue;}
+    if(c===','||c==='\n'||c==='\r'){row.push(field);field='';closed=false;if(c!==','){if(c==='\r'&&text[i+1]==='\n')i++;rows.push(row);row=[];}continue;}
+    field+=c;
+  }
+  if(quoted)throw Error('A quoted field is not closed.');
+  if(field!==''||row.length){row.push(field);rows.push(row);}
+  while(rows.length&&rows[rows.length-1].every(v=>v.trim()==='')) rows.pop();
+  const expected=['name','parent_phone','monthly_fee','batch_name'];
+  if(!rows.length || rows[0].length!==4 || rows[0].some((v,i)=>v.trim().toLowerCase()!==expected[i])) throw Error('Use exactly these headers: name, parent_phone, monthly_fee, batch_name.');
+  if(rows.length<2||rows.length>101)throw Error('Add between 1 and 100 student rows.');
+  return rows.slice(1).map((r,i)=>{
+    if(r.length!==4)throw Error(`Row ${i+2}: expected 4 columns.`);
+    const [name,parent_phone,monthly_fee,batch_name]=r.map(v=>v.trim());
+    if(!name||name.length>50||/[\x00-\x1f\x7f]/.test(name)||batch_name.length>50||/[\x00-\x1f\x7f]/.test(batch_name)|| (parent_phone&&!/^[6-9]\d{9}$/.test(parent_phone)) || !/^\d+(?:\.\d{1,2})?$/.test(monthly_fee)||monthly_fee.length>12||Number(monthly_fee)<1||Number(monthly_fee)>100000) throw Error(`Row ${i+2}: check name, 10-digit parent phone, fee ₹1–₹100000 (max 2 decimals), and batch.`);
+    return {name,parent_phone,monthly_fee,batch_name};
+  });
+}
+async function prepareStudentCsv(input) {
+  if(studentCsvState && (studentCsvState.saving||studentCsvState.uncertain)){input.value='';return;}
+  const file=input.files&&input.files[0], owner=user&&user.id, epoch=accountEpoch, generation=++studentCsvGeneration;
+  const out=document.getElementById('studentCsvPreview'), save=document.getElementById('studentCsvSave'), wrap=document.getElementById('studentCsvConfirmWrap');
+  studentCsvState=null;save.disabled=true;wrap.classList.add('hidden');document.getElementById('studentCsvConfirm').checked=false;document.getElementById('studentCsvStatus').textContent='';out.textContent='';
+  if(!file||!owner)return; if(file.size>100000){out.textContent='File is too large (maximum 100 KB).';return;}
+  let rows;try{rows=parseStudentCsv(await file.text());}catch(e){if(generation===studentCsvGeneration)out.textContent=e.message||'Could not read CSV.';return;}
+  if(generation!==studentCsvGeneration||!user||user.id!==owner||accountEpoch!==epoch)return;
+  if(!globalThis.crypto||!crypto.randomUUID){out.textContent='This browser cannot safely start an import.';return;}
+  studentCsvState={owner,epoch,generation,rows,requestId:crypto.randomUUID(),saving:false,uncertain:false};
+  out.innerHTML=`<p><strong>${rows.length} rows to add.</strong> Check each row and compare with existing students before importing.</p><div style="max-height:250px;overflow:auto">`+rows.map((r,i)=>`<p>${i+1}. ${escapeHtmlText(r.name)} · ${escapeHtmlText(r.parent_phone||'No phone')} · ₹${escapeHtmlText(r.monthly_fee)} · ${escapeHtmlText(r.batch_name||'No batch')}</p>`).join('')+'</div>';
+  wrap.classList.remove('hidden');save.disabled=false;
+}
+async function submitStudentCsv(){
+  const st=studentCsvState,check=document.getElementById('studentCsvConfirm'),save=document.getElementById('studentCsvSave'),status=document.getElementById('studentCsvStatus'),file=document.getElementById('studentCsvFile');
+  if(!st||st.saving||!check.checked||!user||user.id!==st.owner||accountEpoch!==st.epoch)return toast('Preview the file and confirm you checked the rows.','bg-yellow-600');
+  if(!navigator.onLine)return toast('Connect to import students.','bg-yellow-600');
+  st.saving=true;save.disabled=true;file.disabled=true;status.textContent='Importing. Please keep this page open…';
+  let result;try{result=await sb.rpc('school_import_students',{p_request_id:st.requestId,p_rows:st.rows});}catch(_){result=null;}
+  if(studentCsvState!==st||!user||user.id!==st.owner||accountEpoch!==st.epoch)return;
+  st.saving=false;
+  if(!result||result.error||!result.data||!['imported','already_imported'].includes(result.data.status)||result.data.count!==st.rows.length){st.uncertain=true;save.disabled=false;save.textContent='Check or retry this same import';status.textContent='Import not confirmed. Retry this same import while on this page; check your student list before starting another import. Closing or switching accounts removes this retry state.';return;}
+  const count=st.rows.length; cacheInvalidate(`students_${st.owner}`); cacheInvalidate(`dashboard_${st.owner}_${ym(month)}`); dashboardReadyKey=null;
+  clearStudentCsv();document.getElementById('studentCsvSave').textContent='Import checked students';document.getElementById('studentCsvStatus').textContent=`${count} students imported. Check the student list.`;
+  await renderStudents();
+}
+window.addEventListener('beforeunload',event=>{if(studentCsvState&&(studentCsvState.saving||studentCsvState.uncertain)){event.preventDefault();event.returnValue='';}});
+
+let staffAccessSeq=0,staffOwnerState=null,staffViewerState=null;
+function resetStaffAccess(){staffAccessSeq++;staffOwnerState=null;staffViewerState=null;for(const id of ['staffInviteBranch','staffInviteSecret','staffOwnerList','staffInviteList','staffOwnerStatus','staffSharedBranch','staffStatus','staffReport']){const e=document.getElementById(id);if(e)e.textContent='';}for(const id of ['staffAcceptCode','staffReportMonth']){const e=document.getElementById(id);if(e)e.value='';}for(const id of ['staffInviteCreate','staffReportButton']){const e=document.getElementById(id);if(e)e.disabled=true;}for(const id of ['staffOwnerLoad','staffAcceptButton','staffLoadButton']){const e=document.getElementById(id);if(e)e.disabled=false;}}
+function staffSnapshot(){return user?{owner:user.id,epoch:accountEpoch,seq:staffAccessSeq}:null;}
+function staffCurrent(s){return !!s&&!!user&&user.id===s.owner&&accountEpoch===s.epoch&&staffAccessSeq===s.seq&&!document.getElementById('settingsScreen').classList.contains('hidden');}
+function addStaffOption(el,value,text){const o=document.createElement('option');o.value=value;o.textContent=text;el.appendChild(o);}
+async function loadStaffOwnerControls(){
+ if(!user||!navigator.onLine)return;const snap=staffSnapshot(),status=document.getElementById('staffOwnerStatus'),btn=document.getElementById('staffOwnerLoad');if(btn.disabled)return;btn.disabled=true;staffOwnerState=null;document.getElementById('staffInviteCreate').disabled=true;status.textContent='Loading…';let rs;
+ try{rs=await Promise.all([sb.rpc('institution_list_branches'),sb.rpc('institution_owner_staff_list'),sb.rpc('institution_pending_staff_invites')]);}catch(_){rs=null;}if(!staffCurrent(snap))return;btn.disabled=false;
+ if(!rs||rs.some(x=>!x||x.error||!Array.isArray(x.data))){status.textContent='Owner controls unavailable. Check institution plan and connection.';return;}
+ const [branches,members,invites]=rs.map(r=>r.data);if(branches.some(x=>typeof x.id!=='string'||typeof x.name!=='string')||members.some(x=>typeof x.branch_id!=='string'||typeof x.staff_id!=='string'||typeof x.staff_email!=='string'||typeof x.branch_name!=='string')||invites.some(x=>typeof x.invite_id!=='string'||typeof x.branch_name!=='string')){status.textContent='Access list could not be verified.';return;}
+ const sel=document.getElementById('staffInviteBranch');sel.textContent='';addStaffOption(sel,'','Choose branch');for(const b of branches)addStaffOption(sel,b.id,b.name);
+ const membersBox=document.getElementById('staffOwnerList'),inviteBox=document.getElementById('staffInviteList');membersBox.textContent='';inviteBox.textContent='';
+ for(const m of members){const p=document.createElement('p');p.textContent=`${m.staff_email||m.staff_id} · ${m.branch_name} `;const button=document.createElement('button');button.textContent='Revoke';button.className='underline font-semibold';button.onclick=()=>revokeStaffAccess(m.branch_id,m.staff_id);p.appendChild(button);membersBox.appendChild(p);}
+ for(const i of invites){const p=document.createElement('p');p.textContent=`Unused invite · ${i.branch_name} · ${i.expires_at} `;const button=document.createElement('button');button.textContent='Cancel';button.className='underline font-semibold';button.onclick=()=>cancelStaffInvite(i.invite_id);p.appendChild(button);inviteBox.appendChild(p);}
+ staffOwnerState={...snap,branches,members,invites};document.getElementById('staffInviteCreate').disabled=false;status.textContent='Staff have branch totals only. Cancel unused invites you no longer need.';
+}
+async function createStaffInvite(){
+ const st=staffOwnerState,branch=document.getElementById('staffInviteBranch').value,btn=document.getElementById('staffInviteCreate'),status=document.getElementById('staffOwnerStatus'),secret=document.getElementById('staffInviteSecret');if(!staffCurrent(st)||!st.branches.some(b=>b.id===branch)||btn.disabled)return;btn.disabled=true;secret.textContent='';status.textContent='Creating invite…';let r;try{r=await sb.rpc('institution_create_staff_invite',{p_branch:branch});}catch(_){r=null;}if(!staffCurrent(st))return;btn.disabled=false;
+ if(!r||r.error||!r.data||typeof r.data.code!=='string'){status.textContent='Invite creation not confirmed. Load owner controls and cancel any unknown unused invite before retrying.';return;}secret.textContent=`Secret one-use invite (share privately; shown now only): ${r.data.code}`;await loadStaffOwnerControls();
+}
+async function revokeStaffAccess(branch,staff){const st=staffOwnerState;if(!staffCurrent(st)||!st.members.some(m=>m.branch_id===branch&&m.staff_id===staff)||!confirm('Revoke this staff member’s access to this branch?'))return;staffOwnerState=null;document.getElementById('staffInviteCreate').disabled=true;let r;try{r=await sb.rpc('institution_revoke_staff',{p_branch:branch,p_staff:staff});}catch(_){r=null;}if(!staffCurrent(st))return;if(!r||r.error){document.getElementById('staffOwnerStatus').textContent='Revocation not confirmed. Reload and check.';return;}await loadStaffOwnerControls();}
+async function cancelStaffInvite(id){const st=staffOwnerState;if(!staffCurrent(st)||!st.invites.some(i=>i.invite_id===id)||!confirm('Cancel this unused invite?'))return;staffOwnerState=null;document.getElementById('staffInviteCreate').disabled=true;let r;try{r=await sb.rpc('institution_cancel_staff_invite',{p_invite:id});}catch(_){r=null;}if(!staffCurrent(st))return;if(!r||r.error){document.getElementById('staffOwnerStatus').textContent='Cancellation not confirmed. Reload and check.';return;}await loadStaffOwnerControls();}
+async function acceptStaffInvite(){if(!user||!navigator.onLine)return;const st=staffSnapshot(),input=document.getElementById('staffAcceptCode'),btn=document.getElementById('staffAcceptButton'),status=document.getElementById('staffStatus'),code=input.value.trim();if(!/^[0-9a-f-]{72}$/.test(code)||btn.disabled)return toast('Check the staff invite code.','bg-yellow-600');btn.disabled=true;status.textContent='Accepting…';let r;try{r=await sb.rpc('institution_accept_staff_invite',{p_code:code});}catch(_){r=null;}if(!staffCurrent(st))return;btn.disabled=false;if(!r||r.error||!r.data||r.data.status!=='accepted'){status.textContent='Could not confirm. Check shared branches; ask owner for a new invite if needed.';return;}input.value='';await loadStaffBranches();}
+async function loadStaffBranches(){if(!user||!navigator.onLine)return;const st=staffSnapshot(),btn=document.getElementById('staffLoadButton'),status=document.getElementById('staffStatus');if(btn.disabled)return;btn.disabled=true;staffViewerState=null;document.getElementById('staffReportButton').disabled=true;document.getElementById('staffReport').textContent='';status.textContent='Loading…';let r;try{r=await sb.rpc('institution_staff_branches');}catch(_){r=null;}if(!staffCurrent(st))return;btn.disabled=false;if(!r||r.error||!Array.isArray(r.data)||r.data.some(x=>typeof x.owner_id!=='string'||typeof x.branch_id!=='string'||typeof x.branch_name!=='string')){status.textContent='Could not load shared branches.';return;}
+ const sel=document.getElementById('staffSharedBranch');sel.textContent='';addStaffOption(sel,'','Choose shared branch');r.data.forEach((x,i)=>addStaffOption(sel,String(i),x.branch_name));staffViewerState={...st,branches:r.data};document.getElementById('staffReportMonth').value=ym(month);document.getElementById('staffReportButton').disabled=false;status.textContent=r.data.length?'Choose a branch and month.':'No shared branches available.';}
+async function loadStaffReport(){const st=staffViewerState,v=document.getElementById('staffSharedBranch').value,period=document.getElementById('staffReportMonth').value,btn=document.getElementById('staffReportButton'),out=document.getElementById('staffReport');const item=v!==''&&/^\d+$/.test(v)&&st&&st.branches[Number(v)];if(!staffCurrent(st)||!item||!/^\d{4}-\d{2}$/.test(period)||btn.disabled)return;btn.disabled=true;out.textContent='Loading…';let r;try{r=await sb.rpc('institution_staff_branch_summary',{p_owner:item.owner_id,p_branch:item.branch_id,p_month:period+'-01'});}catch(_){r=null;}if(!staffCurrent(st))return;btn.disabled=false;if(document.getElementById('staffSharedBranch').value!==v||document.getElementById('staffReportMonth').value!==period){out.textContent='Selection changed. Load the report again.';return;}const row=r&&!r.error&&Array.isArray(r.data)&&r.data.length===1&&r.data[0];if(!row||typeof row.branch_name!=='string'||!Number.isSafeInteger(Number(row.student_count))||[row.fees,row.recorded_payments,row.shown_due,row.shown_overpayment].some(x=>!batchMoneyDisplay(x))){out.textContent='Report unavailable; access may have changed or amounts need review.';return;}
+ out.innerHTML=`<strong>${escapeHtmlText(row.branch_name)}</strong><p>${Number(row.student_count)} active students · Fees ${batchMoneyDisplay(row.fees)} · Recorded ${batchMoneyDisplay(row.recorded_payments)}</p><p>Shown due ${batchMoneyDisplay(row.shown_due)} · Overpayment ${batchMoneyDisplay(row.shown_overpayment)}</p><p class="text-xs mt-2">Uses current student assignments and current fees, payments dated in selected month. Earlier arrears, cross-month advances, inactive students, other-device pending payments and bank settlement excluded.</p>`;}
+
 /* ===== Settings (payment code + referral) ===== */
 async function renderSettings() {
   if (!user) return;
@@ -2811,24 +3036,8 @@ async function renderSettings() {
          ⭐ Pro: additional tools for managing your records
        </div>`;
 
-  // Never fabricate a code when reading or inserting it fails.
-  let codeResult;
-  try { codeResult = await sb.from('payment_codes').select('*').eq('teacher_id', ownerId)
-    .eq('status', 'pending').order('created_at', { ascending: false }).limit(1); }
-  catch (_) { codeResult = null; }
-  if (!isCurrent()) return;
-  let codes = codeResult && !codeResult.error && Array.isArray(codeResult.data) ? codeResult.data : null;
-  if (codes && !codes.length) {
-    const code = 'FB-' + crypto.randomUUID().slice(0, 4).toUpperCase() + '-' + crypto.randomUUID().slice(0, 5).toUpperCase();
-    let inserted;
-    try { inserted = await sb.from('payment_codes').insert({ teacher_id: ownerId, code }); }
-    catch (_) { inserted = null; }
-    if (!isCurrent()) return;
-    if (inserted && !inserted.error) codes = [{code}];
-    else codes = null;
-  }
-  document.getElementById('myCode').textContent = codes && codes[0] && typeof codes[0].code === 'string'
-    ? codes[0].code : 'Code unavailable — check before retrying';
+  // Code creation and redemption are paused server-side while the approval flow is rebuilt.
+  document.getElementById('myCode').textContent = '';
 
   // account card
   document.getElementById('accountCard').innerHTML = `
@@ -2874,7 +3083,7 @@ async function activateManual() {
   try { result = await sb.rpc('activate_with_code', { p_code: code }); } catch (_) { result = null; }
   if (!isCurrent()) return;
   if (!result || result.error || !['ok','used','not_yours','invalid','pending'].includes(result.data)) {
-    btn.textContent = 'Check status';
+    btn.disabled = false; btn.textContent = 'Activate';
     return toast('Activation could not be confirmed. Check plan status or contact support before retrying.', 'bg-red-600');
   }
   btn.disabled = false; btn.textContent = 'Activate';
