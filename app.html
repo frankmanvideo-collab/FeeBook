@@ -372,7 +372,7 @@
   </section>
   <details class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4">
     <summary class="font-semibold cursor-pointer">Institution branches (owner only)</summary>
-    <p class="text-sm mt-2">Assign students to branches and review totals. A student's current assignment is used for all months, including past months; this is not a historical branch ledger. Staff access is not available.</p>
+    <p class="text-sm mt-2">Assign students to branches and review totals. A student's current assignment is used for all months, including past months; this is not a historical branch ledger. Legacy staff can view assigned branch totals only.</p>
     <label class="block mt-3" for="institutionBranchName">New branch name</label><input id="institutionBranchName" maxlength="60" class="w-full border rounded-xl p-2 dark:bg-dark-card">
     <button id="institutionCreate" onclick="createInstitutionBranch()" class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2">Create branch</button>
     <button id="institutionLoad" onclick="loadInstitutionBranches()" class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2">Load branches &amp; report</button>
@@ -405,15 +405,15 @@
 <div id="settingsScreen" class="hidden max-w-md mx-auto p-5 pb-24 screen-transition">
   <h2 class="text-xl font-bold mb-4 dark:text-dark-text">Settings</h2>
   <div id="proCard" class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4"></div>
-  <div class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4" role="status">
-    <p class="font-semibold mb-1 dark:text-dark-text">Activate a paid plan</p>
+  <details class="activation-card bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4">
+    <summary class="font-semibold dark:text-dark-text">Have an activation code?</summary>
     <p class="text-sm text-slate-500 dark:text-dark-muted">Contact FeeBook support for Pro or Pro Max. After payment is verified, use the single-use code for your chosen plan.</p>
     <a href="mailto:frankmanvideo@gmail.com?subject=FeeBook%20plan%20enquiry" class="underline font-semibold">Contact FeeBook support</a>
     <label for="manualCode" class="block text-sm mt-4 mb-1">Code from support</label>
     <div class="flex gap-2"><input id="manualCode" maxlength="64" autocomplete="off" autocapitalize="characters" placeholder="Enter your code" class="flex-1 min-w-0 border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 font-mono text-sm focus:border-primary-500 outline-none"><button id="activateBtn" onclick="activateManual()" class="bg-primary-600 text-white rounded-xl px-4 font-medium text-sm btn-press">Activate</button></div>
     <p class="text-xs text-slate-500 dark:text-dark-muted mt-2">Each code works once. Keep it private until you use it.</p>
     <span id="myCode" hidden></span>
-  </div>
+  </details>
   <div class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4">
     <p class="font-semibold mb-2 dark:text-dark-text">Working Days</p>
     <p class="text-xs text-slate-500 dark:text-dark-muted mb-3">Select your class days. Attendance auto-skips off days.</p>
@@ -3051,8 +3051,7 @@ async function renderSettings() {
   const current = subs.find(s => s.status === 'active' && s.expiry_date && new Date(s.expiry_date+'T23:59:59') >= today && (!s.start_date || new Date(s.start_date+'T00:00:00') <= new Date()));
   const names = {pro:'Pro',coaching:'Pro Max',institution:'Institution (legacy)'};
   const plan = current && names[current.plan_code] || (current ? 'Paid plan' : 'Free');
-  document.getElementById('proCard').innerHTML = `<div class="plan-summary"><div><p class="eyebrow-small">YOUR PLAN</p><h3>${escapeHtmlText(plan)}</h3><p>${current ? 'Active until '+escapeHtmlText(current.expiry_date) : 'Start with the essentials'}</p></div><a href="/#pricing">Compare all plans →</a></div>
-  <div class="plan-mini-grid"><div><strong>Free · ₹0</strong><ul><li>Up to 10 active students in the app</li><li>Fee entries, attendance and expenses</li><li>Current-month overview</li></ul></div><div><strong>Pro · ₹99 / 30 days</strong><span>Recommended</span><ul><li>Everything in Free</li><li>Previous-month history</li><li>WhatsApp report sharing</li></ul></div><div><strong>Pro Max · ₹299 / 30 days</strong><ul><li>Everything in Pro</li><li>Batch summaries and CSV export</li><li>Student CSV import: up to 100 rows</li></ul></div></div><p class="plan-note">Paid plans run for 30 days per code. Current-month figures exclude earlier dues and advances. Confirm features with support before paying.</p>`;
+  document.getElementById('proCard').innerHTML = `<div class="plan-summary"><div><p class="eyebrow-small">YOUR PLAN</p><h3>${escapeHtmlText(plan)}</h3><p>${current ? 'Active until '+escapeHtmlText(current.expiry_date) : 'Your essentials are ready'}</p></div></div><a class="plan-upgrade-link" href="/#pricing">Explore premium plans <span aria-hidden="true">→</span></a>`;
 
   // Code creation and redemption are paused server-side while the approval flow is rebuilt.
   document.getElementById('myCode').textContent = '';
