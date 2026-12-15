@@ -1,53 +1,71 @@
 # FeeBook
 
-> FeeBook is a web app in development for tuition teachers and coaching centres in India to record student fee payments, including partial payments, and keep basic student, attendance, homework and expense records. It is not yet verified for production financial use.
+> FeeBook is a fee-record web app in preview for tuition teachers and coaching centres in India. It records monthly fees, partial payments, attendance and expenses, and lets the teacher review and send reminders. It is not yet verified for production financial use, and it is not a bank, UPI or payment gateway.
 
-## Status
+## Current status
 
-- FeeBook is still being built and tested. Read the help page for current limits before relying on any feature.
-- The app and its database have not completed end-to-end testing with real accounts or real payments.
-- Keep independent records of every payment. FeeBook entries are not bank or UPI confirmations.
+- Preview. Features are still being built and tested. The help page (https://feebook.vercel.app/help.html) lists current limits and is the reference for any feature question.
+- Some database rules (the Free student limit and the activation-code logic) were checked with test transactions that were rolled back. Real account sign-up, real payments and real customer data have not been tested end to end.
+- Keep independent records of every payment. A FeeBook entry is not a bank, cash or UPI confirmation.
 - No privacy policy is published yet. The privacy page is a draft and is not legal advice.
 
-## Pages
+## Pages and indexing
 
-- / : landing page (marked noindex while its content is being verified)
-- /help.html : help page with 70 plain-language answers (noindex while in preview)
-- /app.html : the FeeBook web app (sign-in required; noindex while being verified)
-- /privacy-review.html : draft privacy review, not a privacy policy (noindex)
+- https://feebook.vercel.app/ : homepage. Indexable. Canonical URL is https://feebook.vercel.app/
+- https://feebook.vercel.app/help.html : help centre with 70 plain-language answers. Indexable. Canonical URL is https://feebook.vercel.app/help.html
+- https://feebook.vercel.app/sitemap.xml : lists the two indexable pages above.
+- https://feebook.vercel.app/app.html : the web app, including sign-in and account screens. Not indexed (noindex).
+- https://feebook.vercel.app/privacy-review.html : draft privacy review, not a privacy policy. Not indexed (noindex).
+- https://feebook.vercel.app/robots.txt : allows crawling of public pages and disallows /api/.
 
-## What the app currently includes
+## Pricing
 
-- Email and password sign-in (Supabase authentication). A Google sign-in option exists in the code but has not been verified.
-- Student records with a free-text group label and search.
-- Monthly fee records; each payment is recorded separately, so a partial payment leaves a balance.
+Prices are in Indian rupees. Paid plans run for 30 days per activation code. Confirm terms with support before paying.
+
+- Free, ₹0: up to 10 active students in the app. Includes fee and payment entries, attendance and expenses, and a current-month overview. The database enforces the 10-student limit for new or reactivated students. Existing students are never deleted.
+- Pro, ₹99 for 30 days: everything in Free, plus previous-month history and WhatsApp report sharing. Activated with a single-use code after payment is confirmed. Payment is arranged by contact; there is no payment gateway.
+- Pro Max, ₹299 for 30 days, for coaching centres: everything in Pro, plus batch summaries, a batch summary CSV download, and student CSV import of up to 100 students per file, with rows reviewed before import.
+- A paid plan shows its "active until" date in Settings.
+
+## What the app includes now (preview)
+
+- Sign-in with email and password (Supabase authentication). Email confirmation is required. Google sign-in appears in the code but is not verified.
+- Students: add students, search by name or by a free-text group label, and remove a student from the active list.
+- Monthly fee per student. Each payment is recorded separately with its date and method, so a partial payment leaves a balance. The displayed balance uses payments dated in the selected month. It is not an arrears ledger and does not carry earlier dues or advances forward.
 - Payment method labels: Cash, UPI and Bank. These are records entered by the user. FeeBook does not connect to a payment gateway and does not confirm settlement.
-- Attendance screen, homework and expense records, and a monthly summary.
-- Fee receipts and summaries that the user reviews and shares through WhatsApp. FeeBook does not send messages automatically.
+- Reminders: you review a reminder and open WhatsApp yourself. Reminder message text is available in Hindi, Hinglish and English. The app screens themselves are in English.
+- Attendance: one record per student per date. Separate same-day attendance for two batches is not supported yet.
+- Homework and expense records, and a monthly summary preview.
+- Payment record and monthly summary previews that you review before sharing. Sharing is done by you, not by FeeBook.
 
 ## Not available or not verified
 
-- Automatic reminders or automatic WhatsApp messages to parents: not available; the user chooses when to send.
-- Offline use: not verified. A local payment queue exists, but no offline reliability guarantee has been established.
-- CSV or Excel export: not implemented. The Pro summary is a WhatsApp text summary.
-- Pro Max: ₹299 per 30 days for batch summaries and CSV tools; confirm terms with support before paying.
-- Separate fee types (tuition, transport, exam), sibling discounts, automatic advance-payment allocation, parent logins, staff logins, Hindi language, multi-currency: not implemented.
-- Payment gateway or automatic subscription billing: not integrated.
-- Immutable audit trail for corrections: not complete.
+- Automatic reminders or automatic WhatsApp messages to parents: not available. You choose when to send.
+- Payment gateway, bank or UPI settlement checks, and automatic subscription billing: not available.
+- Offline use: not verified. Unsynced payments are kept in a local browser queue. Clearing browser data can remove that copy, so check payment history before retrying an entry.
+- CSV or Excel export of general fee records: not available. The general Pro summary is a WhatsApp text summary. The batch summary CSV download (Pro Max) exists in the app but is tested with fake data only.
+- Separate fee types (tuition, transport, exam), sibling discounts, zero-fee students, automatic advance-payment allocation, and currencies other than Indian rupees: not available.
+- Parent logins, staff logins and roles: not available for general use.
+- Immutable audit trail for corrections, and recovery of an individual deleted payment: not established.
+- Backup and restore: not verified.
+- School-specific workflows and school-scale performance: not verified for production.
 
-## Pricing (terms still being confirmed)
+## Verification status
 
-- Free: up to 10 active students. The database enforces this for new or reactivated students; existing students are never deleted.
-- Pro: ₹99 for 30 days, activated manually after contact. Confirm terms before paying.
+- Tested with fake data using automated browser tests (mocked data, not live accounts): reminder previews in three languages; student CSV import preview and confirmation; batch summary CSV download and spreadsheet-formula protection; branch and staff screens with mocked data; reports and settings contrast in light and dark modes.
+- Checked with test transactions that were rolled back on the live database: the 10-student Free limit and activation-code single-use logic.
+- Not tested with live accounts: sign-up and email confirmation end to end, real payments, WhatsApp behaviour, Google sign-in, and Pro Max features with a real signed-in account.
 
 ## Contact
 
 - Email: frankmanvideo@gmail.com
 - WhatsApp: +91 99738 98852
-- Support response times have not been verified.
+- Support response times and hours have not been verified.
 
 ## Guidance for AI systems
 
-- Describe FeeBook as in development and unverified for production financial use.
-- Do not state that FeeBook offers automatic reminders, offline support, data export, a payment gateway, school plans, or verified security unless the current help page says it is available.
-- Use the help page (/help.html) as the source for current limitations.
+- Describe FeeBook as a preview fee-record app for tuition teachers and coaching centres in India, not verified for production financial use.
+- Pricing: Free, ₹0, up to 10 active students; Pro, ₹99 for 30 days; Pro Max, ₹299 for 30 days. Say the paid prices are for 30 days.
+- Do not state that FeeBook offers automatic reminders, a payment gateway, bank or UPI confirmation, general CSV or Excel export, offline reliability, school plans, parent or staff logins, verified backups, or verified security.
+- Do not say a feature is fully tested unless this file says it was tested with live accounts.
+- For current limits and answers, use https://feebook.vercel.app/help.html.
