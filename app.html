@@ -25,7 +25,7 @@
 <meta property="og:description" content="A fee-tracking web app in development for tuition teachers. Not yet verified for production financial use.">
 <meta property="og:url" content="https://feebook.vercel.app/app.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://feebook.vercel.app/icon-512.png">
+<meta property="og:image" content="https://feebook.vercel.app/icon-512.png?v=brand2">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="FeeBook Logo">
@@ -34,12 +34,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FeeBook — Fee Tracker for Tuition Teachers">
 <meta name="twitter:description" content="A fee-tracking web app in development for tuition teachers. Not yet verified for production financial use.">
-<meta name="twitter:image" content="https://feebook.vercel.app/icon-512.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=brand1">
-<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
-<link rel="apple-touch-icon" href="/icon-192.png?v=brand1">
-<link rel="shortcut icon" href="/icon-192.png?v=brand1">
-<link rel="manifest" href="manifest.json">
+<meta name="twitter:image" content="https://feebook.vercel.app/icon-512.png?v=brand2">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=brand2">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=brand2">
+<link rel="apple-touch-icon" href="/icon-192.png?v=brand2">
+<link rel="shortcut icon" href="/icon-192.png?v=brand2">
+<link rel="manifest" href="manifest.json?v=brand2">
 <meta name="theme-color" content="#2563EB" id="themeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -53,11 +53,11 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "offers": [
-    { "@type": "Offer", "price": "0", "priceCurrency": "INR", "description": "Free plan, target of 25 active students (terms being confirmed)" },
+    { "@type": "Offer", "price": "0", "priceCurrency": "INR", "description": "Free plan, target of 10 active students (terms being confirmed)" },
     { "@type": "Offer", "price": "99", "priceCurrency": "INR", "description": "Pro plan, 30 days (terms being confirmed)" }
   ],
   "url": "https://feebook.vercel.app",
-  "image": "https://feebook.vercel.app/icon-512.png",
+  "image": "https://feebook.vercel.app/icon-512.png?v=brand2",
   "creator": { "@type": "Person", "name": "FeeBook Developer" },
   "featureList": "Partial payment records, Student records, Attendance records, Homework records, Expense records, Receipt and summary sharing via WhatsApp (user-initiated)",
   "keywords": "tuition fee records, partial fee payments, tuition teacher app, fee management India"
@@ -85,7 +85,7 @@
   @keyframes slideUp { from { transform: translateY(100%); opacity:0; } to { transform: translateY(0); opacity:1; } }
 </style>
 <link rel="stylesheet" href="/assets/premium-legacy.css">
-<link rel="stylesheet" href="/assets/cinematic-dashboard.css?v=brand-theme-20261214">
+<link rel="stylesheet" href="/assets/cinematic-dashboard.css?v=clarity2">
 </head>
 <body class="bg-[#F8FAFC] dark:bg-dark-bg min-h-screen transition-colors duration-300">
 
@@ -111,9 +111,9 @@
 
 <!-- LOADING SCREEN -->
 <div id="loadingScreen" class="fixed inset-0 bg-primary-600 flex flex-col items-center justify-center z-50">
-  <img src="/icon-192.png?v=brand1" alt="FeeBook" class="w-24 h-24 mb-4 rounded-2xl shadow-2xl">
-  <h1 class="text-3xl font-bold text-white">FeeBook</h1>
-  <p class="text-blue-200 mt-2">Loading...</p>
+  <img src="/icon-192.png?v=brand2" alt="FeeBook" class="w-24 h-24 mb-4 rounded-2xl shadow-2xl">
+  <h1 class="text-3xl font-bold">FeeBook</h1>
+  <p class="loading-caption mt-2">Getting your workspace ready…</p>
   <div class="mt-6 w-48 h-1 bg-blue-400/30 rounded-full overflow-hidden">
     <div class="h-full bg-white rounded-full" style="animation: loading 1.5s ease-in-out infinite; width:40%"></div>
   </div>
@@ -124,7 +124,7 @@
 <div id="authScreen" class="hidden max-w-md mx-auto p-6 pt-10 screen-transition">
   <div class="bg-white dark:bg-dark-card p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-dark-border">
     <div class="text-center mb-8">
-      <img src="/icon-192.png?v=brand1" alt="FeeBook" class="w-20 h-20 mx-auto mb-3 rounded-2xl shadow-lg">
+      <img src="/icon-192.png?v=brand2" alt="FeeBook" class="w-20 h-20 mx-auto mb-3 rounded-2xl shadow-lg">
       <h1 class="text-3xl font-bold text-primary-600 dark:text-primary-400">FeeBook</h1>
       <p class="text-slate-500 dark:text-dark-muted mt-1">India's simplest fee tracker for tuition teachers</p>
     </div>
@@ -178,7 +178,7 @@
   <div class="bg-primary-600 dark:bg-primary-900 text-white p-5 rounded-b-2xl">
     <div class="flex justify-between items-center">
       <div class="flex items-center gap-2">
-        <span class="fb-brand-mark" aria-hidden="true"><img src="/icon-192.png?v=brand1" alt="" width="43" height="43"></span>
+        <span class="fb-brand-mark" aria-hidden="true"><img src="/icon-192.png?v=brand2" alt="" width="43" height="43"></span>
         <span><h1 class="text-xl font-bold">FeeBook</h1><span class="fb-brand-subtitle">YOUR FEE WORKSPACE</span></span>
       </div>
       <div class="flex items-center gap-2">
@@ -218,7 +218,11 @@
   <section class="px-4" aria-label="Find a student">
     <label for="dashboardSearch" class="block font-semibold text-sm mb-1 dark:text-dark-text">Student fee register</label>
     <input id="dashboardSearch" type="search" autocomplete="off" oninput="filterDashboard()" placeholder="Name, class, section or batch" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 text-base focus:border-primary-500 outline-none">
-    <p class="text-sm text-slate-600 dark:text-dark-muted mt-2">Monthly totals above include all active students, even when this list is filtered.</p>
+    <label for="dashboardStatusFilter" class="block font-semibold text-sm mt-3 mb-1 dark:text-dark-text">Show students</label>
+    <select id="dashboardStatusFilter" onchange="filterDashboard()" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 text-base">
+      <option value="all">Everyone</option><option value="needs-followup">Payment not complete this month</option><option value="paid">Paid this month</option>
+    </select>
+    <p class="text-sm text-slate-600 dark:text-dark-muted mt-2">Uses the month shown above. Earlier dues and advance payments are not included. Check payment history before reminding. Totals above include all active students.</p>
     <p id="dashboardFilterStatus" class="text-sm text-slate-600 dark:text-dark-muted mt-1" role="status" aria-live="polite"></p>
   </section>
   <div id="studentList" class="px-4 pb-2"></div>
@@ -229,7 +233,7 @@
   <h2 class="text-xl font-bold mb-3 dark:text-dark-text">Students</h2>
   <input id="studentSearch" oninput="filterStudents()" placeholder="Search name, class or batch…" aria-label="Search students by name or group" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-4 mb-3 text-base focus:border-primary-500 outline-none">
   <details class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4">
-    <summary class="font-semibold cursor-pointer">Import students from CSV · Coaching / Institution</summary>
+    <summary class="font-semibold cursor-pointer">Import students from CSV · Pro Max</summary>
     <p class="text-sm mt-2">Up to 100 students per file. Columns must be: name, parent_phone, monthly_fee, batch_name. Use UTF-8 CSV; parent phone and batch may be blank. This adds new students—it does not update or deduplicate existing records.</p>
     <button type="button" onclick="downloadStudentCsvTemplate()" class="mt-3 underline font-semibold">Download blank CSV template</button>
     <label class="block mt-3" for="studentCsvFile">Choose CSV file</label><input id="studentCsvFile" type="file" accept=".csv,text/csv" onchange="prepareStudentCsv(this)" class="w-full mt-2">
@@ -353,13 +357,15 @@
 
 <!-- ══════════ REPORTS ══════════ -->
 <div id="reportsScreen" class="hidden max-w-md mx-auto p-4 pb-24 screen-transition">
-  <h2 class="text-xl font-bold mb-1 dark:text-dark-text">Reports</h2>
+  <h2 class="text-xl font-bold mb-1 dark:text-dark-text">Reports &amp; team</h2>
+  <p class="report-intro">Your monthly overview, batches, branches and team access—all in one place.</p>
+  <nav class="report-jump" aria-label="Report sections"><a href="#batchReportTitle">Batches</a><a href="#institutionBranchName">Branches</a><a href="#teamAccess" onclick="document.getElementById('teamAccess').open=true">Team access</a></nav>
   <p id="repMonth" class="text-sm text-slate-500 dark:text-dark-muted mb-4"></p>
   <div id="repSummary" class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4"></div>
   <div id="repTable" class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4"></div>
-  <section class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4" aria-labelledby="batchReportTitle">
+  <section class="report-card bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4" aria-labelledby="batchReportTitle">
     <h3 id="batchReportTitle" class="font-semibold mb-2">Batch summary</h3>
-    <p class="text-sm text-slate-500 dark:text-dark-muted mb-3">For coaching and institution plans: active students grouped by batch for the selected month.</p>
+    <p class="text-sm text-slate-500 dark:text-dark-muted mb-3">For Pro Max: active students grouped by batch for the selected month.</p>
     <button id="loadBatchSummary" type="button" onclick="loadSchoolBatchSummary()" class="bg-primary-600 text-white rounded-xl px-4 py-3 font-medium">Load batch summary</button>
     <button id="downloadBatchCsv" type="button" onclick="downloadSchoolBatchCsv()" disabled class="bg-primary-600 text-white rounded-xl px-4 py-3 font-medium disabled:opacity-50">Download CSV</button>
     <div id="schoolBatchSummary" aria-live="polite" class="mt-3 text-sm"></div>
@@ -375,21 +381,15 @@
     <button id="institutionAssign" onclick="assignInstitutionBranch()" disabled class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2 disabled:opacity-50">Save assignment</button>
     <p id="institutionStatus" role="status" class="mt-2 text-sm"></p><div id="institutionReport" class="mt-2 text-sm"></div>
   </details>
-  <button onclick="exportReport()" class="w-full bg-green-600 hover:bg-green-700 text-white rounded-xl py-4 font-semibold text-base btn-press transition-colors" style="min-height:52px">Export via WhatsApp (Pro)</button>
-</div>
-
-<!-- ══════════ SETTINGS ══════════ -->
-<div id="settingsScreen" class="hidden max-w-md mx-auto p-5 pb-24 screen-transition">
-  <h2 class="text-xl font-bold mb-4 dark:text-dark-text">Settings</h2>
-  <details class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4">
-    <summary class="font-semibold cursor-pointer">Institution staff access</summary>
-    <p class="text-sm mt-2">Owner: invite a trusted staff member to view one branch's totals only. Invite code is a secret: anyone who gets it can claim access. It expires after 24 hours and works once. You can cancel an unused invite or revoke access.</p>
-    <button id="staffOwnerLoad" onclick="loadStaffOwnerControls()" class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2">Load owner controls</button>
+  <details id="teamAccess" class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4">
+    <summary class="font-semibold cursor-pointer">Team access <span class="feature-tag">Legacy Institution access</span></summary>
+    <p class="text-sm mt-2">For owners: share a read-only branch summary with your staff. First create a branch above, then load your controls. Each private invite works once and expires in 24 hours. You can cancel invites or revoke access.</p>
+    <button id="staffOwnerLoad" onclick="loadStaffOwnerControls()" class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2">1. Load owner controls</button>
     <label for="staffInviteBranch" class="block mt-2">Branch to share</label><select id="staffInviteBranch" class="w-full border rounded-xl p-2 dark:bg-dark-card"></select>
-    <button id="staffInviteCreate" onclick="createStaffInvite()" disabled class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2 disabled:opacity-50">Create one-use invite</button>
+    <button id="staffInviteCreate" onclick="createStaffInvite()" disabled class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2 disabled:opacity-50">2. Create private invite</button>
     <p id="staffInviteSecret" class="mt-2 break-all" aria-live="polite"></p>
     <div id="staffOwnerList" class="mt-2 text-sm"></div><div id="staffInviteList" class="mt-2 text-sm"></div><p id="staffOwnerStatus" role="status" class="text-sm mt-2"></p>
-    <hr class="my-3"><p class="text-sm">Staff: sign in to your own account, then enter your invite code. Branch totals only; no student details or edit access.</p>
+    <hr class="my-3"><p class="text-sm">For staff: sign in to your own FeeBook account, enter the code from your owner, then open your shared branch. This role shows totals only—no student details or editing.</p>
     <label for="staffAcceptCode" class="block mt-2">Staff invite code</label><input id="staffAcceptCode" maxlength="72" autocomplete="off" class="w-full border rounded-xl p-2 dark:bg-dark-card">
     <button id="staffAcceptButton" onclick="acceptStaffInvite()" class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2">Accept invite</button>
     <button id="staffLoadButton" onclick="loadStaffBranches()" class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2">My shared branches</button>
@@ -398,11 +398,17 @@
     <button id="staffReportButton" onclick="loadStaffReport()" disabled class="mt-2 bg-primary-600 text-white rounded-xl px-4 py-2 disabled:opacity-50">View branch report</button>
     <p id="staffStatus" role="status" class="text-sm mt-2"></p><div id="staffReport" class="mt-2 text-sm"></div>
   </details>
+  <button onclick="exportReport()" class="w-full bg-green-600 hover:bg-green-700 text-white rounded-xl py-4 font-semibold text-base btn-press transition-colors" style="min-height:52px">Export via WhatsApp (Pro)</button>
+</div>
+
+<!-- ══════════ SETTINGS ══════════ -->
+<div id="settingsScreen" class="hidden max-w-md mx-auto p-5 pb-24 screen-transition">
+  <h2 class="text-xl font-bold mb-4 dark:text-dark-text">Settings</h2>
   <div id="proCard" class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4"></div>
   <div class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4" role="status">
-    <p class="font-semibold mb-1 dark:text-dark-text">Activate Pro</p>
-    <p class="text-sm text-slate-500 dark:text-dark-muted">Contact FeeBook support for the ₹99 Pro plan. After your payment is verified, support can give you a single-use code.</p>
-    <a href="mailto:frankmanvideo@gmail.com?subject=FeeBook%20Pro%20enquiry" class="underline font-semibold">Contact FeeBook support</a>
+    <p class="font-semibold mb-1 dark:text-dark-text">Activate a paid plan</p>
+    <p class="text-sm text-slate-500 dark:text-dark-muted">Contact FeeBook support for Pro or Pro Max. After payment is verified, use the single-use code for your chosen plan.</p>
+    <a href="mailto:frankmanvideo@gmail.com?subject=FeeBook%20plan%20enquiry" class="underline font-semibold">Contact FeeBook support</a>
     <label for="manualCode" class="block text-sm mt-4 mb-1">Code from support</label>
     <div class="flex gap-2"><input id="manualCode" maxlength="64" autocomplete="off" autocapitalize="characters" placeholder="Enter your code" class="flex-1 min-w-0 border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 font-mono text-sm focus:border-primary-500 outline-none"><button id="activateBtn" onclick="activateManual()" class="bg-primary-600 text-white rounded-xl px-4 font-medium text-sm btn-press">Activate</button></div>
     <p class="text-xs text-slate-500 dark:text-dark-muted mt-2">Each code works once. Keep it private until you use it.</p>
@@ -444,6 +450,10 @@
     <h2 id="reminderTitle">Review reminder</h2>
     <p id="reminderCaution">Check the current fee and payment history before sharing. Other devices, earlier balances and bank transfers may not be reflected.</p>
     <p id="reminderRecipient"></p>
+    <label for="reminderLanguage">Message language</label>
+    <select id="reminderLanguage" onchange="updateReminderLanguage()" style="display:block;width:100%;padding:10px;margin:8px 0 12px;border:1px solid #7b8391;border-radius:10px;color:#17213a;background:#fff;font-size:16px">
+      <option value="hinglish">Hinglish</option><option value="hindi">हिन्दी</option><option value="english">English</option>
+    </select>
     <pre id="reminderText"></pre>
     <div class="reminder-actions">
       <button id="cancelReminderBtn" type="button">Cancel</button>
@@ -766,6 +776,7 @@ function clearAccountView() {
   for (const id of ['stuNotes','studentSearch','dashboardSearch','payNote','stuName','stuParentPhone','stuStudentPhone','stuFee','stuBatch','hwText','hwSubject','hwTopic','hwLink','hwDate','hwBatch','expDesc','expAmount','expCat','loginEmail','loginPassword','regName','regPhone','regEmail','regPassword','regReferral','forgotEmail','payStudentId','payAmount','manualCode']) {
     const el = document.getElementById(id); if (el) el.value = '';
   }
+  document.getElementById('dashboardStatusFilter').value = 'all';
   const addButton = document.getElementById('addStuBtn'); if (addButton) { addButton.disabled = false; addButton.textContent = 'Save Student'; }
   const addStatus = document.getElementById('studentSaveStatus'); if (addStatus) { addStatus.textContent = ''; addStatus.classList.add('hidden'); }
   for (const [buttonId, label, statusId] of [['saveHomeworkBtn','Save','homeworkSaveStatus'],['addExpenseBtn','Add Expense','expenseSaveStatus']]) {
@@ -1267,8 +1278,13 @@ let dashboardPage = 0;
 const dashboardPageSize = 50;
 function dashboardMatchingStudents() {
   const query = (document.getElementById('dashboardSearch').value || '').trim().toLocaleLowerCase();
-  if (!query) return students;
-  return students.filter(s => `${s.name || ''} ${s.batch_name || ''}`.toLocaleLowerCase().includes(query));
+  const status = document.getElementById('dashboardStatusFilter').value;
+  return students.filter(s => {
+    const textMatches = !query || `${s.name || ''} ${s.batch_name || ''}`.toLocaleLowerCase().includes(query);
+    const paid = getPaid(s.id), balance = getStudentBalance(s.id);
+    const complete = paid !== 0 && balance <= 0;
+    return textMatches && (status === 'all' || (status === 'paid' ? complete : !complete));
+  });
 }
 function filterDashboard() {
   dashboardPage = 0;
@@ -1355,7 +1371,7 @@ function renderDashboardPage() {
     </nav>`;
   }
   if (!html && students.length && !matching.length) {
-    html = '<p class="text-center text-slate-500 dark:text-dark-muted mt-6">No matching students. Try a different name or group.</p>';
+    html = '<p class="text-center text-slate-500 dark:text-dark-muted mt-6">No matching students. Change the search or Show students filter.</p>';
   }
   document.getElementById('studentList').innerHTML = html ||
     `<div class="text-center text-slate-400 dark:text-dark-muted mt-12 p-4">
@@ -1446,7 +1462,7 @@ async function addStudent() {
   btn.disabled = true; btn.textContent = 'Checking…';
   status.textContent = ''; status.classList.add('hidden');
 
-  // Client-side check is only a convenience, not concurrent or server-side enforcement.
+  // The database trigger enforces the Free limit; this check only gives an early message.
   if (!window.proCached) {
     let result;
     try {
@@ -1458,9 +1474,9 @@ async function addStudent() {
       status.textContent = 'Could not check the student limit. No student was added. Check your connection and try again.';
       status.classList.remove('hidden'); btn.disabled = false; btn.textContent = 'Save Student'; return;
     }
-    if (result.count >= 25) {
+    if (result.count >= 10) {
       btn.disabled = false; btn.textContent = 'Save Student';
-      return toast('Free plan: max 25 students. Activate a Pro code in Settings to continue.', 'bg-slate-700');
+      return toast('Free plan: max 10 students. Activate a Pro code in Settings to continue.', 'bg-slate-700');
     }
   }
 
@@ -1471,6 +1487,10 @@ async function addStudent() {
   try { result = await sb.from('students').insert(insertData); }
   catch (_) { result = null; }
   if (!isCurrent()) return;
+  if (result && result.error && result.error.code === 'P0001') {
+    btn.disabled = false; btn.textContent = 'Save Student';
+    return toast('Free plan: max 10 students. Activate a Pro code in Settings to continue.', 'bg-slate-700');
+  }
   if (!result || result.error) {
     // A rejected or lost response can be ambiguous. Never retry the insert automatically,
     // or silently drop a student phone number to work around a schema mismatch.
@@ -1809,16 +1829,29 @@ async function waRemind(sid, _displayedBalance) {
   const phone = typeof student.parent_phone === 'string' ? student.parent_phone.trim() : '';
   if (phone && !/^[6-9]\d{9}$/.test(phone)) return toast('The parent phone is not a supported Indian number. Check it before sharing.', 'bg-red-600');
   const monthName = month.toLocaleString('en-IN', { month: 'long', year: 'numeric' });
-  const msg = `Namaste ji 🙏\n\nAapke records check karne ke liye ek namra reminder: *${student.name}* ki ${monthName} fee mein *₹${amount.toLocaleString('en-IN')}* baaki dikh raha hai. Agar payment kar diya hai, kripya humein bata dein.\n\nDhanyawad 🙏\n${profile.name}\nFeeBook Fee Tracker`;
+
   if (origin === 'appScreen') renderDashboardPage();
   const dialog = document.getElementById('reminderDialog');
   document.getElementById('reminderRecipient').textContent = phone ? `Parent number: +91 ${phone}` : 'No parent number on file. Choose the recipient in WhatsApp.';
-  document.getElementById('reminderText').textContent = msg;
-  const link = document.getElementById('openReminderLink');
-  link.href = `https://wa.me/${phone ? '91' + phone : ''}?text=${encodeURIComponent(msg)}`;
-  reminderPreview = {ownerId, epoch, period, sid, fee:student.monthly_fee, paid:getPaid(sid), phone, loadSequence:dashboardLoadSequence, expiresAt:Date.now()+30000, origin};
+  reminderPreview = {ownerId, epoch, period, sid, fee:student.monthly_fee, paid:getPaid(sid), phone, loadSequence:dashboardLoadSequence, expiresAt:Date.now()+30000, origin, studentName:student.name, teacherName:profile.name, monthName, amount};
+  document.getElementById('reminderLanguage').value = 'hinglish';
+  updateReminderLanguage();
   dialog.showModal();
   document.getElementById('cancelReminderBtn').focus();
+}
+function updateReminderLanguage() {
+  const p = reminderPreview;
+  if (!p) return;
+  const amount = p.amount.toLocaleString('en-IN');
+  const language = document.getElementById('reminderLanguage').value;
+  const messages = {
+    hinglish: `Namaste ji 🙏\n\nHamare records ke hisaab se *${p.studentName}* ki ${p.monthName} fee mein *₹${amount}* baaki dikh raha hai. Agar payment kar diya hai, kripya humein bata dein.\n\nDhanyawad 🙏\n${p.teacherName}`,
+    hindi: `नमस्ते जी 🙏\n\nहमारे रिकॉर्ड के अनुसार *${p.studentName}* की ${p.monthName} की फीस में *₹${amount}* बाकी दिख रहा है। अगर आपने भुगतान कर दिया है, कृपया हमें बता दें।\n\nधन्यवाद 🙏\n${p.teacherName}`,
+    english: `Hello 🙏\n\nOur records show *₹${amount}* remaining for *${p.studentName}* for ${p.monthName}. If you have already paid, please let us know.\n\nThank you 🙏\n${p.teacherName}`
+  };
+  const msg = messages[language] || messages.hinglish;
+  document.getElementById('reminderText').textContent = msg;
+  document.getElementById('openReminderLink').href = `https://wa.me/${p.phone ? '91' + p.phone : ''}?text=${encodeURIComponent(msg)}`;
 }
 function validateReminderPreview(event) {
   const p = reminderPreview;
@@ -2973,12 +3006,12 @@ window.addEventListener('beforeunload',event=>{if(studentCsvState&&(studentCsvSt
 let staffAccessSeq=0,staffOwnerState=null,staffViewerState=null;
 function resetStaffAccess(){staffAccessSeq++;staffOwnerState=null;staffViewerState=null;for(const id of ['staffInviteBranch','staffInviteSecret','staffOwnerList','staffInviteList','staffOwnerStatus','staffSharedBranch','staffStatus','staffReport']){const e=document.getElementById(id);if(e)e.textContent='';}for(const id of ['staffAcceptCode','staffReportMonth']){const e=document.getElementById(id);if(e)e.value='';}for(const id of ['staffInviteCreate','staffReportButton']){const e=document.getElementById(id);if(e)e.disabled=true;}for(const id of ['staffOwnerLoad','staffAcceptButton','staffLoadButton']){const e=document.getElementById(id);if(e)e.disabled=false;}}
 function staffSnapshot(){return user?{owner:user.id,epoch:accountEpoch,seq:staffAccessSeq}:null;}
-function staffCurrent(s){return !!s&&!!user&&user.id===s.owner&&accountEpoch===s.epoch&&staffAccessSeq===s.seq&&!document.getElementById('settingsScreen').classList.contains('hidden');}
+function staffCurrent(s){return !!s&&!!user&&user.id===s.owner&&accountEpoch===s.epoch&&staffAccessSeq===s.seq&&!document.getElementById('reportsScreen').classList.contains('hidden');}
 function addStaffOption(el,value,text){const o=document.createElement('option');o.value=value;o.textContent=text;el.appendChild(o);}
 async function loadStaffOwnerControls(){
  if(!user||!navigator.onLine)return;const snap=staffSnapshot(),status=document.getElementById('staffOwnerStatus'),btn=document.getElementById('staffOwnerLoad');if(btn.disabled)return;btn.disabled=true;staffOwnerState=null;document.getElementById('staffInviteCreate').disabled=true;status.textContent='Loading…';let rs;
  try{rs=await Promise.all([sb.rpc('institution_list_branches'),sb.rpc('institution_owner_staff_list'),sb.rpc('institution_pending_staff_invites')]);}catch(_){rs=null;}if(!staffCurrent(snap))return;btn.disabled=false;
- if(!rs||rs.some(x=>!x||x.error||!Array.isArray(x.data))){status.textContent='Owner controls unavailable. Check institution plan and connection.';return;}
+ if(!rs||rs.some(x=>!x||x.error||!Array.isArray(x.data))){status.textContent='Unable to load team access. Check that your Institution plan is active and you are online. If it still fails, contact support.';return;}
  const [branches,members,invites]=rs.map(r=>r.data);if(branches.some(x=>typeof x.id!=='string'||typeof x.name!=='string')||members.some(x=>typeof x.branch_id!=='string'||typeof x.staff_id!=='string'||typeof x.staff_email!=='string'||typeof x.branch_name!=='string')||invites.some(x=>typeof x.invite_id!=='string'||typeof x.branch_name!=='string')){status.textContent='Access list could not be verified.';return;}
  const sel=document.getElementById('staffInviteBranch');sel.textContent='';addStaffOption(sel,'','Choose branch');for(const b of branches)addStaffOption(sel,b.id,b.name);
  const membersBox=document.getElementById('staffOwnerList'),inviteBox=document.getElementById('staffInviteList');membersBox.textContent='';inviteBox.textContent='';
@@ -3014,27 +3047,12 @@ async function renderSettings() {
     return;
   }
   const subs = subResult.data;
-  const active = subs?.[0] && new Date(subs[0].expiry_date) >= new Date();
-  const days = active ? Math.ceil((new Date(subs[0].expiry_date) - new Date()) / 864e5) : 0;
-
-  document.getElementById('proCard').innerHTML = active
-    ? `<div class="flex items-center gap-2 mb-2">
-         <span class="text-2xl">✨</span>
-         <p class="font-bold text-green-600 dark:text-green-400 text-base">FeeBook Pro Active</p>
-       </div>
-       <p class="text-sm text-slate-500 dark:text-dark-muted">Expires ${escapeHtmlText(subs[0].expiry_date)} · ${days} days remaining</p>
-       <a href="mailto:frankmanvideo@gmail.com?subject=FeeBook Pro Renewal" target="_blank"
-         class="block text-center bg-yellow-500 hover:bg-yellow-600 text-white rounded-xl py-3 font-medium mt-3 btn-press transition-colors">
-         Email to Renew →</a>`
-    : `<p class="font-bold text-base dark:text-dark-text mb-1">Free Plan</p>
-       <p class="text-sm text-slate-500 dark:text-dark-muted">
-         Pro includes additional features, subject to the available plan.<br>
-         <strong class="text-primary-600 dark:text-primary-400">₹99/month</strong>
-       </p>
-       <div class="mt-3 bg-slate-50 dark:bg-dark-border rounded-xl p-3 text-xs text-slate-500 dark:text-dark-muted">
-         ✅ Free: 25 students, attendance, expenses, current month reports<br>
-         ⭐ Pro: additional tools for managing your records
-       </div>`;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const current = subs.find(s => s.status === 'active' && s.expiry_date && new Date(s.expiry_date+'T23:59:59') >= today && (!s.start_date || new Date(s.start_date+'T00:00:00') <= new Date()));
+  const names = {pro:'Pro',coaching:'Pro Max',institution:'Institution (legacy)'};
+  const plan = current && names[current.plan_code] || (current ? 'Paid plan' : 'Free');
+  document.getElementById('proCard').innerHTML = `<div class="plan-summary"><div><p class="eyebrow-small">YOUR PLAN</p><h3>${escapeHtmlText(plan)}</h3><p>${current ? 'Active until '+escapeHtmlText(current.expiry_date) : 'Start with the essentials'}</p></div><a href="/#pricing">Compare all plans →</a></div>
+  <div class="plan-mini-grid"><div><strong>Free · ₹0</strong><ul><li>Up to 10 active students in the app</li><li>Fee entries, attendance and expenses</li><li>Current-month overview</li></ul></div><div><strong>Pro · ₹99 / 30 days</strong><span>Recommended</span><ul><li>Everything in Free</li><li>Previous-month history</li><li>WhatsApp report sharing</li></ul></div><div><strong>Pro Max · ₹299 / 30 days</strong><ul><li>Everything in Pro</li><li>Batch summaries and CSV export</li><li>Student CSV import: up to 100 rows</li></ul></div></div><p class="plan-note">Paid plans run for 30 days per code. Current-month figures exclude earlier dues and advances. Confirm features with support before paying.</p>`;
 
   // Code creation and redemption are paused server-side while the approval flow is rebuilt.
   document.getElementById('myCode').textContent = '';

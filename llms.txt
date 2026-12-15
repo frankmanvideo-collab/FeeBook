@@ -30,14 +30,14 @@
 - Automatic reminders or automatic WhatsApp messages to parents: not available; the user chooses when to send.
 - Offline use: not verified. A local payment queue exists, but no offline reliability guarantee has been established.
 - CSV or Excel export: not implemented. The Pro summary is a WhatsApp text summary.
-- School and coaching-institution plans (₹299 and ₹999 per 30 days): planned, not available.
+- Pro Max: ₹299 per 30 days for batch summaries and CSV tools; real-account testing is outstanding.
 - Separate fee types (tuition, transport, exam), sibling discounts, automatic advance-payment allocation, parent logins, staff logins, Hindi language, multi-currency: not implemented.
 - Payment gateway or automatic subscription billing: not integrated.
 - Immutable audit trail for corrections: not complete.
 
 ## Pricing (terms still being confirmed)
 
-- Free: a target of 25 active students. Enforcement currently runs in the browser and is not verified as a secure production limit.
+- Free: up to 10 active students. The database enforces this for new or reactivated students; existing students are never deleted.
 - Pro: ₹99 for 30 days, activated manually after contact. Confirm terms before paying.
 
 ## Contact
