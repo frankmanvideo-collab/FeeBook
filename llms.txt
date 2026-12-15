@@ -30,7 +30,7 @@
 - Automatic reminders or automatic WhatsApp messages to parents: not available; the user chooses when to send.
 - Offline use: not verified. A local payment queue exists, but no offline reliability guarantee has been established.
 - CSV or Excel export: not implemented. The Pro summary is a WhatsApp text summary.
-- Pro Max: ₹299 per 30 days for batch summaries and CSV tools; real-account testing is outstanding.
+- Pro Max: ₹299 per 30 days for batch summaries and CSV tools; confirm terms with support before paying.
 - Separate fee types (tuition, transport, exam), sibling discounts, automatic advance-payment allocation, parent logins, staff logins, Hindi language, multi-currency: not implemented.
 - Payment gateway or automatic subscription billing: not integrated.
 - Immutable audit trail for corrections: not complete.
