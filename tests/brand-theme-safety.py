@@ -18,8 +18,13 @@ with sync_playwright() as p:
  page.evaluate("document.querySelector('#authScreen').classList.add('hidden');document.querySelector('#appScreen').classList.remove('hidden');document.querySelector('#bottomNav').classList.remove('hidden');document.documentElement.classList.add('dark')")
  dark=page.locator('#appScreen').evaluate('(e)=>getComputedStyle(e).backgroundColor'); page.locator('#darkToggle').click(); light=page.locator('#appScreen').evaluate('(e)=>getComputedStyle(e).backgroundColor')
  assert dark!=light,(dark,light);assert page.locator('#darkToggle').get_attribute('aria-label')=='Switch to dark mode'
+ # Specific screenshot-reported elements must have dark ink on the light surface.
+ page.wait_for_timeout(500)
+ style=page.evaluate("""()=>{let label=document.querySelector('#appScreen section[aria-label="Find a student"]>label'),hint=document.querySelector('#appScreen section[aria-label="Find a student"] p'),search=document.querySelector('#dashboardSearch');return [getComputedStyle(label).color,getComputedStyle(hint).color,getComputedStyle(search).color,getComputedStyle(search).backgroundColor]}""")
+ assert style[0]=='rgb(23, 33, 58)' and style[1]=='rgb(82, 96, 121)' and style[2]=='rgb(23, 33, 58)' and style[3]=='rgb(255, 255, 255)',style
+
  page.evaluate("document.querySelector('#appScreen').classList.add('hidden');document.querySelector('#settingsScreen').classList.remove('hidden')")
- assert page.get_by_text('Activate Pro',exact=True).is_visible();assert page.locator('#activateBtn').count()==1;assert page.locator('#manualCode').count()==1
+ assert page.get_by_text('Activate a paid plan',exact=True).is_visible();assert page.locator('#activateBtn').count()==1;assert page.locator('#manualCode').count()==1
  result=page.evaluate("""async()=>{user={id:'fake'};sb={rpc:async()=>({data:'used'})};const m=[];toast=x=>m.push(x);document.querySelector('#manualCode').value='FB-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';await activateManual();return {m,disabled:document.querySelector('#activateBtn').disabled}}""");assert 'already used' in result['m'][0].lower() and not result['disabled']
  logo=page.request.get('https://feebook.test/icon-192.png') if False else None
  assert not errors,errors

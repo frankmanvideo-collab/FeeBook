@@ -229,3 +229,30 @@ html:not(.dark) body:not(:has(#appScreen:not(.hidden))) :is(#studentsScreen,#add
 html:not(.dark) #bottomNav{background:#fffdf8!important;border-color:#cbd4e1!important}
 html:not(.dark) #bottomNav button{color:#273650!important}
 .fb-brand-mark img{width:43px;height:43px;display:block;object-fit:cover;border-radius:50%}
+
+/* Clarity pass: explicit light-theme foregrounds on the register and navigation. */
+html:not(.dark) #appScreen section[aria-label="Find a student"]>label{color:#17213a!important}
+html:not(.dark) #appScreen section[aria-label="Find a student"] p{color:#526079!important}
+html:not(.dark) #appScreen #dashboardSearch{background:#fff!important;color:#17213a!important;border-color:#909db2!important}
+html:not(.dark) #appScreen #dashboardSearch::placeholder{color:#56657b!important}
+html:not(.dark) #appScreen #studentList{background:transparent!important}
+html:not(.dark) #appScreen #studentList>div[class*="rounded-t-xl"]{color:#17213a!important;border-color:#d7dce5!important}
+html:not(.dark) #appScreen #studentList>div:not([class*="rounded-t-xl"]):not([role="alert"]){background:#fffdf9!important;color:#17213a!important;border-color:#dce1e9!important;padding:14px!important;border-radius:14px!important;margin-bottom:8px!important}
+html:not(.dark) #appScreen #studentList>div:not([class*="rounded-t-xl"]) :is(p,span,button.student-identity){color:#263148!important}
+html:not(.dark) #appScreen #studentList [class*="bg-primary-600"]{background:#334987!important;color:#fff!important}
+html:not(.dark) #appScreen #studentList [class*="bg-green-500"]{background:#e9edf7!important;color:#1c2e51!important}
+html:not(.dark) #appScreen #studentList nav,html:not(.dark) #appScreen #studentList nav button{color:#17213a!important;border-color:#8997ab!important}
+html:not(.dark) body #bottomNav:not(.hidden){background:#fffdf8!important;border-color:#bdc8d7!important}
+html:not(.dark) body #bottomNav button{color:#243450!important}
+html:not(.dark) body #bottomNav button[aria-current="page"]{background:#dfe7f5!important;color:#182b51!important}
+#loadingScreen{background:radial-gradient(circle at 80% 15%,#f5ddc5 0,transparent 35%),linear-gradient(145deg,#fff8ed,#efe4df)!important;color:#17213c!important}
+#loadingScreen h1{color:#17213c!important}#loadingScreen .loading-caption{color:#59657a!important}#loadingScreen>div{background:#d9c6b5!important}#loadingScreen>div>div{background:#ac7c4e!important}
+.report-intro{font-size:14px;line-height:1.5;color:#66738a;margin:4px 0 18px}.feature-tag{display:inline-block;font-size:11px;font-weight:700;line-height:1.3;background:#f6e7cd;color:#68491e;border-radius:999px;padding:4px 8px;margin-left:5px}
+#reportsScreen details,#reportsScreen .report-card{border-radius:18px!important;margin-bottom:16px;padding:18px!important}#reportsScreen summary{line-height:1.4;cursor:pointer}#reportsScreen details p{line-height:1.55}#reportsScreen label{font-weight:650;font-size:13px}#reportsScreen select,#reportsScreen input:not([type="checkbox"]){min-height:46px}#reportsScreen button{min-height:44px}#reportsScreen #teamAccess{scroll-margin-top:20px}
+.plan-summary{display:flex;justify-content:space-between;align-items:start;gap:12px}.plan-summary h3{font-size:21px;font-weight:750;margin:4px 0}.plan-summary p{font-size:13px;line-height:1.5}.plan-summary a{font-size:13px;font-weight:700;text-decoration:underline}.eyebrow-small{font-size:10px!important;letter-spacing:.12em;font-weight:750}.plan-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 10px}.plan-mini-grid div{border:1px solid #d0d5de;border-radius:12px;padding:10px}.plan-mini-grid strong,.plan-mini-grid span{display:block}.plan-mini-grid strong{font-size:13px}.plan-mini-grid span,.plan-note{font-size:12px;line-height:1.5;margin-top:4px}.plan-note{opacity:.8}
+.report-jump{display:flex;gap:8px;overflow-x:auto;margin:0 0 16px;padding:2px 1px 4px}.report-jump a{white-space:nowrap;padding:9px 13px;border:1px solid #aeb8c8;border-radius:999px;font-size:12px;font-weight:700;line-height:1.3;color:inherit;text-decoration:none}.report-jump a:focus-visible{outline:3px solid #bb8f4c;outline-offset:2px}html.dark .report-jump a{border-color:#7383a9;color:#f4ead9}
+
+.plan-mini-grid ul{list-style:disc;padding-left:18px;margin:7px 0 0;font-size:12px;line-height:1.5}.plan-mini-grid li+li{margin-top:3px}
+
+/* Light mode: plan badge needs dark ink on the cream header. */
+html:not(.dark) #proBadge{color:#17213a!important;background:#e4ddd0!important;border:1px solid #8d99ad!important}
