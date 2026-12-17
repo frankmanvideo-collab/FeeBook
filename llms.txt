@@ -13,9 +13,11 @@
 
 - https://feebook.vercel.app/ : homepage. Indexable. Canonical URL is https://feebook.vercel.app/
 - https://feebook.vercel.app/help.html : help centre with 70 plain-language answers. Indexable. Canonical URL is https://feebook.vercel.app/help.html
-- https://feebook.vercel.app/sitemap.xml : lists the two indexable pages above.
-- https://feebook.vercel.app/app.html : the web app, including sign-in and account screens. Not indexed (noindex).
-- https://feebook.vercel.app/privacy-review.html : draft privacy review, not a privacy policy. Not indexed (noindex).
+- https://feebook.vercel.app/blog/ : practical guides for tuition teachers. Indexable. Canonical URL is https://feebook.vercel.app/blog/
+- https://feebook.vercel.app/blog/tuition-attendance-fee-register.html : guide to a tuition attendance and fee register. Indexable.
+- https://feebook.vercel.app/app.html : the web app, including sign-in and account screens. Indexable (robots index,follow) by the owner's choice. Sign-in is required; indexing does not make account data public.
+- https://feebook.vercel.app/privacy-review.html : DRAFT privacy review. It is not a privacy policy and is not legal advice. Indexable (robots index,follow) by the owner's choice, but the draft itself says it must not be published as a final policy.
+- https://feebook.vercel.app/sitemap.xml : lists all six HTML pages above (homepage, help, blog index, blog guide, app, privacy-review draft).
 - https://feebook.vercel.app/robots.txt : allows crawling of public pages and disallows /api/.
 
 ## Pricing
