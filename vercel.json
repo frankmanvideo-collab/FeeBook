@@ -1,0 +1,6 @@
+{
+  "routes": [
+    { "src": "/feature-work(/.*)?", "status": 404 },
+    { "src": "/proposed-migrations(/.*)?", "status": 404 }
+  ]
+}

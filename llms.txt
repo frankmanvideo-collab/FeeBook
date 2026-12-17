@@ -33,10 +33,10 @@ Prices are in Indian rupees. Paid plans run for 30 days per activation code. Con
 
 - Sign-in with email and password (Supabase authentication). Email confirmation is required. Google sign-in appears in the code but is not verified.
 - Students: add students, search by name or by a free-text group label, and remove a student from the active list.
-- Monthly fee per student. Each payment is recorded separately with its date and method, so a partial payment leaves a balance. The displayed balance uses payments dated in the selected month. It is not an arrears ledger and does not carry earlier dues or advances forward.
+- Monthly fee per student. Each payment is recorded separately with its date and method, so a partial payment leaves a balance. The displayed balance uses payments dated in the selected month. The dashboard figure is labelled "Selected-month estimate". It is not an arrears ledger and does not carry earlier dues or advances forward.
 - Payment method labels: Cash, UPI and Bank. These are records entered by the user. FeeBook does not connect to a payment gateway and does not confirm settlement.
 - Reminders: you review a reminder and open WhatsApp yourself. Reminder message text is available in Hindi, Hinglish and English. The app screens themselves are in English.
-- Attendance: one record per student per date. Separate same-day attendance for two batches is not supported yet.
+- Attendance: one record per student per date. Existing marks load when you open a date and batch. New students stay unmarked until you choose a status. Nothing is copied from another day. "Mark unmarked students present" asks for confirmation and does not change existing marks. Only students you changed are saved. Separate same-day attendance for two batches is not supported yet, and two people editing the same student and date can overwrite each other.
 - Homework and expense records, and a monthly summary preview.
 - Payment record and monthly summary previews that you review before sharing. Sharing is done by you, not by FeeBook.
 
@@ -55,6 +55,7 @@ Prices are in Indian rupees. Paid plans run for 30 days per activation code. Con
 ## Verification status
 
 - Tested with fake data using automated browser tests (mocked data, not live accounts): reminder previews in three languages; student CSV import preview and confirmation; batch summary CSV download and spreadsheet-formula protection; branch and staff screens with mocked data; reports and settings contrast in light and dark modes.
+- Attendance logic checked with a mocked JavaScript test (not a browser flow with live accounts): no copying from yesterday, confirmed bulk action, and saving only changed students.
 - Checked with test transactions that were rolled back on the live database: the 10-student Free limit and activation-code single-use logic.
 - Not tested with live accounts: sign-up and email confirmation end to end, real payments, WhatsApp behaviour, Google sign-in, and Pro Max features with a real signed-in account.
 

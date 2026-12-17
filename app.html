@@ -202,7 +202,8 @@
   <div class="grid grid-cols-3 gap-2 p-4">
     <div class="bg-white dark:bg-dark-card rounded-xl p-3 text-center shadow-sm border border-slate-100 dark:border-dark-border"><p class="text-xs text-slate-500 dark:text-dark-muted">Total students</p><p id="totalStudents" class="text-xl font-bold text-primary-600 dark:text-primary-400">0</p></div>
     <div class="bg-white dark:bg-dark-card rounded-xl p-3 text-center shadow-sm border border-slate-100 dark:border-dark-border"><p class="text-xs text-slate-500 dark:text-dark-muted">Collected amount</p><p id="totalCollected" class="text-xl font-bold text-green-600">₹0</p></div>
-    <div class="bg-white dark:bg-dark-card rounded-xl p-3 text-center shadow-sm border border-slate-100 dark:border-dark-border"><p class="text-xs text-slate-500 dark:text-dark-muted">Outstanding amount</p><p id="totalPending" class="text-xl font-bold text-red-600">₹0</p></div>
+    <div class="bg-white dark:bg-dark-card rounded-xl p-3 text-center shadow-sm border border-slate-100 dark:border-dark-border"><p class="text-xs text-slate-500 dark:text-dark-muted">Selected-month estimate</p><p id="totalPending" class="text-xl font-bold text-red-600">₹0</p></div>
+    <p class="col-span-full text-xs text-slate-600 dark:text-dark-muted">Estimate uses current active students’ monthly fees minus payments dated in the selected month. It does not include old dues or carry advances forward; it is not a complete fee ledger.</p>
   </div>
   <section id="pendingPaymentNotice" class="hidden mx-4 mb-4 rounded-xl p-3" aria-label="Pending payments on this device">
     <p id="pendingPaymentText" role="status" aria-live="polite"></p>
@@ -338,6 +339,8 @@
   <label for="attBatch" class="attendance-field-label">Class or batch</label>
   <select id="attBatch" onchange="loadAttendance()" class="w-full border-2 border-slate-200 dark:border-dark-border dark:bg-dark-card dark:text-dark-text rounded-xl p-3 mb-3 text-base"><option value="">All Batches</option></select>
   <div id="attProgress" class="attendance-progress" role="status" aria-live="polite">Choose a date to load attendance.</div>
+  <p class="text-sm mb-2 dark:text-dark-muted">Existing attendance is loaded. New students stay unmarked until you choose a status.</p>
+  <button type="button" onclick="markUnmarkedPresent()" class="border rounded-lg px-3 py-2 mb-3 text-sm font-semibold dark:text-dark-text">Mark unmarked students present</button>
   <div id="attList"></div>
   <button onclick="saveAttendance()" id="saveAttBtn" class="w-full bg-green-600 hover:bg-green-700 text-white rounded-xl py-4 font-semibold mt-3 text-base btn-press transition-colors" style="min-height:52px">Save Attendance</button>
 </div>
@@ -2196,7 +2199,7 @@ async function openAttendance() {
 }
 
 function isHoliday(dateStr) { return INDIAN_HOLIDAYS_2025.includes(dateStr); }
-function isWorkingDay(dateStr) { return workingDays.includes(new Date(dateStr).getDay()); }
+function isWorkingDay(dateStr) { const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr); if (!parts) return false; const d = new Date(Number(parts[1]), Number(parts[2])-1, Number(parts[3])); return workingDays.includes(d.getDay()); }
 
 function overrideHoliday() {
   holidayOverride = true;
@@ -2273,16 +2276,11 @@ async function loadAttendance() {
   const ownerId = user.id;
   const readyKey = `${ownerId}|${date}|${batch}`;
   const isCurrent = () => sequence === attendanceLoadSequence && user && user.id === ownerId && dashboardIsReady() && document.getElementById('attDate').value === date && document.getElementById('attBatch').value === batch;
-  const now = new Date();
-  const previousDay = localDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
-  let todayRows, yesterdayRows;
+  let todayRows;
   try {
-    [todayRows, yesterdayRows] = await Promise.all([
-      loadAllDashboardPages(() => sb.from('attendance').select('*', { count: 'exact' }).eq('teacher_id', ownerId).eq('date', date), isCurrent),
-      loadAllDashboardPages(() => sb.from('attendance').select('*', { count: 'exact' }).eq('teacher_id', ownerId).eq('date', previousDay), isCurrent)
-    ]);
+    todayRows = await loadAllDashboardPages(() => sb.from('attendance').select('*', { count: 'exact' }).eq('teacher_id', ownerId).eq('date', date), isCurrent);
     if (!isCurrent()) return;
-    if ([...todayRows, ...yesterdayRows].some(a => !a.student_id || !['present','absent','late'].includes(a.status))) throw new Error('Invalid attendance record');
+    if (todayRows.some(a => !a.student_id || !['present','absent','late'].includes(a.status))) throw new Error('Invalid attendance record');
   } catch (_) {
     if (!isCurrent()) return;
     document.getElementById('attProgress').textContent = 'Attendance unavailable.';
@@ -2290,14 +2288,8 @@ async function loadAttendance() {
     return;
   }
   todayRows.forEach(a => attState[a.student_id] = a.status);
-  const yesterdayByStudent = new Map(yesterdayRows.map(a => [a.student_id, a.status]));
-  let prefilled = 0;
-  list.forEach(s => {
-    if (!attState[s.id] && yesterdayByStudent.has(s.id)) {
-      attState[s.id] = yesterdayByStudent.get(s.id);
-      prefilled++;
-    }
-  });
+  // Never infer today's (or a selected date's) attendance from another day.
+  const prefilled = 0;
   attendanceReadyKey = readyKey;
   attendanceSelection = {date, batch};
   attendanceBaseline = new Map(Object.entries(attState));
@@ -2352,6 +2344,15 @@ function updateAttendanceProgress() {
   const unsaved = attendanceDirtyStudents.size ? ` · ${attendanceDirtyStudents.size} unsaved change${attendanceDirtyStudents.size === 1 ? '' : 's'}` : '';
   document.getElementById('attProgress').textContent = `${marked} of ${attendanceStudents.length} marked · ${attendanceStudents.length - marked} unmarked${copied}${unsaved}`;
 }
+function markUnmarkedPresent() {
+  if (!user || attendanceSaving || !dashboardIsReady() || attendanceReadyKey !== `${user.id}|${document.getElementById('attDate').value}|${document.getElementById('attBatch').value}`) return;
+  const targets = attendanceStudents.filter(s => !attState[s.id]);
+  if (!targets.length) return toast('No unmarked students in this selection.', 'bg-slate-700');
+  if (!confirm(`Mark ${targets.length} unmarked students present in the selected batch and date? Existing marks will not be changed. Review and save afterwards.`)) return;
+  targets.forEach(s => setAtt(s.id, 'present'));
+  renderAttendancePage();
+}
+
 function setAtt(sid, st) {
   if (!attendanceReadyKey || attendanceSaving || !['present','absent','late'].includes(st)) return;
   attState[sid] = st;
@@ -2374,14 +2375,16 @@ async function saveAttendance() {
   const batch = document.getElementById('attBatch').value;
   if (btn.disabled || !user || !dashboardIsReady() || attendanceReadyKey !== `${user.id}|${date}|${batch}`) return;
   if (attendancePrefilled && !confirm(`${attendancePrefilled} attendance statuses were copied from yesterday. Have you checked them before saving?`)) return;
+  if (!attendanceDirtyStudents.size) return toast('No attendance changes to save.', 'bg-slate-700');
   const ownerId = user.id;
   const sequence = attendanceLoadSequence;
   attendanceSaving = true;
   document.getElementById('attDate').disabled = true;
   document.getElementById('attBatch').disabled = true;
   btn.disabled = true; btn.textContent = 'Saving…';
-  const rows = Object.entries(attState).map(([sid, st]) => ({
-    student_id: sid, teacher_id: ownerId, date, status: st
+  // Save only marks deliberately changed in this selection, not other batches.
+  const rows = attendanceStudents.filter(s => attendanceDirtyStudents.has(s.id)).map(s => ({
+    student_id: s.id, teacher_id: ownerId, date, status: attState[s.id]
   }));
   try {
     if (rows.length) {
