@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Lists only pages that are indexable (no noindex) and whose claims were reviewed.
-     app.html (app and account screens) and privacy-review.html (draft) are intentionally excluded. -->
+<!-- Public HTML pages listed as requested; privacy-review.html is a draft, not a final privacy policy. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://feebook.vercel.app/</loc>
@@ -14,4 +13,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://feebook.vercel.app/blog/</loc></url>
+  <url><loc>https://feebook.vercel.app/blog/tuition-attendance-fee-register.html</loc></url>
+  <url><loc>https://feebook.vercel.app/app.html</loc></url>
+  <url><loc>https://feebook.vercel.app/privacy-review.html</loc></url>
 </urlset>
