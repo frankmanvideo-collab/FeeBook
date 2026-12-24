@@ -13,16 +13,16 @@
   <meta name="google-site-verification" content="sa8vjiunLitjSgo_E3Jw5T-piSi0TEsQGUK4jBMpXTc" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FeeBook — Fee Tracker for Tuition Teachers (in development)</title>
-<meta name="description" content="FeeBook is a fee-tracking web app in development for tuition teachers in India. It is not yet verified for production financial use. See the help page for current limits.">
+<title>FeeBook — Fee Tracker for Tuition Teachers</title>
+<meta name="description" content="FeeBook is a fee-tracking web app for tuition teachers in India. Record payments, track monthly balances and attendance. Check records against your bank or UPI statements.">
 <meta name="keywords" content="tuition fee records, partial fee payments, tuition teacher app, fee management India">
 <meta name="author" content="FeeBook">
 <meta name="geo.region" content="IN">
 <meta name="geo.placename" content="India">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://feebook.vercel.app/app.html">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://feebook.vercel.app/">
 <meta property="og:title" content="FeeBook — Fee Tracker for Tuition Teachers">
-<meta property="og:description" content="A fee-tracking web app in development for tuition teachers. Not yet verified for production financial use.">
+<meta property="og:description" content="A fee-tracking web app for tuition teachers in India. Record payments, track monthly balances and attendance.">
 <meta property="og:url" content="https://feebook.vercel.app/app.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://feebook.vercel.app/icon-512.png?v=brand2">
@@ -33,7 +33,7 @@
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FeeBook — Fee Tracker for Tuition Teachers">
-<meta name="twitter:description" content="A fee-tracking web app in development for tuition teachers. Not yet verified for production financial use.">
+<meta name="twitter:description" content="A fee-tracking web app for tuition teachers in India. Record payments, track monthly balances and attendance.">
 <meta name="twitter:image" content="https://feebook.vercel.app/icon-512.png?v=brand2">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=brand2">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=brand2">
@@ -49,17 +49,17 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "FeeBook",
-  "description": "A fee-tracking web app in development for tuition teachers in India. Records partial payments. Not yet verified for production financial use.",
+  "description": "A fee-tracking web app for tuition teachers in India. Records partial payments and monthly balances.",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "offers": [
-    { "@type": "Offer", "price": "0", "priceCurrency": "INR", "description": "Free plan, target of 10 active students (terms being confirmed)" },
-    { "@type": "Offer", "price": "99", "priceCurrency": "INR", "description": "Pro plan, 30 days (terms being confirmed)" }
+    { "@type": "Offer", "price": "0", "priceCurrency": "INR", "description": "Free plan, up to 10 active students, no expiry" },
+    { "@type": "Offer", "price": "99", "priceCurrency": "INR", "description": "Pro plan, ₹99 per 30 days" }
   ],
   "url": "https://feebook.vercel.app",
   "image": "https://feebook.vercel.app/icon-512.png?v=brand2",
   "creator": { "@type": "Person", "name": "FeeBook Developer" },
-  "featureList": "Partial payment records, Student records, Attendance records, Homework records, Expense records, Receipt and summary sharing via WhatsApp (user-initiated)",
+  "featureList": "Partial payment records, Student records, Attendance records, Homework records, Expense records, Payment record and summary sharing via WhatsApp (user-initiated)",
   "keywords": "tuition fee records, partial fee payments, tuition teacher app, fee management India"
 }
 </script>
@@ -442,7 +442,7 @@
   </div>
   <div class="bg-white dark:bg-dark-card rounded-xl p-4 shadow-sm border border-slate-100 dark:border-dark-border mb-4">
     <p class="font-semibold mb-1 dark:text-dark-text">About</p>
-    <p class="text-sm text-slate-500 dark:text-dark-muted">FeeBook v3.0<br>Fee tracker for Indian tuition teachers (in development)</p>
+    <p class="text-sm text-slate-500 dark:text-dark-muted">FeeBook v3.0<br>Fee tracker for Indian tuition teachers</p>
   </div>
   <button onclick="doLogout()" class="w-full bg-red-600 hover:bg-red-700 text-white rounded-xl py-4 font-semibold text-base mt-2 btn-press transition-colors" style="min-height:52px">Logout</button>
 </div>

@@ -1,24 +1,38 @@
 User-agent: *
-Allow: /*
-Disallow: /api/*
+Allow: /
+Disallow: /api/
 
-Sitemap: https://feebook.vercel.app/sitemap.xml
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
 
-# AI Crawlers - Allow (for discoverability on ChatGPT, Claude, Gemini, Perplexity)
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+# AI crawlers - allowed for discoverability on ChatGPT, Claude, Gemini, Perplexity
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+
 User-agent: GPTBot
-Allow: /*
+Allow: /
+Disallow: /api/
 
 User-agent: ChatGPT-User
-Allow: /*
-
-User-agent: Google-Extended
-Allow: /*
+Allow: /
+Disallow: /api/
 
 User-agent: anthropic-ai
-Allow: /*
+Allow: /
+Disallow: /api/
 
 User-agent: Claude-Web
-Allow: /*
+Allow: /
+Disallow: /api/
 
 User-agent: PerplexityBot
-Allow: /*
+Allow: /
+Disallow: /api/
+
+Sitemap: https://feebook.vercel.app/sitemap.xml

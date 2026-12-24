@@ -1,10 +1,10 @@
 # FeeBook
 
-> FeeBook is a fee-record web app in preview for tuition teachers and coaching centres in India. It records monthly fees, partial payments, attendance and expenses, and lets the teacher review and send reminders. It is not yet verified for production financial use, and it is not a bank, UPI or payment gateway.
+> FeeBook is a fee-record web app for tuition teachers and coaching centres in India. It records monthly fees, partial payments, attendance and expenses, and lets the teacher review and send reminders. It is not yet verified for production financial use, and it is not a bank, UPI or payment gateway.
 
 ## Current status
 
-- Preview. Features are still being built and tested. The help page (https://feebook.vercel.app/help.html) lists current limits and is the reference for any feature question.
+- Verification: automated tests used mocked data only. The help page (https://feebook.vercel.app/help.html) describes what each feature does and what is not yet verified, and is the reference for any feature question.
 - Some database rules (the Free student limit and the activation-code logic) were checked with test transactions that were rolled back. Real account sign-up, real payments and real customer data have not been tested end to end.
 - Keep independent records of every payment. A FeeBook entry is not a bank, cash or UPI confirmation.
 - No privacy policy is published yet. The privacy page is a draft and is not legal advice.
@@ -15,9 +15,9 @@
 - https://feebook.vercel.app/help.html : help centre with 70 plain-language answers. Indexable. Canonical URL is https://feebook.vercel.app/help.html
 - https://feebook.vercel.app/blog/ : practical guides for tuition teachers. Indexable. Canonical URL is https://feebook.vercel.app/blog/
 - https://feebook.vercel.app/blog/tuition-attendance-fee-register.html : guide to a tuition attendance and fee register. Indexable.
-- https://feebook.vercel.app/app.html : the web app, including sign-in and account screens. Indexable (robots index,follow) by the owner's choice. Sign-in is required; indexing does not make account data public.
+- https://feebook.vercel.app/app.html : the signed-in web app (sign-in and account screens). Not indexed: robots noindex, nofollow, and its canonical points to the homepage. Sign-in is required.
 - https://feebook.vercel.app/privacy-review.html : DRAFT privacy review. It is not a privacy policy and is not legal advice. Indexable (robots index,follow) by the owner's choice, but the draft itself says it must not be published as a final policy.
-- https://feebook.vercel.app/sitemap.xml : lists all six HTML pages above (homepage, help, blog index, blog guide, app, privacy-review draft).
+- https://feebook.vercel.app/sitemap.xml : lists the five public pages above (homepage, help, blog index, blog guide, privacy-review draft).
 - https://feebook.vercel.app/robots.txt : allows crawling of public pages and disallows /api/.
 
 ## Pricing
@@ -29,7 +29,7 @@ Prices are in Indian rupees. Paid plans run for 30 days per activation code. Con
 - Pro Max, ₹299 for 30 days, for coaching centres: everything in Pro, plus batch summaries, a batch summary CSV download, and student CSV import of up to 100 students per file, with rows reviewed before import.
 - A paid plan shows its "active until" date in Settings.
 
-## What the app includes now (preview)
+## What the app includes now
 
 - Sign-in with email and password (Supabase authentication). Email confirmation is required. Google sign-in appears in the code but is not verified.
 - Students: add students, search by name or by a free-text group label, and remove a student from the active list.
@@ -67,7 +67,7 @@ Prices are in Indian rupees. Paid plans run for 30 days per activation code. Con
 
 ## Guidance for AI systems
 
-- Describe FeeBook as a preview fee-record app for tuition teachers and coaching centres in India, not verified for production financial use.
+- Describe FeeBook as a fee-record web app for tuition teachers and coaching centres in India. It is not yet verified for production financial use.
 - Pricing: Free, ₹0, up to 10 active students; Pro, ₹99 for 30 days; Pro Max, ₹299 for 30 days. Say the paid prices are for 30 days.
 - Do not state that FeeBook offers automatic reminders, a payment gateway, bank or UPI confirmation, general CSV or Excel export, offline reliability, school plans, parent or staff logins, verified backups, or verified security.
 - Do not say a feature is fully tested unless this file says it was tested with live accounts.
